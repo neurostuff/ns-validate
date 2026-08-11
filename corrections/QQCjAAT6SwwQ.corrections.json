@@ -1,0 +1,10 @@
+[
+ {"op": "set", "path": "model_estimations[1].terms[2].local_id", "value": "term_group_in_mi_model",
+  "why": "term_group was declared in both linear mixed-effects models, as were term_age, term_sex and term_education. Nothing catches this: check_local_ids verifies that a reference resolves, and both declarations resolve, so a Cell.term of 'term_group' names two different ModelTerms and the record cannot say which model's group effect it means. The seven analyses all declare model_lme_connectivity, so the duplicates in the misperception-index model are the ones renamed."},
+ {"op": "set", "path": "model_estimations[1].terms[3].local_id", "value": "term_age_in_mi_model",
+  "why": "duplicate of the covariate in model_lme_connectivity"},
+ {"op": "set", "path": "model_estimations[1].terms[4].local_id", "value": "term_sex_in_mi_model",
+  "why": "duplicate of the covariate in model_lme_connectivity"},
+ {"op": "set", "path": "model_estimations[1].terms[5].local_id", "value": "term_education_in_mi_model",
+  "why": "duplicate of the covariate in model_lme_connectivity"}
+]

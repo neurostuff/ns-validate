@@ -1,0 +1,475 @@
+[
+ {
+  "op": "set",
+  "path": "design.allocation",
+  "value": "non_randomized",
+  "quote": "Fifty-three participants (20 HVs and 33 patients with MDD) enrolled and completed baseline rsfMRI.",
+  "value_source": "generated",
+  "why": "single_arm means 'every participant received the same thing, so there was nothing to allocate'. The MDD cohort received 14 sessions of CBT and the healthy volunteers were scanned twice with no intervention, which the record itself models as two arms. Assignment to them was by existing diagnosis, which is what non_randomized covers."
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].effect.cells[0].term",
+  "value": "term_ascc_seed",
+  "why": "This is the aSCC pre > post contrast and its cell pointed at term_racc_seed. term_ascc_seed exists in the same model and was referenced by nothing, so the seed the analysis is named for was the one term never used."
+ },
+ {
+  "op": "append",
+  "path": "model_estimations",
+  "why": "Six of the nine analyses declared model_first_level_rsfc, the subject-level seed GLM. Neither the pre>post test nor the change-vs-BDI regression is that model: both are second-level models over the first level's contrast images, and the paper describes them separately. Without them the record says every longitudinal result came out of the first-level model, which is where the seed regressors live, not the group inference.",
+  "value": {
+   "local_id": "model_pre_post_ttest",
+   "model_family": {
+    "extraction_status": "extracted",
+    "value": "glm",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "model_type": {
+    "extraction_status": "extracted",
+    "value": "One-sample t-test on pre- versus post-treatment first-level contrast images",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "a one-sample   t  -test of pre- versus post-treatment contrast images in the MDD group (  n   = 19) was estimated to examine change in rsFC following treatment"
+       ]
+      }
+     ]
+    }
+   },
+   "level": {
+    "extraction_status": "extracted",
+    "value": "group",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "software": {
+    "extraction_status": "extracted",
+    "value": "SPM8",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Functional data were preprocessed and processed in Statistical Parametric Mapping version 8 (SPM8)"
+       ]
+      }
+     ]
+    }
+   },
+   "inputs_from": [
+    "model_first_level_rsfc"
+   ],
+   "terms": [
+    {
+     "local_id": "term_pre_post_contrast",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "pre > post rsFC change",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the contrast pre > post"
+         ]
+        }
+       ]
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "continuous",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "variation_level": {
+      "extraction_status": "extracted",
+      "value": "within_subject",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "For subjects with longitudinal data, additional models which included both pre- and post-CBT sessions were estimated"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "op": "append",
+  "path": "model_estimations",
+  "why": "The change-vs-BDI analyses regress the pre>post contrast on percent BDI change. That regressor is not term_bdi, which is baseline severity in the baseline model -- the two were conflated, so three analyses claimed to be about pretreatment depression severity when they are about improvement.",
+  "value": {
+   "local_id": "model_change_bdi_regression",
+   "model_family": {
+    "extraction_status": "extracted",
+    "value": "glm",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "model_type": {
+    "extraction_status": "extracted",
+    "value": "Multiple regression of the pre > post rsFC contrast on percent change in BDI",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the pre > post contrast estimates in rsFC for each of the seeds was used as the outcome variable in separate multiple regression models, with intercept and percent change in BDI as regressors"
+       ]
+      }
+     ]
+    }
+   },
+   "level": {
+    "extraction_status": "extracted",
+    "value": "group",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "software": {
+    "extraction_status": "extracted",
+    "value": "SPM8",
+    "value_source": "reported",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "inputs_from": [
+    "model_first_level_rsfc"
+   ],
+   "terms": [
+    {
+     "local_id": "term_intercept_change",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "intercept",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with intercept and percent change in BDI as regressors"
+         ]
+        }
+       ]
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "continuous",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     }
+    },
+    {
+     "local_id": "term_bdi_percent_change",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "percent change in BDI",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Change in BDI is quantified as percent reduction in BDI (post–pre/pre)."
+         ]
+        }
+       ]
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "continuous",
+      "value_source": "reported",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "variation_level": {
+      "extraction_status": "extracted",
+      "value": "between_subject",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].model_estimation",
+  "value": "model_pre_post_ttest",
+  "why": "one-sample t-test, not the first-level GLM"
+ },
+ {
+  "op": "set",
+  "path": "analyses[5].model_estimation",
+  "value": "model_pre_post_ttest",
+  "why": "one-sample t-test, not the first-level GLM"
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].model_estimation",
+  "value": "model_pre_post_ttest",
+  "why": "one-sample t-test, not the first-level GLM"
+ },
+ {
+  "op": "set",
+  "path": "analyses[4].model_estimation",
+  "value": "model_change_bdi_regression",
+  "why": "regression on percent BDI change"
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].model_estimation",
+  "value": "model_change_bdi_regression",
+  "why": "regression on percent BDI change"
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].model_estimation",
+  "value": "model_change_bdi_regression",
+  "why": "regression on percent BDI change"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].effect.cells[0].term",
+  "value": "term_pre_post_contrast",
+  "why": "the tested effect is the pre>post change itself, not a seed regressor"
+ },
+ {
+  "op": "set",
+  "path": "analyses[5].effect.cells[0].term",
+  "value": "term_pre_post_contrast",
+  "why": "the tested effect is the pre>post change itself"
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].effect.cells[0].term",
+  "value": "term_pre_post_contrast",
+  "why": "the tested effect is the pre>post change itself"
+ },
+ {
+  "op": "set",
+  "path": "analyses[4].effect.cells[0].term",
+  "value": "term_bdi_percent_change",
+  "why": "percent improvement, not baseline BDI"
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].effect.cells[0].term",
+  "value": "term_bdi_percent_change",
+  "why": "percent improvement, not baseline BDI"
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].effect.cells[0].term",
+  "value": "term_bdi_percent_change",
+  "why": "percent improvement, not baseline BDI"
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing; left not_reported on all nine"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[4].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[5].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].coordinate_space",
+  "value": "MNI",
+  "quote": "spatially transformed to the EPI Montreal Neurological Institute (MNI) template",
+  "why": "stated in preprocessing"
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated once in methods and applies to all models; left not_reported everywhere"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[4].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[5].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].inference_settings.cluster_extent_threshold",
+  "value": 163,
+  "quote": "The minimum cluster size for   N   = 2 and 2-sided testing was   k   = 163.",
+  "why": "stated in methods"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].model_representation_notes",
+  "value": "The functional ROIs used for the post hoc longitudinal tests were generated from the peak coordinates of this study's own baseline regression, so those tests are not independent of the baseline result. Reported in the text rather than a coordinate table, so no Analysis records them.",
+  "value_source": "generated",
+  "why": "The circularity is stated plainly in the methods and has no other slot: spatial_scope is whole_brain here, which forces roi_definition to not_applicable."
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].magnetic_field_strength_tesla",
+  "value": 3,
+  "quote": "MRI scans were acquired on two 3T SignaHDx scanners using the same 8-channel head coil (General Electric Medical Systems, Milwaukee, WI).",
+  "why": "stated in acquisition; left not_reported on both acquisitions"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[1].magnetic_field_strength_tesla",
+  "value": 3,
+  "quote": "MRI scans were acquired on two 3T SignaHDx scanners using the same 8-channel head coil (General Electric Medical Systems, Milwaukee, WI).",
+  "why": "stated in acquisition"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].instrument.manufacturer",
+  "value": "General Electric Medical Systems",
+  "quote": "General Electric Medical Systems, Milwaukee, WI",
+  "why": "named in the same sentence and left empty"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].instrument.model",
+  "value": "SignaHDx",
+  "quote": "two 3T SignaHDx scanners",
+  "why": "named and left empty"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[1].instrument.manufacturer",
+  "value": "General Electric Medical Systems",
+  "quote": "General Electric Medical Systems, Milwaukee, WI",
+  "why": "named and left empty"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[1].instrument.model",
+  "value": "SignaHDx",
+  "quote": "two 3T SignaHDx scanners",
+  "why": "named and left empty"
+ }
+]
