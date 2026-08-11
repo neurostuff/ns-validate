@@ -31,10 +31,10 @@ from typing import Any
 import config
 import record as record_module
 import spec
+import staging
+import tables
 import upstream  # noqa: F401  (puts the schema submodule on sys.path)
 
-import spans as span_tools  # noqa: E402
-import tables  # noqa: E402
 import text_index  # noqa: E402
 from record import Record
 
@@ -187,7 +187,7 @@ class Exporter:
             for span_index, span in enumerate(evidence_set.get("spans", [])):
                 # A task must never ship an offset that does not address the text we
                 # are about to serve.
-                span_tools.verify(self.normalized, span)
+                staging.verify(self.normalized, span)
                 results.append(
                     {
                         "id": f"{control}_{set_index}_{span_index}",

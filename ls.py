@@ -50,10 +50,13 @@ TASKS_DIR = ROOT / "ls_tasks"
 FILES_ROOT = ROOT / "ls_files"
 BACKUP = ROOT / "backup"
 
-#: Read from the schema submodule: the records are built there, against the schema
-#: that lives there, and the texts their offsets address are synced there.
-TEXTS_ROOT = upstream.TEXTS
-EXAMPLES = upstream.RECORDS
+#: The input. A schematized study is an extraction record -- one JSON per paper,
+#: valid against the schema in the submodule -- and the text its offsets address.
+#: Neither is in git: records are produced by whatever runs the extraction, texts
+#: are bulk source material. See the README for how to populate them.
+DATA = ROOT / "data"
+RECORDS_DIR = DATA / "records"
+TEXTS_ROOT = DATA / "texts"
 
 #: Where the staged texts are as seen INSIDE the Label Studio container.
 STORAGE_PATH = "/label-studio/files/texts"
@@ -193,10 +196,15 @@ def command_export(args: argparse.Namespace) -> int:
     records = (
         [args.record]
         if args.record
-        else sorted(args.examples_dir.glob("*.extraction.json"))
+        else sorted(args.records_dir.glob("*.extraction.json"))
     )
     if not records:
-        raise SystemExit(f"no records found in {args.examples_dir}")
+        raise SystemExit(
+            f"no *.extraction.json in {args.records_dir}.\n"
+            "That directory is the input to this repo: one schematized study per "
+            "paper, valid against the schema in study-schema/. Point --records-dir "
+            "somewhere else, or --record at a single file."
+        )
 
     args.tasks_dir.mkdir(parents=True, exist_ok=True)
     failed = False
@@ -920,7 +928,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     export = commands.add_parser("export", help="turn extraction records into tasks")
     export.add_argument("--record", type=Path, help="one record; default is every example")
-    export.add_argument("--examples-dir", type=Path, default=EXAMPLES)
+    export.add_argument("--records-dir", type=Path, default=RECORDS_DIR)
     export.add_argument("--texts-root", type=Path, default=TEXTS_ROOT)
     export.add_argument("--text", type=Path, help="override the paper text for --record")
     export.add_argument("--files-root", type=Path, default=FILES_ROOT)

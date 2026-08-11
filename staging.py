@@ -16,7 +16,9 @@ re-verifies every span against the same bytes before shipping it.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
+from typing import Any
 
 import spec
 import upstream  # noqa: F401
@@ -26,6 +28,36 @@ import text_index  # noqa: E402
 
 class TextMismatch(RuntimeError):
     """The text on disk is not the text the record's offsets address."""
+
+
+class BadSpan(ValueError):
+    """A span that does not address what it claims to."""
+
+
+def verify(normalized: str, span: Mapping[str, Any]) -> None:
+    """Assert the schema invariant for one serialized EvidenceSpan.
+
+    Twelve lines, owned here rather than imported, because it is the only thing this
+    layer needs from the schema repo's span machinery -- the rest of that module
+    *resolves* a quote to offsets, which is the extraction pipeline's job and never
+    this one's. Reviewing a record only ever has to check that an offset still says
+    what the record claims it says.
+
+    Checked on every span at export, because a task that ships an offset which does
+    not address the text about to be served does not fail: Label Studio highlights
+    whatever now sits at those numbers.
+    """
+
+    start, end, text = span["start_char"], span["end_char"], span["text"]
+    if not isinstance(start, int) or not isinstance(end, int):
+        raise BadSpan(f"offsets must be integers: {span!r}")
+    if not 0 <= start < end <= len(normalized):
+        raise BadSpan(f"offsets outside document: {start}-{end}")
+    if normalized[start:end] != text:
+        raise BadSpan(
+            f"span text disagrees with the source at {start}-{end}: "
+            f"{text!r} != {normalized[start:end]!r}"
+        )
 
 
 def url_for(paper_id: str) -> str:

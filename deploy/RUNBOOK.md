@@ -14,13 +14,20 @@ provide and what has to be true before reviewers are let in.
 2. **The submodule.** `git submodule update --init`. `record.py` reads the
    extraction schema and the priority inventory out of it, so a checkout without it
    cannot even generate a config.
-3. **The texts.** `data/texts/` is bulk source material and is not in git. Populate
-   it before exporting, or every task will point at a URL that 404s:
+3. **The input.** `data/` is what this repo reviews and none of it is in git.
+   `data/records/` holds one schematized study per paper; `data/texts/` holds the
+   text each record's offsets address. Without the texts every task points at a URL
+   that 404s and the paper pane renders empty.
 
    ```bash
    python study-schema/review/sync_texts.py  --out   data/texts
    python study-schema/review/build_text.py  --texts data/texts
+   # then put the records wherever your extraction writes them:
+   rsync -a <wherever>/*.extraction.json data/records/
    ```
+
+   `ls.py export` reads `data/records/` by default; `--records-dir` and `--record`
+   override it.
 4. **`deploy/.env`.** Copy `.env.example` and fill it in. `POSTGRE_PASSWORD` and
    `ADMIN_PASSWORD` want `openssl rand -base64 32`.
 

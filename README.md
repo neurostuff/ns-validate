@@ -11,11 +11,34 @@ git clone --recurse-submodules git@github.com:neurostuff/ns-validate.git
 cd ns-validate && pip install -r requirements-dev.txt
 ```
 
-[`study-schema`](https://github.com/neurostuff/study_schema) is a submodule, not a
-copy. It owns the extraction schema, the records built against it, and the three
-modules both sides need -- `spans`, `text_index` and `tables`. The dependency runs
-one way: the schema repo knows nothing about Label Studio, and
-[upstream.py](upstream.py) is the only file here that knows where it is.
+## What goes in
+
+Two inputs, neither in git:
+
+```
+data/records/<id>.extraction.json    a schematized study -- one JSON per paper
+data/texts/<id>/...                  the text its offsets address
+```
+
+A record is valid against the extraction schema, which is the *only* thing this
+repo takes from [`study-schema`](https://github.com/neurostuff/study_schema) --
+carried as a submodule, pinned to a commit, so a record and the schema it was built
+against move together. Precisely:
+
+| from the submodule | why |
+|---|---|
+| `neuroimaging-study-extraction.yaml` | what a record is |
+| `storage-parameter-priorities.yaml` | which fields matter most, which is what a descriptor is built from |
+| `schema_utils` | reads those files |
+| `text_index` | the normalization and sha256 that `ExtractionMetadata.source_text_hash` *is* |
+
+The last two are imported rather than vendored because they are not shared
+utilities, they define the schema: `source_text_hash` and `EvidenceSpan.start_char`
+have no meaning apart from the normalization `text_index` performs, so a second copy
+would be a second definition of a schema field.
+
+The dependency runs one way -- the schema repo knows nothing about Label Studio --
+and [upstream.py](upstream.py) is the only file here that knows where it is.
 
 Everything runs through one command:
 
@@ -72,7 +95,7 @@ existed, and the per-family overlap was written down twice under a comment claim
 it was derived once.
 
 ```
-upstream.py   where the schema submodule is, and everything taken from it
+upstream.py   the schema submodule, and the narrow interface to it
 spec.py       the registry
 lsapi.py      the one HTTP client: auth, paging, the routes that need a trailing slash
 xmlbuild.py   element helpers -- the tags with a rule attached
@@ -81,10 +104,11 @@ blocks.py     one judgement block per kind, and the sample task that exercises i
 config.py     assemble a project's config; derive what its tasks must carry
 lint.py       what the server checks, what it cannot, and what only expansion shows
 record.py     one traversal of an extraction record
-staging.py    put the text where Label Studio can serve it, and refuse if it is wrong
+staging.py    put the text where Label Studio can serve it, refuse if it is wrong,
+              and check that an offset still addresses what it claims to
 tasks.py      one emitter per kind
 answers.py    read answers back into the record's vocabulary
-tables.py     coordinate tables: parse, attribute rows, render
+tables.py     coordinate tables: parse, attribute each row to an analysis, render
 chat.py       the ML backend
 ls.py         the CLI
 ```
@@ -285,7 +309,7 @@ beast-proxy:/data/alejandro/projects/ns-pond/data
    data/texts/<id>/processed/local/text.tables.txt
         │  study-schema/review/build_record.py  (payloads + quote->offset)
         ▼
-   study-schema/review/examples/<id>.extraction.json           [submodule, tracked]
+   data/records/<id>.extraction.json                          [here, gitignored]
         │  ls.py export                       (stages the text, emits tasks)
         ├──▶ ls_files/texts/<id>.txt
         └──▶ ls_tasks/<id>.tasks_{value,relationship,structure,contrast}.json
@@ -294,9 +318,10 @@ beast-proxy:/data/alejandro/projects/ns-pond/data
         Label Studio: ns-review-{value,relationship,structure,contrast}, ns-adjudication
 ```
 
-The texts are the one input that lives here rather than in the submodule. They are
-bulk source material -- gitignored on both sides -- and this is the repo that
-serves them, so a deployment has them on disk beside the thing that mounts them.
+Both inputs live here rather than in the submodule. They are what the extraction
+produces, not what the schema is: the submodule pins the schema a record was built
+against, and `data/` holds the records themselves. The schema repo's three committed
+example records are used as test fixtures, and only as that.
 
 Staging refuses to write unless `sha256(text)` equals the record's
 `source_text_hash`, and export re-verifies every span against that text. The bytes

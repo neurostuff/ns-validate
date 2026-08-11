@@ -39,9 +39,14 @@ import tasks as tasks_module  # noqa: E402
 import text_index  # noqa: E402
 import xmlbuild  # noqa: E402
 
+#: The corpus this repo takes as input: schematized studies and the texts their
+#: offsets address. The records here are the schema repo's committed examples,
+#: used as fixtures -- production input is `data/records`, which is not in git.
+TEXTS = ROOT / "data" / "texts"
+
 PAPER = "HU6mqxmtySg3"
-RECORD = upstream.RECORDS / f"{PAPER}.extraction.json"
-TEXT = upstream.TEXTS / PAPER / "processed" / "local" / "text.tables.txt"
+RECORD = upstream.EXAMPLES / f"{PAPER}.extraction.json"
+TEXT = TEXTS / PAPER / "processed" / "local" / "text.tables.txt"
 
 requires_paper = pytest.mark.skipif(
     not (RECORD.is_file() and TEXT.is_file()),
@@ -73,7 +78,7 @@ def exported():
     exporter = tasks_module.Exporter(
         record, normalized, PAPER, {}, staging.url_for(PAPER)
     )
-    root = upstream.TEXTS / PAPER
+    root = TEXTS / PAPER
     exporter.load_tables(
         root / "source/pubget", root / "stage1/analyses.json", root / "stage1/table-map.json"
     )
@@ -560,11 +565,11 @@ def test_every_class_the_table_renderer_emits_is_styled() -> None:
 
     emitted = set()
     for paper, table_id in (("HU6mqxmtySg3", "brb3829-tbl-0003"),):
-        entry = tables.read_manifest(upstream.TEXTS / paper).get(table_id)
+        entry = tables.read_manifest(TEXTS / paper).get(table_id)
         if not entry:
             pytest.skip("the rendered-table fixture is not present")
         table = tables.read_table(
-            upstream.TEXTS / paper / "source/pubget", entry["data_file"]
+            TEXTS / paper / "source/pubget", entry["data_file"]
         )
         markup = tables.render_table_html(table, owner={0: 0, 1: 1}, contested={2: [0, 1]})
         for value in re.findall(r'class="([^"]+)"', markup):
@@ -773,7 +778,7 @@ def test_the_content_hash_covers_the_question_not_the_rendering(exported) -> Non
         {"pmid": "999", "doi": "10.0/different"},
         "/data/local-files/?d=texts/elsewhere.txt",
     )
-    root = upstream.TEXTS / PAPER
+    root = TEXTS / PAPER
     same.load_tables(
         root / "source/pubget", root / "stage1/analyses.json", root / "stage1/table-map.json"
     )
