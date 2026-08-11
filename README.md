@@ -28,9 +28,16 @@ against move together. Precisely:
 | from the submodule | why |
 |---|---|
 | `neuroimaging-study-extraction.yaml` | what a record is |
-| `storage-parameter-priorities.yaml` | which fields matter most, which is what a descriptor is built from |
+| `storage-parameter-priorities.yaml` | which fields matter most: the triage priority, and what a descriptor is built from |
 | `schema_utils` | reads those files |
 | `text_index` | the normalization and sha256 that `ExtractionMetadata.source_text_hash` *is* |
+
+The **extraction** schema, never the storage one. They are the same shape — one is a
+projection of the other — but only the extraction side wraps a value in
+`ExtractedValue`, and that wrapper is the whole point: `extraction_status`,
+`value_source` and `evidence.sets[].spans[]` are what a reviewer is shown and what
+they correct. Against the storage schema a record would have values and no warrant
+for any of them.
 
 The last two are imported rather than vendored because they are not shared
 utilities, they define the schema: `source_text_hash` and `EvidenceSpan.start_char`

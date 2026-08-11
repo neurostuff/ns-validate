@@ -5,13 +5,27 @@
 narrow -- the schema, and nothing that is merely code this layer happens to share:
 
     neuroimaging-study-extraction.yaml   what a record is
-    storage-parameter-priorities.yaml    which of its fields matter most, which is
-                                         what a descriptor is built from
+    storage-parameter-priorities.yaml    which of its fields matter most
     schema_utils                         reads those files: which slot is a wrapped
                                          value, a cross-reference, a nested object
     text_index                           the canonical normalization, the sha256
                                          that `ExtractionMetadata.source_text_hash`
                                          *is*, and the section index
+
+**The extraction schema, never the storage schema.** They are the same shape -- one
+is a projection of the other -- but only the extraction side wraps a value in
+`ExtractedValue`, and the wrapper is the whole point here: `extraction_status`,
+`value_source` and `evidence.sets[].spans[]` are what a reviewer is shown and what
+they correct. A record read against the storage schema would have values and no
+warrant for any of them, and `classify_slot` would report every wrapped slot as a
+nested object rather than as a field with evidence.
+
+`storage-parameter-priorities.yaml` is not a schema, despite the name: it is a
+`(class, field) -> rank` table, and it is read against extraction class names
+because the extraction schema is a projection and keeps them. It resolves cleanly --
+0 misses over the 609 value fields of the three baseline papers -- and it decides
+two things: the `priority` a task carries for triage, and which of an entity's
+fields go into the descriptor a reference is shown as.
 
 The last two are here rather than vendored because they are not shared utilities:
 they define the schema. `source_text_hash` and `EvidenceSpan.start_char` have no
