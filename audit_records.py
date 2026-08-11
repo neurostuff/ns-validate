@@ -135,6 +135,32 @@ def audit(paper: str) -> list[str]:
             found.append(f"groups[{index}] is_healthy=true but medical_condition="
                          f"{conditions}")
 
+    # 11. Foci of both signs inside one analysis. Cell.direction is one value for the
+    #     whole effect, so an analysis whose table row-group mixes a positive and a
+    #     negative statistic cannot be signed at all -- whichever direction it takes is
+    #     wrong for some of its own coordinates. Read off stage 1, which parses the
+    #     statistic with its sign, and only for families where a sign means something:
+    #     chi-square and F are non-negative by construction and carry no direction.
+    stage1 = TEXTS / paper / "stage1" / "analyses.json"
+    signed_kinds = {"t-statistic", "z-statistic", "correlation", "beta"}
+    if stage1.is_file():
+        by_name = {value(a.get("name")): a for a in record.get("analyses") or []}
+        for parsed in json.loads(stage1.read_text("utf-8")).get("analyses") or []:
+            signs = set()
+            for point in parsed.get("points") or []:
+                for entry in point.get("values") or []:
+                    if entry.get("kind") in signed_kinds and isinstance(
+                            entry.get("value"), (int, float)):
+                        signs.add(entry["value"] < 0)
+            if len(signs) > 1:
+                analysis = by_name.get(parsed.get("name"))
+                claimed = [value(c.get("direction"))
+                           for c in ((analysis or {}).get("effect") or {}).get("cells") or []]
+                found.append(
+                    f"'{parsed.get('name')}' has foci of both signs but the record signs "
+                    f"it {claimed or '[none]'} -- one analysis, two directions, so this "
+                    "row-group needs splitting")
+
     # 8. An arm nothing reaches. Both routes count: the schema puts the arm on a Group
     #    in a parallel design and on a FactorLevel in a crossover ("the arm is a
     #    property of a Condition here, not of a Group"), so checking only Group.arm
