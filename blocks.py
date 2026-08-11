@@ -383,31 +383,10 @@ def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     reports.
     """
 
-    # Twice gated. `$statistic` because an analysis whose record holds no statistic
-    # has nothing here to judge, and a radio group over an empty summary reads as a
-    # question the reviewer skipped rather than one that never applied.
-    #
-    # And behind `statistic_wrong`, because the statistic is the one thing in this
-    # editor that is not about the cells: a reviewer who ticked `direction_wrong`
-    # was being asked to re-affirm a statistic they had said nothing about. It is
-    # the verdict that already carries the claim, and this only refines it into
-    # which half is wrong. Possible now that the verdict takes several ticks --
-    # while it was one radio, saying the statistic was wrong meant not saying the
-    # direction was.
-    #
-    # Nothing is lost by dropping the affirmative: `accept` asserts the whole
-    # contrast, statistic included, and `statistic_correct` said no more than that.
-    stat_gate = x.when(editor, spec.Editor("when", ("statistic_wrong",)), kind.verdict)
-    stat = x.repeater(stat_gate, "$statistic", 1)
-    x.panel(stat, "ns-card", f"{x.item('statistic', 1)}.summary")
-    # The values themselves, not a verdict about them. `Statistic` emits no value
-    # tasks -- it is in `record.STRUCTURAL_CLASSES` -- so a verdict here would have
-    # named a fault and left the correction with nowhere to be written. The family
-    # is the schema's own vocabulary; the degrees of freedom are free text because a
-    # paper writes them as `F(1,57)` or `t(33)` or omits the numerator entirely.
-    x.choices(stat, kind.named("statfamily", 2), spec.STATISTIC_FAMILIES, layout="inline")
-    x.textarea(stat, kind.named("statdfnum", 2), "numerator df, if the paper gives one", rows=1)
-    x.textarea(stat, kind.named("statdfden", 2), "denominator df, e.g. the 33 in t(33)", rows=1)
+    # No statistic block. `Statistic` emits value tasks now that it is out of
+    # record.STRUCTURAL_CLASSES, so family and the degrees of freedom are asked
+    # field by field like every other scalar, and asking again here would put the
+    # same assertion in two projects.
 
     _contrast_metadata(
         x.when(editor, spec.Editor("when", ("metadata_wrong",)), kind.verdict), kind
@@ -447,7 +426,6 @@ def _contrast_sample(size: int) -> dict[str, Any]:
             "**PwPD** vs **HC**\n\n- measure: contrast estimate\n- reported in: Table 3",
         ),
         "rows": [{"label": f"group : cohort {i}"} for i in range(size)],
-        "statistic": [{"summary": "**t**  ·  df 33  ·  glm_0"}],
         "labels": [{"value": "definition", "background": spec.PALETTE[1]}],
     }
 

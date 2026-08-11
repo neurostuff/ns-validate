@@ -40,9 +40,16 @@ PRIORITIES = upstream.PRIORITIES
 #: their correctness depends on another object's identity, which a per-field
 #: verdict cannot express. `Analysis` itself is not here -- its own scalars
 #: (spatial_scope, prespecification, definition) are ordinary values.
+#:
+#: `Statistic` was here and should not have been. Its three slots are `family` and
+#: the two degrees of freedom: plain scalars, none of them naming another object,
+#: so it fails the test this set is for. It was structural only because it happens
+#: to sit under `Effect`. The cost was that it was reviewed nowhere -- `Measure` and
+#: `InferenceSettings` are equally local_id-less and emit 12 and 16 value tasks a
+#: paper, addressed through the parent analysis and a dotted path, while `Statistic`
+#: emitted none and had to be asked about again in the contrast editor.
 STRUCTURAL_CLASSES = frozenset({
-    "Effect", "Cell", "Statistic", "Mediation", "ModelTerm", "FactorLevel",
-    "AnalysisGroup",
+    "Effect", "Cell", "Mediation", "ModelTerm", "FactorLevel", "AnalysisGroup",
 })
 
 #: Classes the instance inventory does not cover, because another task already
