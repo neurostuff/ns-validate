@@ -142,6 +142,23 @@ _CHAT = """
 /* 1.24 puts a character and submission counter under the box; it is noise here. */
 .ns-chat form [data-testid="textarea-counts"],
 .ns-chat form [data-testid="textarea-instruction"] { display: none !important; }
+
+/* The side panels -- "Regions Relations" and "Info History" -- carry nothing this
+   review needs. Regions duplicates highlights that are already in the paper pane
+   and reachable with Alt+., Relations is unused because no config here declares
+   any, and Info and History are Label Studio's own chrome. They cost a fifth of
+   the width and two collapsed headers above the task on every screen.
+
+   The editor has a supported switch for exactly this -- the panels render only
+   when `hasInterface("side-column")` -- but the interfaces array is baked into
+   the app bundle and is not a project setting in open source, so a stylesheet is
+   the only place to say it from here.
+
+   `__wrapper` and not `.lsf-tabs-panel`: the wrapper is the panel column, and
+   hiding the panels alone leaves the column holding the space. `__content` is the
+   labeling area and is untouched. A panel dragged out to detached still lives in
+   the wrapper, so this holds whatever the reviewer did with it last. */
+.lsf-sidepanels__wrapper { display: none !important; }
 """
 
 _VENDOR = """
