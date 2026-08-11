@@ -7,6 +7,9 @@ ls_files
 ls_tasks
 backup
 label-studio
+# Pinned upstream checkouts used to rebuild the text and parse the tables.
+# Neither is needed to answer a question about a paper.
+study-schema/.tmp_repos
 .venv
 __pycache__
 **/__pycache__

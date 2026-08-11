@@ -108,6 +108,39 @@ for u in get_user_model().objects.all():
 PY
 ```
 
+## The reviewer's chat
+
+Off by default: it is the one part that costs money per question, and every other
+part works without it. Three steps, and `ls.py deploy` does none of them.
+
+```bash
+cd deploy && docker compose --profile chat up -d --build chat
+docker compose exec -T labelstudio curl -s http://chat:9090/health   # {"status": "UP", ...}
+```
+
+Then register it on every project. **`http://chat:9090`, not
+`host.docker.internal:9090`** — the README's address is for the throwaway `docker
+run` instance, which has no compose network to resolve a service name on. Label
+Studio calls the backend server-side, so nothing is published and the port stays
+internal:
+
+```bash
+for pid in 1 2 3 4 5; do
+  curl -sS -X POST -H "Authorization: Token $LABEL_STUDIO_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d "{\"project\":$pid,\"url\":\"http://chat:9090\",\"title\":\"ns-chat\",\"is_interactive\":true}" \
+    "$LABEL_STUDIO_URL/api/ml"
+done
+```
+
+`is_interactive` is the whole mechanism: without it Label Studio never sends the
+question. Confirm with `GET /api/ml?project=1` returning `"state": "CO"`.
+
+Each reviewer then switches on **Auto-Annotation** in the labeling view. Without
+it `smartEnabled` is false and nothing is ever sent — a question typed with the
+toggle off is recorded and never answered, with no error, which is the first thing
+to check when the chat looks dead.
+
 `verify` is the check that matters. It asserts the text URL serves 200 and is
 byte-identical to the staged file, that every stored offset addresses the served
 text, that `maximum_annotations` is what each project's overlap says, and that
