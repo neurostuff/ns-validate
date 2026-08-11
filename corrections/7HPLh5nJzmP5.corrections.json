@@ -1,57 +1,281 @@
 [
- {"op": "append", "path": "model_estimations[1].terms",
-  "why": "model_fmri_second_level was emitted with no terms at all, so all four fMRI analyses reached across modalities and used term_fnirs_group from the fNIRS mixed-effects model. In the one paper here that acquires both fNIRS and fMRI, every fMRI result was attributed to an fNIRS regressor. Table 2 is the one-sample t-test of baseline connectivity in the full patient sample, so the term it needs is the mean connectivity itself.",
+ {
+  "op": "append",
+  "path": "model_estimations[2].terms",
   "value": {
-   "local_id": "term_baseline_dlpfc_fc",
-   "name": {"extraction_status": "extracted", "value": "mean baseline dlPFC seed connectivity", "value_source": "reported",
-            "evidence": {"status": "present", "sets": [{"quotes": ["To assess baseline dlPFC connectivity in the full patient sample, a one-sample t-test with the baseline correlation maps was conducted."]}]}},
-   "type": {"extraction_status": "extracted", "value": "continuous", "value_source": "generated", "evidence": {"status": "not_found"}},
-   "variation_level": {"extraction_status": "extracted", "value": "within_subject", "value_source": "generated", "evidence": {"status": "not_found"}}}},
-
- {"op": "set", "path": "analyses[0].effect.cells[0].term", "value": "term_baseline_dlpfc_fc", "why": "fMRI analysis was pointing at the fNIRS group term"},
- {"op": "set", "path": "analyses[1].effect.cells[0].term", "value": "term_baseline_dlpfc_fc", "why": "fMRI analysis was pointing at the fNIRS group term"},
- {"op": "set", "path": "analyses[2].effect.cells[0].term", "value": "term_baseline_dlpfc_fc", "why": "fMRI analysis was pointing at the fNIRS group term"},
- {"op": "set", "path": "analyses[3].effect.cells[0].term", "value": "term_baseline_dlpfc_fc", "why": "fMRI analysis was pointing at the fNIRS group term"},
-
- {"op": "set", "path": "analyses[0].effect.cells[0].level", "value": "full patient sample at baseline",
-  "quote": "To assess baseline dlPFC connectivity in the full patient sample, a one-sample t-test with the baseline correlation maps was conducted.",
-  "value_source": "generated",
-  "why": "The cell claimed level 'active'. Table 2 is a one-sample test over every patient before treatment, so it is not about the active arm and predates the allocation mattering at all."},
- {"op": "set", "path": "analyses[1].effect.cells[0].level", "value": "full patient sample at baseline",
-  "quote": "To assess baseline dlPFC connectivity in the full patient sample, a one-sample t-test with the baseline correlation maps was conducted.",
-  "value_source": "generated", "why": "as above"},
- {"op": "set", "path": "analyses[2].effect.cells[0].level", "value": "full patient sample at baseline",
-  "quote": "To assess baseline dlPFC connectivity in the full patient sample, a one-sample t-test with the baseline correlation maps was conducted.",
-  "value_source": "generated", "why": "as above"},
- {"op": "set", "path": "analyses[3].effect.cells[0].level", "value": "full patient sample at baseline",
-  "quote": "To assess baseline dlPFC connectivity in the full patient sample, a one-sample t-test with the baseline correlation maps was conducted.",
-  "value_source": "generated", "why": "as above"},
-
- {"op": "set", "path": "analyses[0].inference_settings.inference_level", "value": "cluster", "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "inference_settings was entirely empty on all four analyses though the methods state the scheme in one sentence"},
- {"op": "set", "path": "analyses[0].inference_settings.cluster_forming_threshold_value", "value": 0.001, "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari", "why": "stated"},
- {"op": "set", "path": "analyses[0].inference_settings.clusterwise_threshold_value", "value": 0.05, "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "stated"},
- {"op": "set", "path": "analyses[0].inference_settings.multiple_comparison_method", "value": "FWE", "quote": "cluster-levelpFWE-corr", "why": "the table column names the correction"},
-
- {"op": "set", "path": "analyses[1].inference_settings.inference_level", "value": "cluster", "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "stated"},
- {"op": "set", "path": "analyses[1].inference_settings.cluster_forming_threshold_value", "value": 0.001, "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari", "why": "stated"},
- {"op": "set", "path": "analyses[1].inference_settings.clusterwise_threshold_value", "value": 0.05, "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "stated"},
- {"op": "set", "path": "analyses[1].inference_settings.multiple_comparison_method", "value": "FWE", "quote": "cluster-levelpFWE-corr", "why": "stated"},
-
- {"op": "set", "path": "analyses[2].inference_settings.inference_level", "value": "cluster", "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "stated"},
- {"op": "set", "path": "analyses[2].inference_settings.cluster_forming_threshold_value", "value": 0.001, "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari", "why": "stated"},
- {"op": "set", "path": "analyses[2].inference_settings.clusterwise_threshold_value", "value": 0.05, "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "stated"},
- {"op": "set", "path": "analyses[2].inference_settings.multiple_comparison_method", "value": "FWE", "quote": "cluster-levelpFWE-corr", "why": "stated"},
-
- {"op": "set", "path": "analyses[3].inference_settings.inference_level", "value": "cluster", "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "stated"},
- {"op": "set", "path": "analyses[3].inference_settings.cluster_forming_threshold_value", "value": 0.001, "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari", "why": "stated"},
- {"op": "set", "path": "analyses[3].inference_settings.clusterwise_threshold_value", "value": 0.05, "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant", "why": "stated"},
- {"op": "set", "path": "analyses[3].inference_settings.multiple_comparison_method", "value": "FWE", "quote": "cluster-levelpFWE-corr", "why": "stated"},
-
- {"op": "set", "path": "acquisitions[0].magnetic_field_strength_tesla", "value": 3,
+   "local_id": "term_left_dlpfc_seed",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "left dlPFC seed timecourse",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "For first-level analyses, seed-to-voxel functional connectivity analysis was performed for each patient’s baseline and follow-up scan in CONN"
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "continuous",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "within_subject",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "source_definition": {
+    "extraction_status": "extracted",
+    "value": "Mean timecourse of the left dorsolateral prefrontal cortex parcel, used as the seed regressor in the first-level seed-to-voxel model.",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   }
+  },
+  "why": "model_fmri_first_level was emitted with terms: [] and model_fmri_second_level with none either, so the four contrasts had no term of their own and borrowed the fNIRS model's group term. The regressor actually being tested is the seed timecourse: at first level it predicts each voxel, and Table 2's one-sample t-test asks whether its coefficient differs from zero. One term per seed is also what this pipeline produced unprompted on the other seed-based paper (term_racc_seed, term_ascc_seed, term_ba25_seed)."
+ },
+ {
+  "op": "append",
+  "path": "model_estimations[2].terms",
+  "value": {
+   "local_id": "term_right_dlpfc_seed",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "right dlPFC seed timecourse",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "For first-level analyses, seed-to-voxel functional connectivity analysis was performed for each patient’s baseline and follow-up scan in CONN"
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "continuous",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "within_subject",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "source_definition": {
+    "extraction_status": "extracted",
+    "value": "Mean timecourse of the right dorsolateral prefrontal cortex parcel, used as the seed regressor in the first-level seed-to-voxel model.",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   }
+  },
+  "why": "the right parcel is a second seed and therefore a second regressor; without it the left and right analyses are identical at the Effect level"
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[1].inputs_from",
+  "value": [
+   "model_fmri_first_level"
+  ],
+  "why": "The second-level one-sample t-test is run on the first level's connectivity maps, so its cells legitimately name a first-level term. Wiring the stage graph is what makes that reference legible rather than a cross-model mistake."
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].effect.cells[0].term",
+  "value": "term_left_dlpfc_seed",
+  "why": "left parcel, positive coupling"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].effect.cells[0].term",
+  "value": "term_left_dlpfc_seed",
+  "why": "left parcel, anticorrelated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[0].term",
+  "value": "term_right_dlpfc_seed",
+  "why": "right parcel, positive coupling"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].effect.cells[0].term",
+  "value": "term_right_dlpfc_seed",
+  "why": "right parcel, anticorrelated"
+ },
+ {
+  "op": "delete",
+  "path": "analyses[0].effect.cells[0].level",
+  "why": "the cell claimed level 'active'. A continuous regressor has no factor level, and the other seed-based record omits the slot entirely on its continuous cells; the sign is carried by direction."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[1].effect.cells[0].level",
+  "why": "continuous term, no level"
+ },
+ {
+  "op": "delete",
+  "path": "analyses[2].effect.cells[0].level",
+  "why": "continuous term, no level"
+ },
+ {
+  "op": "delete",
+  "path": "analyses[3].effect.cells[0].level",
+  "why": "continuous term, no level"
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].inference_settings.inference_level",
+  "value": "cluster",
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "inference_settings was entirely empty on all four analyses though the methods state the scheme in one sentence"
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].inference_settings.cluster_forming_threshold_value",
+  "value": 0.001,
+  "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].inference_settings.clusterwise_threshold_value",
+  "value": 0.05,
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].inference_settings.multiple_comparison_method",
+  "value": "FWE",
+  "quote": "cluster-levelpFWE-corr",
+  "why": "the table column names the correction"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].inference_settings.inference_level",
+  "value": "cluster",
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].inference_settings.cluster_forming_threshold_value",
+  "value": 0.001,
+  "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].inference_settings.clusterwise_threshold_value",
+  "value": 0.05,
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].inference_settings.multiple_comparison_method",
+  "value": "FWE",
+  "quote": "cluster-levelpFWE-corr",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].inference_settings.inference_level",
+  "value": "cluster",
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].inference_settings.cluster_forming_threshold_value",
+  "value": 0.001,
+  "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].inference_settings.clusterwise_threshold_value",
+  "value": 0.05,
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].inference_settings.multiple_comparison_method",
+  "value": "FWE",
+  "quote": "cluster-levelpFWE-corr",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].inference_settings.inference_level",
+  "value": "cluster",
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].inference_settings.cluster_forming_threshold_value",
+  "value": 0.001,
+  "quote": "using an initial cluster-forming threshold of p <.001 to correct for multiple compari",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].inference_settings.clusterwise_threshold_value",
+  "value": 0.05,
+  "quote": "Voxels surviving a cluster-level corrected threshold of p <.05 were considered significant",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].inference_settings.multiple_comparison_method",
+  "value": "FWE",
+  "quote": "cluster-levelpFWE-corr",
+  "why": "stated"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].magnetic_field_strength_tesla",
+  "value": 3,
   "quote": "MRI was performed using a 3 T scanner (Philips Achieva, Philips Medical Systems, Best, The Netherlands) with a 32-channel head coil.",
-  "why": "stated and left empty"},
- {"op": "set", "path": "acquisitions[0].instrument.manufacturer", "value": "Philips Medical Systems",
-  "quote": "Philips Achieva, Philips Medical Systems, Best, The Netherlands", "why": "named and left empty"},
- {"op": "set", "path": "acquisitions[0].instrument.model", "value": "Achieva",
-  "quote": "Philips Achieva, Philips Medical Systems", "why": "named and left empty"}
+  "why": "stated and left empty"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].instrument.manufacturer",
+  "value": "Philips Medical Systems",
+  "quote": "Philips Achieva, Philips Medical Systems, Best, The Netherlands",
+  "why": "named and left empty"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].instrument.model",
+  "value": "Achieva",
+  "quote": "Philips Achieva, Philips Medical Systems",
+  "why": "named and left empty"
+ }
 ]

@@ -73,14 +73,33 @@ def audit(paper: str) -> list[str]:
 
     # 3. A cell naming a term from a different model than the analysis declares. The
     #    validator resolves local_ids globally, so this is invisible to it.
+    #    A model's `inputs_from` chain counts as its own: a second-level one-sample
+    #    t-test asks whether a *first-level* regressor's coefficient differs from zero,
+    #    so naming that first-level term is the correct description of the effect, not a
+    #    stray reference. Only an unwired jump between models is worth a look.
     owner = walk_terms(record)
+    upstream = {m.get("local_id"): set(m.get("inputs_from") or [])
+                for m in record.get("model_estimations") or []}
+
+    def reachable(start: str | None) -> set[str]:
+        seen, todo = set(), [start] if start else []
+        while todo:
+            current = todo.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            todo.extend(upstream.get(current) or ())
+        return seen
+
     for index, analysis in enumerate(record.get("analyses") or []):
         declared = analysis.get("model_estimation")
+        allowed = reachable(declared)
         for cell in (analysis.get("effect") or {}).get("cells") or []:
             term = cell.get("term")
-            if term and owner.get(term) and declared and owner[term] != declared:
+            if term and owner.get(term) and declared and owner[term] not in allowed:
                 found.append(f"analyses[{index}] declares {declared} but its cell uses "
-                             f"{term}, which belongs to {owner[term]}")
+                             f"{term}, which belongs to {owner[term]} — and that model "
+                             "is not upstream of the declared one")
 
     # 4. An analysed N larger than the cohort it came from.
     sizes = {g.get("local_id"): value(g.get("acquired_count")) or value(g.get("enrolled_count"))
