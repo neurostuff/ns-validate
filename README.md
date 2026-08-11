@@ -390,9 +390,11 @@ python ls.py verify
 Add the second reviewer under **Organization → People**. Overlap is only active if
 `maximum_annotations` reads 2, which both `deploy` and `verify` report.
 
-`deploy/docker-compose.yml` is the production stack -- postgres, and Caddy for
-automatic TLS. It runs locally too if you point `PUBLIC_DOMAIN` at `localhost`, but
-the `docker run` above is faster for a throwaway instance.
+`deploy/docker-compose.yml` is the production stack -- postgres, and Label Studio
+advertised to the host's shared `nginx-proxy` for TLS. It expects that proxy to
+exist, so it is not a substitute for the `docker run` above: use that for a
+throwaway instance, and see [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md) for the
+production arrangement.
 
 ### After the record changes
 

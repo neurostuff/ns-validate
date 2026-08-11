@@ -3,10 +3,19 @@
 #     cd deploy && cp .env.example .env && $EDITOR .env
 #     docker compose up -d
 #
-# Caddy terminates TLS and gets its certificate from Let's Encrypt on first
-# request, so the only prerequisite is that the domain's A record points here and
-# ports 80 and 443 are reachable. See RUNBOOK.md before the first deploy: there are
-# three settings that are safe locally and are not safe on a public host.
+# TLS is not this stack's job. The host runs a shared nginx-proxy + acme-companion
+# (/var/www/proxy) that already holds 80 and 443 for every site on the box, so
+# `labelstudio` advertises itself to it with VIRTUAL_HOST and gets a certificate
+# from LETSENCRYPT_HOST. The prerequisites are the domain's A record pointing here
+# and the external `nginx-proxy` network existing. See RUNBOOK.md before the first
+# deploy: there are three settings that are safe locally and are not safe on a
+# public host.
+#
+# Nothing here may publish a host port. nginx-proxy is the only thing on this
+# machine that binds one, and it reaches every service below over the shared
+# network instead. `expose` is the ceiling: it opens a port to other containers
+# and not to the internet. A published-port mapping anywhere in this file is a bug,
+# and `grep -nE '^\s*ports:' docker-compose.yml` returning nothing is the check.
 
 name: ns-validate
 
@@ -42,6 +51,20 @@ services:
       LABEL_STUDIO_HOST: ${PUBLIC_URL}
       CSRF_TRUSTED_ORIGINS: ${PUBLIC_URL}
 
+      # -- how the proxy finds it -----------------------------------------
+      # nginx-proxy watches the docker socket and writes a vhost for every
+      # container carrying VIRTUAL_HOST. VIRTUAL_PORT is not optional here: the
+      # default is 80 and this listens on 8080, and without it the vhost is
+      # generated pointing at a closed port. acme-companion issues and renews the
+      # certificate for LETSENCRYPT_HOST.
+      #
+      # The proxy sets X-Forwarded-Proto itself, which is what stops Django
+      # redirecting an already-secure request back to http.
+      VIRTUAL_HOST: ${PUBLIC_DOMAIN}
+      VIRTUAL_PORT: "8080"
+      LETSENCRYPT_HOST: ${PUBLIC_DOMAIN}
+      LETSENCRYPT_EMAIL: ${ACME_EMAIL}
+
       # -- the database ---------------------------------------------------
       # `default` IS postgres: `DATABASES_ALL['default'] = DATABASES_ALL['postgresql']`
       # (core/settings/base.py:188). Leaving DJANGO_DB unset would work; naming it
@@ -62,6 +85,24 @@ services:
       # the first login and delete these two lines.
       LABEL_STUDIO_USERNAME: ${ADMIN_EMAIL}
       LABEL_STUDIO_PASSWORD: ${ADMIN_PASSWORD}
+
+      # `ls.py` authenticates as `Authorization: Token <key>` (lsapi.py:94), and 1.23
+      # rejects that by default: "legacy token authentication has been disabled for this
+      # organization". Every ls.py command 401s without this, including `verify`.
+      #
+      # Read only by `create_organization` (organizations/functions.py:20), i.e. once,
+      # on the boot that creates the org. Setting it later does nothing on its own -- an
+      # existing deployment also needs the row flipped:
+      #
+      #   docker compose exec -T labelstudio python - <<'PY'
+      #   import django, os, sys
+      #   sys.path.insert(0, "/label-studio/label_studio")
+      #   os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings.label_studio")
+      #   django.setup()
+      #   from jwt_auth.models import JWTSettings
+      #   JWTSettings.objects.update(legacy_api_tokens_enabled=True)
+      #   PY
+      LABEL_STUDIO_ENABLE_LEGACY_API_TOKEN: "true"
 
       # -- production hardening -------------------------------------------
       # DEBUG defaults to TRUE (base.py:127) and would serve tracebacks with
@@ -89,28 +130,22 @@ services:
       # logs everyone out and invalidates every session token.
       - lsdata:/label-studio/data
       - ../ls_files:/label-studio/files:ro
+    # Reachable from nginx-proxy over the shared network and from nowhere else.
     expose:
       - "8080"
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    depends_on:
-      - labelstudio
-    environment:
-      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN}
-      ACME_EMAIL: ${ACME_EMAIL}
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddydata:/data
-      - caddyconfig:/config
+    networks:
+      - default
+      - nginx-proxy
 
   # The reviewer's chat, as a service rather than something remembered on the
   # host. Opt in with `docker compose --profile chat up -d`, because it is the one
   # part that costs money per question and the rest of the stack works without it.
+  #
+  # Connect it at Settings -> Model -> Connect Model as `http://chat:9090`, over
+  # the compose network. The README's `http://host.docker.internal:9090` is for the
+  # throwaway local `docker run` instance, which has no compose network to resolve
+  # a service name on; here that form would need a published port and there is not
+  # one.
   chat:
     profiles: ["chat"]
     build:
@@ -126,8 +161,13 @@ services:
     expose:
       - "9090"
 
+# Created and owned by /var/www/proxy, shared by every site on this host. External
+# so that a `docker compose down` here cannot take the proxy's network with it.
+networks:
+  nginx-proxy:
+    external: true
+    name: ${NGINX_PROXY_NETWORK:-nginx-proxy}
+
 volumes:
   pgdata:
   lsdata:
-  caddydata:
-  caddyconfig:

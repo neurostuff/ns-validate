@@ -1,20 +1,26 @@
 # Deploying validate.neurostore.xyz
 
-The stack is Label Studio, postgres and Caddy. Caddy gets the certificate itself,
-so the only prerequisite outside this directory is DNS.
+The stack is Label Studio and postgres. TLS is not its job: the host runs a shared
+`nginx-proxy` + `acme-companion` pair that already holds 80 and 443 for every site
+on the box, and `labelstudio` advertises itself to it. See
+[DEPLOYMENT.md](DEPLOYMENT.md) for why it is arranged that way.
 
-Nothing here targets a specific host yet. What follows is what a host has to
-provide and what has to be true before reviewers are let in.
+This targets a host that already runs that proxy. What follows is what such a host
+has to provide and what has to be true before reviewers are let in.
 
 ## Before the first deploy
 
-1. **DNS.** An A record for `validate.neurostore.xyz` pointing at the host, and
-   ports 80 and 443 reachable from the internet. Caddy's ACME challenge needs 80;
-   answering 443 alone is not enough.
-2. **The submodule.** `git submodule update --init`. `record.py` reads the
+1. **DNS.** An A record for `validate.neurostore.xyz` pointing at the host. Ports 80
+   and 443 must be reachable from the internet for the ACME challenge, but this
+   stack does not bind them and must not: `nginx-proxy` already has them.
+2. **The proxy.** The external network must already exist —
+   `docker network ls --filter name=nginx-proxy` has to return a row. This stack
+   joins it; it does not create it, and nothing in `/var/www/proxy` needs editing to
+   add a site.
+3. **The submodule.** `git submodule update --init`. `record.py` reads the
    extraction schema and the priority inventory out of it, so a checkout without it
    cannot even generate a config.
-3. **The input.** `data/` is what this repo reviews and none of it is in git.
+4. **The input.** `data/` is what this repo reviews and none of it is in git.
    `data/records/` holds one schematized study per paper; `data/texts/` holds the
    text each record's offsets address. Without the texts every task points at a URL
    that 404s and the paper pane renders empty.
@@ -28,8 +34,9 @@ provide and what has to be true before reviewers are let in.
 
    `ls.py export` reads `data/records/` by default; `--records-dir` and `--record`
    override it.
-4. **`deploy/.env`.** Copy `.env.example` and fill it in. `POSTGRE_PASSWORD` and
-   `ADMIN_PASSWORD` want `openssl rand -base64 32`.
+5. **`deploy/.env`.** Copy `.env.example` and fill it in. `POSTGRE_PASSWORD` and
+   `ADMIN_PASSWORD` want `openssl rand -base64 32`. Pin `LABEL_STUDIO_VERSION` to a
+   real version rather than leaving it at `latest`.
 
 ## First deploy
 
@@ -37,6 +44,14 @@ provide and what has to be true before reviewers are let in.
 cd deploy
 docker compose up -d
 docker compose logs -f labelstudio        # first boot runs migrations, ~90s
+```
+
+Confirm the stack published nothing. `nginx-proxy` is the only thing on the host
+that may bind a port, and everything here reaches it over the shared network:
+
+```bash
+docker compose ps                 # PORTS reads "8080/tcp", never "0.0.0.0:8080->8080/tcp"
+docker port ns-validate-labelstudio-1    # must print nothing at all
 ```
 
 Then, from the repo root, against the live instance:
@@ -50,6 +65,47 @@ python ls.py lint --against-server
 python ls.py export
 python ls.py deploy
 python ls.py verify
+```
+
+### If every one of those 401s
+
+```
+Authentication token no longer valid: legacy token authentication has been
+disabled for this organization
+```
+
+`ls.py` authenticates as `Authorization: Token <key>` (`lsapi.py:94`) and Label
+Studio 1.23 turns that off per organization by default. The compose file sets
+`LABEL_STUDIO_ENABLE_LEGACY_API_TOKEN=true`, but that is read **only** by
+`create_organization` (`organizations/functions.py:20`) on the boot that creates the
+org — so it fixes a fresh deploy and does nothing for one that already exists. For
+an existing deployment, flip the row:
+
+```bash
+docker compose exec -T labelstudio python - <<'PY'
+import django, os, sys
+sys.path.insert(0, "/label-studio/label_studio")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings.label_studio")
+django.setup()
+from jwt_auth.models import JWTSettings
+print("updated", JWTSettings.objects.update(legacy_api_tokens_enabled=True))
+PY
+```
+
+The token itself is on **Account & Settings → Access Token** in the UI, or out of
+the database if you would rather not click:
+
+```bash
+docker compose exec -T labelstudio python - <<'PY'
+import django, os, sys
+sys.path.insert(0, "/label-studio/label_studio")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "core.settings.label_studio")
+django.setup()
+from django.contrib.auth import get_user_model
+from rest_framework.authtoken.models import Token
+for u in get_user_model().objects.all():
+    print(u.email, Token.objects.get_or_create(user=u)[0].key)
+PY
 ```
 
 `verify` is the check that matters. It asserts the text URL serves 200 and is
