@@ -179,7 +179,22 @@ same two paths in the same order, and `run_extraction.py` prints which one it us
 ran at the model's default while the other three ran at low. It takes one now, defaulting
 to `low`, and the driver passes it through.
 
-### 4d. The corpus is heterogeneous
+### 4d. Every validator error was a shape error
+
+Ten papers produced 54 `validate_record.py` errors and **not one was a wrong value** —
+all four causes were the model mis-forming an `ExtractedValue`, or the builder not doing
+a job the schema had assigned it. Detail and counts in [PAPERS.md](PAPERS.md); the
+important part is that all four are deterministic to repair, so they are repaired in
+`build_record.py` and reported per paper rather than re-prompted. Rebuilding ten records
+from payloads already on disk costs nothing, where re-extracting them costs an hour and
+real money.
+
+The collapsed-wrapper case is the one to remember: `"extraction_status": 0.05` instead of
+`{"extraction_status": "extracted", "value": 0.05}`. It is invalid against the schema
+*and* it breaks `ls.py export`, whose task contract requires `llm_status` to be a string —
+one paper failed to export at all until it was fixed.
+
+### 4e. The corpus is heterogeneous
 
 `sync_texts.py` wants `source/pubget/article.xml`, `source/pubget/tables/`, and
 `processed/pubget/{text,tables,analyses,coordinates,metadata}`. Across all 39,270 studies
@@ -226,7 +241,8 @@ does not mention medication does not establish that the cohort was unmedicated.
 count, then remaining slots filled with the richest papers. Coverage beats quality
 deliberately: a tenth good factorial paper is worth less than the only mediation one.
 
-The resulting set and its axis matrix are in [PAPERS.md](PAPERS.md).
+The resulting set, its axis matrix and what the extraction produced are in
+[PAPERS.md](PAPERS.md).
 
 ---
 
