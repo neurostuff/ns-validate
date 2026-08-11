@@ -1,0 +1,133 @@
+# Production stack for validate.neurostore.xyz.
+#
+#     cd deploy && cp .env.example .env && $EDITOR .env
+#     docker compose up -d
+#
+# Caddy terminates TLS and gets its certificate from Let's Encrypt on first
+# request, so the only prerequisite is that the domain's A record points here and
+# ports 80 and 443 are reachable. See RUNBOOK.md before the first deploy: there are
+# three settings that are safe locally and are not safe on a public host.
+
+name: ns-validate
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRE_NAME}
+      POSTGRES_USER: ${POSTGRE_USER}
+      POSTGRES_PASSWORD: ${POSTGRE_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Label Studio runs migrations on boot and fails outright if the database is
+      # not accepting connections yet, so this gate is not optional.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRE_USER} -d ${POSTGRE_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  labelstudio:
+    image: heartexlabs/label-studio:${LABEL_STUDIO_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # -- where it thinks it is ------------------------------------------
+      # Django builds absolute URLs from this, and rejects a POST whose Origin is
+      # not trusted. Both have to name the public scheme and host or the login form
+      # fails CSRF with nothing useful in the response.
+      LABEL_STUDIO_HOST: ${PUBLIC_URL}
+      CSRF_TRUSTED_ORIGINS: ${PUBLIC_URL}
+
+      # -- the database ---------------------------------------------------
+      # `default` IS postgres: `DATABASES_ALL['default'] = DATABASES_ALL['postgresql']`
+      # (core/settings/base.py:188). Leaving DJANGO_DB unset would work; naming it
+      # keeps the choice visible.
+      DJANGO_DB: default
+      POSTGRE_HOST: db
+      POSTGRE_PORT: 5432
+      POSTGRE_NAME: ${POSTGRE_NAME}
+      POSTGRE_USER: ${POSTGRE_USER}
+      POSTGRE_PASSWORD: ${POSTGRE_PASSWORD}
+
+      # -- who may get in -------------------------------------------------
+      # Invite only. Without this anyone who finds the URL can create an account
+      # and see every paper and every annotation, because open source has no
+      # project-membership gate: everyone in the organization sees everything.
+      DISABLE_SIGNUP_WITHOUT_LINK: "true"
+      # The bootstrap admin, created on first boot only. Change the password after
+      # the first login and delete these two lines.
+      LABEL_STUDIO_USERNAME: ${ADMIN_EMAIL}
+      LABEL_STUDIO_PASSWORD: ${ADMIN_PASSWORD}
+
+      # -- production hardening -------------------------------------------
+      # DEBUG defaults to TRUE (base.py:127) and would serve tracebacks with
+      # settings in them to anyone who triggers a 500.
+      DEBUG: "0"
+      DEBUG_MODAL_EXCEPTIONS: "0"
+      SESSION_COOKIE_SECURE: "1"
+      CSRF_COOKIE_SECURE: "1"
+
+      # -- serving the paper texts ----------------------------------------
+      # Necessary and not sufficient: each project also needs a
+      # LocalFilesImportStorage row whose path prefixes this one, which
+      # `ls.py deploy` creates. Without the row every text URL 404s and the paper
+      # pane renders empty with no error.
+      LOCAL_FILES_SERVING_ENABLED: "true"
+      LOCAL_FILES_DOCUMENT_ROOT: /label-studio/files
+
+      # The chat backend answers a /predict within this; Label Studio abandons the
+      # question at the timeout and tells the reviewer nothing, so it sits above
+      # the backend's own.
+      ML_TIMEOUT_PREDICT: "180"
+    volumes:
+      # SECRET_KEY is generated into the data directory on first boot and read
+      # from there afterwards (settings/label_studio.py:9), so losing this volume
+      # logs everyone out and invalidates every session token.
+      - lsdata:/label-studio/data
+      - ../ls_files:/label-studio/files:ro
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - labelstudio
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+
+  # The reviewer's chat, as a service rather than something remembered on the
+  # host. Opt in with `docker compose --profile chat up -d`, because it is the one
+  # part that costs money per question and the rest of the stack works without it.
+  chat:
+    profiles: ["chat"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_API_GATEWAY: ${OPENAI_API_GATEWAY}
+    command: ["python", "ls.py", "chat", "--port", "9090", "--files-root", "/srv/files"]
+    volumes:
+      - ../ls_files:/srv/files:ro
+    expose:
+      - "9090"
+
+volumes:
+  pgdata:
+  lsdata:
+  caddydata:
+  caddyconfig:

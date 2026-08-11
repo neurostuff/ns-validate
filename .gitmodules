@@ -1,0 +1,3 @@
+[submodule "study-schema"]
+	path = study-schema
+	url = git@github.com:neurostuff/study_schema.git

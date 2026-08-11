@@ -1,0 +1,5 @@
+# The layer is standard library apart from these two.
+#   PyYAML   reads the extraction schema and the priority inventory
+#   openai   only `ls.py chat`; everything else runs without it
+PyYAML>=6
+openai>=1.40
