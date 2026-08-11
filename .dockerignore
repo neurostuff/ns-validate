@@ -1,0 +1,13 @@
+# The image needs the code and the submodule. Everything else is either bulk
+# source material, a local artifact, or someone else's repository.
+.git
+data
+ls_data
+ls_files
+ls_tasks
+backup
+label-studio
+.venv
+__pycache__
+**/__pycache__
+tests
