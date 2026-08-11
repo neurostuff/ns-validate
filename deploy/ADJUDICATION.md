@@ -172,14 +172,35 @@ estimated over all 49. But there is no way to say *that*. `AnalysisGroup` links 
 to an analysis in the role "this is who was analysed", and there is no second role for
 "this is who defined the region". The subgroups now look orphaned.
 
-### C. A tested null result still has nowhere to go
+### C. A tested null survives only if the authors tabulated it
 
-`TgcHKMRfrVog` compared healthy volunteers with patients at baseline and found nothing;
-`group_hv` therefore participates in no analysis. This is the same finding
-`baseline-run.md` recorded, reproduced on a fourth paper — and it is what the audit's
-"group analysed by nothing" flag actually detects most of the time. Scoping extraction to
-coordinate-bearing analyses means the record cannot distinguish an effect tested and null
-from an effect never tested.
+`baseline-run.md` records this as "a tested null result has nowhere to go". On these ten
+papers that is too strong, and the narrower version is more useful.
+
+A tested null **is** an analysis — specified, run, reported, yielding no coordinates — and
+the schema represents one perfectly well. `TgcHKMRfrVog` contains four:
+
+```
+[2] Baseline rsFC with BA25                               group_mdd, n=30,  0 foci
+[4] CBT change: rsFC with aSCC, percent reduction in BDI  group_mdd, n=19,  0 foci
+[6] CBT change: rsFC with rACC, percent reduction in BDI  group_mdd, n=19,  0 foci
+[8] CBT change: rsFC with BA25, pre > post vs change BDI  group_mdd, n=19,  0 foci
+```
+
+They survived because the authors gave each one a row in Table 1 reading
+`No suprathreshold clusters`. Stage 1 read the row-group, made an analysis, and found no
+coordinates in it. The record says "tested in 30 patients, no foci", which is right.
+
+What is lost is a null reported **only in prose**. The same paper has two: the HV-versus-MDD
+baseline ANCOVA ("yielded no significant results") and Hypothesis 3 ("Whole-brain baseline
+rsFC with SCC did not predict clinical improvement"), the latter with a leave-one-out
+statistical-learning apparatus behind it. Neither appears in a table, so neither exists in
+the record — and that, not any schema limitation, is why `group_hv` is analysed by nothing.
+
+So the constraint is that extraction reads tables, and whether a null is recoverable
+depends on an authorial convention that varies between papers. Worth knowing before the
+"group analysed by nothing" flag is read as an extraction defect: here it is a faithful
+report of what the paper tabulated.
 
 ### D. `Cell.direction` demands a sign from tests that have none
 
