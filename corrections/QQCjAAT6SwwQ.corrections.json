@@ -1,10 +1,94 @@
 [
- {"op": "set", "path": "model_estimations[1].terms[2].local_id", "value": "term_group_in_mi_model",
-  "why": "term_group was declared in both linear mixed-effects models, as were term_age, term_sex and term_education. Nothing catches this: check_local_ids verifies that a reference resolves, and both declarations resolve, so a Cell.term of 'term_group' names two different ModelTerms and the record cannot say which model's group effect it means. The seven analyses all declare model_lme_connectivity, so the duplicates in the misperception-index model are the ones renamed."},
- {"op": "set", "path": "model_estimations[1].terms[3].local_id", "value": "term_age_in_mi_model",
-  "why": "duplicate of the covariate in model_lme_connectivity"},
- {"op": "set", "path": "model_estimations[1].terms[4].local_id", "value": "term_sex_in_mi_model",
-  "why": "duplicate of the covariate in model_lme_connectivity"},
- {"op": "set", "path": "model_estimations[1].terms[5].local_id", "value": "term_education_in_mi_model",
-  "why": "duplicate of the covariate in model_lme_connectivity"}
+ {
+  "op": "set",
+  "path": "model_estimations[1].terms[2].local_id",
+  "value": "term_group_in_mi_model",
+  "why": "term_group was declared in both linear mixed-effects models, as were term_age, term_sex and term_education. Nothing catches this: check_local_ids verifies that a reference resolves, and both declarations resolve, so a Cell.term of 'term_group' names two different ModelTerms and the record cannot say which model's group effect it means. The seven analyses all declare model_lme_connectivity, so the duplicates in the misperception-index model are the ones renamed."
+ },
+ {
+  "op": "set",
+  "path": "model_estimations[1].terms[3].local_id",
+  "value": "term_age_in_mi_model",
+  "why": "duplicate of the covariate in model_lme_connectivity"
+ },
+ {
+  "op": "set",
+  "path": "model_estimations[1].terms[4].local_id",
+  "value": "term_sex_in_mi_model",
+  "why": "duplicate of the covariate in model_lme_connectivity"
+ },
+ {
+  "op": "set",
+  "path": "model_estimations[1].terms[5].local_id",
+  "value": "term_education_in_mi_model",
+  "why": "duplicate of the covariate in model_lme_connectivity"
+ },
+ {
+  "op": "append",
+  "path": "model_estimations[0].terms",
+  "why": "model_lme_connectivity declares group and sleep stage and no product of them -- interaction_with is empty on both -- while four of its analyses are named for a group-by-stage interaction. Without the column, representing-models.md's step 1 can never fire and every interaction falls through to a rule about its component terms. The visible cost: analyses[5] 'Group-by-stage interaction' and analyses[6] 'Group effect' carry identical cells, so an interaction and a main effect are the same record. The sibling model already does this correctly with term_group_mi.",
+  "value": {
+   "local_id": "term_group_x_stage",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "group × sleep stage",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Group-by-stage interaction"
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "categorical",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "interaction_with": [
+    "term_group",
+    "term_stage"
+   ],
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "mixed",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   }
+  }
+ },
+ {
+  "op": "raw",
+  "path": "analyses[5].effect.cells",
+  "why": "An interaction F-test is 'an unsigned cell on t-dx-x-load' (representing-models.md §3.1 and the worked 2x2). The chi-square this row reports is unsigned by construction, so one unsigned cell on the product column is the whole effect -- and it is what distinguishes this analysis from the main effect of group beside it. The group cells go: averaging over a factor is the absence of its cells, and this does not average over group, it crosses it.",
+  "value": [
+   {
+    "term": "term_group_x_stage",
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "not_applicable",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Group-by-stage interaction"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
 ]

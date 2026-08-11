@@ -1000,38 +1000,6 @@ class Exporter:
             [comparison, ""] + [f"- {label}: {value}" for label, value in facts if value]
         )
 
-    def _statistic(self, statistic: Mapping[str, Any], analysis: Mapping[str, Any]) -> dict[str, Any]:
-        """The statistic panel, and the verdicts that have something to judge.
-
-        Both derived from what the record holds. An analysis with no family and no
-        degrees of freedom gets an empty gate, so the block does not render at all --
-        a radio group over an empty summary reads as a question the reviewer skipped
-        rather than one that never applied. And an option is offered only when its
-        subject exists: on this corpus every analysis records a family and none
-        records a df, so `family_wrong` is always askable and `df_wrong` never is.
-        """
-
-        family = record_module.unwrap(statistic.get("family"))
-        numerator = record_module.unwrap(statistic.get("degrees_of_freedom_numerator"))
-        denominator = record_module.unwrap(statistic.get("degrees_of_freedom_denominator"))
-        has_df = bool(numerator or denominator)
-        if not family and not has_df:
-            return {"statistic": []}
-
-        summary = "  ·  ".join(
-            filter(
-                None,
-                [
-                    f"**{family}**" if family else "",
-                    f"df {numerator}/{denominator}" if has_df else "",
-                    str(analysis.get("model_estimation") or ""),
-                ],
-            )
-        )
-        # No `options`: the editor now takes the family and the degrees of freedom
-        # themselves, from the schema's vocabulary, rather than a verdict about them.
-        return {"statistic": [{"summary": summary}]}
-
     #: Which direction control value a recorded cell means. `unstated` is a real
     #: answer, not a missing one: both F-test main effects in the baseline corpus
     #: carry it, and folding it onto `absent` rendered an omnibus test as "every
@@ -1100,7 +1068,6 @@ class Exporter:
                 table_html=table_html,
                 rows=rows,
                 labels=[{"value": name, "background": colour} for name, colour in labelled],
-                **self._statistic(statistic, analysis),
                 **{
                     kind.gate: [
                         {
