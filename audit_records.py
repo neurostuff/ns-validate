@@ -180,6 +180,34 @@ def audit(paper: str) -> list[str]:
                     f"it {claimed or '[none]'} -- one analysis, two directions, so this "
                     "row-group needs splitting")
 
+    # 12. Two independent reads of the same table disagreeing about the statistic.
+    #     The extraction reads the caption and stage 1 reads the column header, and a
+    #     paper can say different things in the two: "two-sample T-test" over a column
+    #     headed "Peak Voxel (Z)". They agree 48 times in 50 here, so a disagreement is
+    #     worth a look rather than noise.
+    if stage1.is_file():
+        kinds = {"t-statistic": "t", "z-statistic": "z", "f-statistic": "f",
+                 "correlation": "correlation", "beta": "beta"}
+        table_map = TEXTS / paper / "stage1" / "table-map.json"
+        mapping = json.loads(table_map.read_text("utf-8")) if table_map.is_file() else {}
+        by_table: dict[str, set[str]] = {}
+        for parsed in json.loads(stage1.read_text("utf-8")).get("analyses") or []:
+            local = mapping.get(parsed.get("table_id"))
+            for point in parsed.get("points") or []:
+                for entry in point.get("values") or []:
+                    if entry.get("kind") in kinds:
+                        by_table.setdefault(local, set()).add(kinds[entry["kind"]])
+        for index, analysis in enumerate(record.get("analyses") or []):
+            family = value(((analysis.get("effect") or {}).get("statistic") or {})
+                           .get("family"))
+            seen = set().union(*(by_table.get(t, set())
+                                 for t in analysis.get("tables") or [])) if \
+                analysis.get("tables") else set()
+            if family and len(seen) == 1 and family not in seen:
+                found.append(f"analyses[{index}] records statistic family "
+                             f"'{family}' but the table's own values are "
+                             f"'{seen.pop()}'")
+
     # 8. An arm nothing reaches. Both routes count: the schema puts the arm on a Group
     #    in a parallel design and on a FactorLevel in a crossover ("the arm is a
     #    property of a Condition here, not of a Group"), so checking only Group.arm

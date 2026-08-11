@@ -1,0 +1,10 @@
+[
+ {"op": "set", "path": "analyses[0].effect.statistic.family", "value": "z",
+  "quote": "| Region              | Cluster size | Peak Voxel (Z) | Cluster FWE P-value | MNI coordinate(mm) X | MNI coordinate(mm) Y | MNI coordinate(mm) Z |",
+  "value_source": "generated",
+  "why": "The extraction read the caption, 'Regional activations in two-sample T-test of men vs. women', and recorded family t. The column the table actually reports is 'Peak Voxel (Z)' and its values -- 6.85, 6.63, 6.15 -- are Z scores; SPM routinely converts T peaks to Z for reporting. Statistic.family describes the statistic reported for the foci, which is z. Caught by stage 1 parsing the column header while the extraction read the caption: the two agree on 48 of 50 analyses across these ten papers and this is one of the two disagreements."},
+ {"op": "set", "path": "analyses[1].effect.statistic.family", "value": "z",
+  "quote": "| Region              | Cluster size | Peak Voxel (Z) | Cluster FWE P-value | MNI coordinate(mm) X | MNI coordinate(mm) Y | MNI coordinate(mm) Z |",
+  "value_source": "generated",
+  "why": "same table, same column"}
+]
