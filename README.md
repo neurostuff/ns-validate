@@ -31,6 +31,7 @@ against move together. Precisely:
 | `storage-parameter-priorities.yaml` | which fields matter most: the triage priority, and what a descriptor is built from |
 | `schema_utils` | reads those files |
 | `text_index` | the normalization and sha256 that `ExtractionMetadata.source_text_hash` *is* |
+| `table_parse` | reads a coordinate table out of pubget's CSV. That repo inlines each table into the paper text, so it holds the parser and this repo imports it rather than keeping a second copy |
 
 The **extraction** schema, never the storage one. They are the same shape — one is a
 projection of the other — but only the extraction side wraps a value in
@@ -115,7 +116,8 @@ staging.py    put the text where Label Studio can serve it, refuse if it is wron
               and check that an offset still addresses what it claims to
 tasks.py      one emitter per kind
 answers.py    read answers back into the record's vocabulary
-tables.py     coordinate tables: parse, attribute each row to an analysis, render
+tables.py     coordinate tables: attribute each row to an analysis, render the
+              grid. Parsing comes from the submodule's table_parse
 chat.py       the ML backend
 ls.py         the CLI
 ```
