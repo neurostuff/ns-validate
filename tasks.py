@@ -1016,13 +1016,8 @@ class Exporter:
         denominator = record_module.unwrap(statistic.get("degrees_of_freedom_denominator"))
         has_df = bool(numerator or denominator)
         if not family and not has_df:
-            return {"statistic": [], "options": []}
+            return {"statistic": []}
 
-        wanted = ["statistic_correct"]
-        if family:
-            wanted.append("family_wrong")
-        # Exactly one of these is answerable, and which one depends on the record.
-        wanted.append("df_wrong" if has_df else "df_absent")
         summary = "  ·  ".join(
             filter(
                 None,
@@ -1033,12 +1028,9 @@ class Exporter:
                 ],
             )
         )
-        return {
-            "statistic": [{"summary": summary}],
-            "options": [
-                {"value": value, "hint": spec.STATISTIC_VERDICTS[value]} for value in wanted
-            ],
-        }
+        # No `options`: the editor now takes the family and the degrees of freedom
+        # themselves, from the schema's vocabulary, rather than a verdict about them.
+        return {"statistic": [{"summary": summary}]}
 
     #: Which direction control value a recorded cell means. `unstated` is a real
     #: answer, not a missing one: both F-test main effects in the baseline corpus
@@ -1078,15 +1070,23 @@ class Exporter:
                 for index, row in enumerate(rows)
             ]
 
-            definition = (
-                analysis.get("definition")
-                if isinstance(analysis.get("definition"), Mapping)
-                else {}
-            )
-            sets = ((definition.get("evidence") or {}).get("sets")) or []
-            results = self._spans(
-                spec.instance(kind.name, "spans"), sets, "definition"
-            ) + results
+            # Two labels, not one. The definition is what the analysis *is* and the
+            # interpretation is what the authors made of it, and they are quoted from
+            # different sentences -- often different sections. One shared label made
+            # the second invisible: its spans were never drawn, so a reviewer judging
+            # whether the record matched the paper saw only half of what the record
+            # claims to have read.
+            labelled: list[tuple[str, str]] = []
+            for slot, label in (("definition", "definition"),
+                                ("interpretations", "interpretation")):
+                field = analysis.get(slot) if isinstance(analysis.get(slot), Mapping) else {}
+                sets = ((field.get("evidence") or {}).get("sets")) or []
+                if sets:
+                    labelled.append((label, self._palette(len(labelled) + 1)))
+                    results = self._spans(
+                        spec.instance(kind.name, "spans"), sets, label
+                    ) + results
+            sets = labelled
 
             table_id, table_html, parsed_line = self._contrast_grid(analysis)
             statistic = effect.get("statistic") or {}
@@ -1099,7 +1099,7 @@ class Exporter:
                 coordinate_status=self.record.coordinate_status(analysis, self.counts),
                 table_html=table_html,
                 rows=rows,
-                labels=[{"value": "definition", "background": self._palette(1)}] if sets else [],
+                labels=[{"value": name, "background": colour} for name, colour in labelled],
                 **self._statistic(statistic, analysis),
                 **{
                     kind.gate: [
@@ -1115,8 +1115,8 @@ class Exporter:
                             + (
                                 ""
                                 if sets
-                                else "  ·  no evidence highlighted: the record's "
-                                "definition carries no span"
+                                else "  ·  no evidence highlighted: neither the "
+                                "definition nor the interpretation carries a span"
                             ),
                             "body": self._paraphrase(analysis, rows),
                         }

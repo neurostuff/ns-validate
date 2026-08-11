@@ -239,6 +239,7 @@ CONTRAST_VERDICTS: Vocabulary = (
     ("wrong_axis", "The comparison is on the wrong term"),
     ("cells_wrong", "A cell is missing, or one is here that should not be"),
     ("statistic_wrong", "The statistic or its degrees of freedom are wrong"),
+    ("metadata_wrong", "A fact in the summary above is wrong"),
     ("upstream_wrong", "This analysis should not exist in this shape -- see the inventory task"),
     ("uncertain", "Cannot determine from the paper"),
 )
@@ -315,12 +316,20 @@ DIRECTIONS: Vocabulary = (
 #: degrees of freedom, so a fixed `df_wrong` asked every reviewer about a value that
 #: was never there. `df_absent` is the half that *is* answerable when the record has
 #: none, because it asks about the paper rather than the record.
-STATISTIC_VERDICTS: dict[str, str] = {
-    "statistic_correct": "Right as recorded",
-    "family_wrong": "The wrong statistic family",
-    "df_wrong": "The degrees of freedom are wrong",
-    "df_absent": "The paper reports degrees of freedom the record omits",
-}
+#: `Statistic` is in `record.STRUCTURAL_CLASSES` and so emits no value tasks: on ten
+#: papers, `Measure` produced 12 and `InferenceSettings` 16 while `Statistic` produced
+#: none. This editor is the only place the family and the two degrees of freedom are
+#: ever reviewed, so it takes the values themselves rather than a verdict about them.
+#: The family's vocabulary is the schema's, read at build time.
+STATISTIC_FAMILIES: Vocabulary = tuple(
+    (value, hint)
+    for value, hint in (
+        ("t", "Student's t"), ("z", "Z score"), ("f", "F ratio"),
+        ("chi_square", "chi-square"), ("likelihood_ratio", "likelihood ratio"),
+        ("beta", "regression coefficient"), ("correlation", "correlation"),
+        ("unstated", "the paper does not say"),
+    )
+)
 
 #: How a highlighted passage relates to the value, judged per span while drawing
 #: it. Not the same axis as `ValueSource`, which is a property of the value

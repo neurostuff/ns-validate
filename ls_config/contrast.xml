@@ -385,6 +385,19 @@
         <View className="ns-para">
           <Markdown value="$gate_contrast[{{i}}].body" />
         </View>
+        <Header value="Direction per term" size="5" />
+        <Repeater on="$rows" indexFlag="{{j}}">
+          <View className="ns-cell">
+            <Header value="$rows[{{j}}].label" size="5" />
+            <Choices name="contrast_row_{{i}}_{{j}}" toName="paper" choice="single-radio" showInline="false" layout="inline" smart="false">
+              <Choice value="positive" hint="Weighted positively, or a positive fitted coefficient" />
+              <Choice value="negative" hint="Weighted negatively, or the lesser side of the comparison" />
+              <Choice value="absent" hint="Not in this contrast -- adjusted for, or a zero weight" />
+              <Choice value="unstated" hint="Tested, but the record does not say which way -- an omnibus F, say" />
+              <Choice value="not_applicable" hint="The question does not arise for this term" />
+            </Choices>
+          </View>
+        </Repeater>
         <Header value="Does the record say what the paper says?" size="5" />
         <Choices name="contrast_verdict_{{i}}" toName="paper" choice="multiple" showInline="false" required="true" requiredMessage="Answer 'Does the record say what the paper says?'" smart="false">
           <Choice value="accept" hint="The record says what the paper says" />
@@ -392,36 +405,34 @@
           <Choice value="wrong_axis" hint="The comparison is on the wrong term" />
           <Choice value="cells_wrong" hint="A cell is missing, or one is here that should not be" />
           <Choice value="statistic_wrong" hint="The statistic or its degrees of freedom are wrong" />
+          <Choice value="metadata_wrong" hint="A fact in the summary above is wrong" />
           <Choice value="upstream_wrong" hint="This analysis should not exist in this shape -- see the inventory task" />
           <Choice value="uncertain" hint="Cannot determine from the paper" />
         </Choices>
         <Header value="Where this contrast is reported" size="5" />
         <Labels name="contrast_spans_{{i}}" toName="paper" value="$labels" showInline="false" smart="false" />
         <View visibleWhen="choice-unselected" whenTagName="contrast_verdict_{{i}}" whenChoiceValue="accept">
-          <Header value="Direction per term" size="5" />
-          <Repeater on="$rows" indexFlag="{{j}}">
-            <View className="ns-cell">
-              <Header value="$rows[{{j}}].label" size="5" />
-              <Choices name="contrast_row_{{i}}_{{j}}" toName="paper" choice="single-radio" showInline="false" layout="inline" smart="false">
-                <Choice value="positive" hint="Weighted positively, or a positive fitted coefficient" />
-                <Choice value="negative" hint="Weighted negatively, or the lesser side of the comparison" />
-                <Choice value="absent" hint="Not in this contrast -- adjusted for, or a zero weight" />
-                <Choice value="unstated" hint="Tested, but the record does not say which way -- an omnibus F, say" />
-                <Choice value="not_applicable" hint="The question does not arise for this term" />
-              </Choices>
-              <TextArea name="contrast_label_{{i}}_{{j}}" toName="paper" rows="1" editable="true" maxSubmissions="1" placeholder="source wording" smart="false" />
-            </View>
-          </Repeater>
           <View visibleWhen="choice-selected" whenTagName="contrast_verdict_{{i}}" whenChoiceValue="statistic_wrong">
             <Repeater on="$statistic" indexFlag="{{j}}">
               <View className="ns-card">
                 <Markdown value="$statistic[{{j}}].summary" />
               </View>
-              <Choices name="contrast_stat_{{i}}_{{j}}" toName="paper" choice="single-radio" value="$options" showInline="true" smart="false" />
-              <View visibleWhen="choice-selected" whenTagName="contrast_stat_{{i}}_{{j}}" whenChoiceValue="family_wrong,df_wrong,df_absent">
-                <TextArea name="contrast_statnote_{{i}}_{{j}}" toName="paper" rows="1" editable="true" maxSubmissions="1" placeholder="what the paper reports, e.g. F(1,57) or t(33)" smart="false" />
-              </View>
+              <Choices name="contrast_statfamily_{{i}}_{{j}}" toName="paper" choice="single-radio" showInline="false" layout="inline" smart="false">
+                <Choice value="t" hint="Student's t" />
+                <Choice value="z" hint="Z score" />
+                <Choice value="f" hint="F ratio" />
+                <Choice value="chi_square" hint="chi-square" />
+                <Choice value="likelihood_ratio" hint="likelihood ratio" />
+                <Choice value="beta" hint="regression coefficient" />
+                <Choice value="correlation" hint="correlation" />
+                <Choice value="unstated" hint="the paper does not say" />
+              </Choices>
+              <TextArea name="contrast_statdfnum_{{i}}_{{j}}" toName="paper" rows="1" editable="true" maxSubmissions="1" placeholder="numerator df, if the paper gives one" smart="false" />
+              <TextArea name="contrast_statdfden_{{i}}_{{j}}" toName="paper" rows="1" editable="true" maxSubmissions="1" placeholder="denominator df, e.g. the 33 in t(33)" smart="false" />
             </Repeater>
+          </View>
+          <View visibleWhen="choice-selected" whenTagName="contrast_verdict_{{i}}" whenChoiceValue="metadata_wrong">
+            <TextArea name="contrast_metanote_{{i}}" toName="paper" rows="2" editable="true" maxSubmissions="1" placeholder="which line, and what the paper says -- the analysed n and the table it is reported in are only reviewable here; measure, scope and prespecification are also asked one by one in the value project" smart="false" />
           </View>
         </View>
       </Repeater>

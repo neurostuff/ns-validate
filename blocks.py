@@ -360,6 +360,18 @@ def _contrast_extras(gate: ElementTree.Element, kind: Kind) -> None:
     x.meta(gate, "The record says")
     x.panel(gate, "ns-para", _gate_field(kind, "body"))
 
+    # The cells, above the question rather than inside the gated editor. Asking
+    # "does the record say what the paper says?" while the directions it says are
+    # hidden behind the answer made the verdict unanswerable from what was on
+    # screen -- the same reason `model` does not gate its term list. Setting a
+    # direction is also how `direction_wrong` gets corrected, so the control and
+    # the verdict it justifies are now one glance apart.
+    x.header(gate, kind.rows)
+    rows = x.repeater(gate, "$rows", 1)
+    card = x.sub(rows, "View", className="ns-cell")
+    x.header(card, f"{x.item('rows', 1)}.label")
+    x.choices(card, kind.named("row", 2), spec.DIRECTIONS, layout="inline")
+
 
 def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     """A direction per term, then the statistic if the record holds one.
@@ -370,13 +382,6 @@ def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     assertion instead of an oversight, and `unstated`, which is what an omnibus F
     reports.
     """
-
-    x.header(editor, kind.rows)
-    rows = x.repeater(editor, "$rows", 1)
-    card = x.sub(rows, "View", className="ns-cell")
-    x.header(card, f"{x.item('rows', 1)}.label")
-    x.choices(card, kind.named("row", 2), spec.DIRECTIONS, layout="inline")
-    x.textarea(card, kind.named("label", 2), "source wording", rows=1)
 
     # Twice gated. `$statistic` because an analysis whose record holds no statistic
     # has nothing here to judge, and a radio group over an empty summary reads as a
@@ -395,16 +400,43 @@ def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     stat_gate = x.when(editor, spec.Editor("when", ("statistic_wrong",)), kind.verdict)
     stat = x.repeater(stat_gate, "$statistic", 1)
     x.panel(stat, "ns-card", f"{x.item('statistic', 1)}.summary")
-    x.dynamic_choices(stat, kind.named("stat", 2), "$options", inline=True)
-    # Only once something has been called wrong, and it says what to write rather
-    # than naming the field again: a statistic is a family and two degrees of
-    # freedom, so "corrected statistic" would not say which of them was wanted.
-    # `choice-selected` over the wrong verdicts rather than `choice-unselected`
-    # over the right one, because the latter is true before anything is answered
-    # and the box would greet the reviewer empty and unexplained.
-    wrong = tuple(v for v in spec.STATISTIC_VERDICTS if v != "statistic_correct")
-    fix = x.when(stat, spec.Editor("when", wrong), kind.named("stat", 2))
-    x.textarea(fix, kind.named("statnote", 2), "what the paper reports, e.g. F(1,57) or t(33)", rows=1)
+    # The values themselves, not a verdict about them. `Statistic` emits no value
+    # tasks -- it is in `record.STRUCTURAL_CLASSES` -- so a verdict here would have
+    # named a fault and left the correction with nowhere to be written. The family
+    # is the schema's own vocabulary; the degrees of freedom are free text because a
+    # paper writes them as `F(1,57)` or `t(33)` or omits the numerator entirely.
+    x.choices(stat, kind.named("statfamily", 2), spec.STATISTIC_FAMILIES, layout="inline")
+    x.textarea(stat, kind.named("statdfnum", 2), "numerator df, if the paper gives one", rows=1)
+    x.textarea(stat, kind.named("statdfden", 2), "denominator df, e.g. the 33 in t(33)", rows=1)
+
+    _contrast_metadata(
+        x.when(editor, spec.Editor("when", ("metadata_wrong",)), kind.verdict), kind
+    )
+
+
+def _contrast_metadata(editor: ElementTree.Element, kind: Kind) -> None:
+    """Where a wrong summary fact is written down.
+
+    The summary's lines do not share a home. `measure`, `scope` and
+    `prespecification` are ordinary values and the value project asks about each of
+    them field by field -- 12, 8 and 4 tasks on one paper -- so correcting them here
+    would put the same assertion in two projects and leave adjudication to reconcile
+    a record with itself. `sample` and `reported in` have no home at all:
+    `AnalysisGroup` is structural and `tables` is a reference, so neither is asked
+    anywhere else.
+
+    One box for both cases rather than a form: what is being reported is which line
+    is wrong, and for the two that are only reviewable here, what it should say.
+    """
+
+    x.textarea(
+        editor,
+        kind.named("metanote"),
+        "which line, and what the paper says -- the analysed n and the table it is "
+        "reported in are only reviewable here; measure, scope and prespecification "
+        "are also asked one by one in the value project",
+        rows=2,
+    )
 
 
 def _contrast_sample(size: int) -> dict[str, Any]:
@@ -416,9 +448,6 @@ def _contrast_sample(size: int) -> dict[str, Any]:
         ),
         "rows": [{"label": f"group : cohort {i}"} for i in range(size)],
         "statistic": [{"summary": "**t**  ·  df 33  ·  glm_0"}],
-        "options": [
-            {"value": value, "hint": hint} for value, hint in spec.STATISTIC_VERDICTS.items()
-        ],
         "labels": [{"value": "definition", "background": spec.PALETTE[1]}],
     }
 
