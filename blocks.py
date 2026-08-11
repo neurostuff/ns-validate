@@ -378,10 +378,22 @@ def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     x.choices(card, kind.named("row", 2), spec.DIRECTIONS, layout="inline")
     x.textarea(card, kind.named("label", 2), "source wording", rows=1)
 
-    # Gated, because an analysis whose record holds no statistic has nothing here
-    # to judge, and a radio group over an empty summary reads as a question the
-    # reviewer skipped rather than one that never applied.
-    stat = x.repeater(editor, "$statistic", 1)
+    # Twice gated. `$statistic` because an analysis whose record holds no statistic
+    # has nothing here to judge, and a radio group over an empty summary reads as a
+    # question the reviewer skipped rather than one that never applied.
+    #
+    # And behind `statistic_wrong`, because the statistic is the one thing in this
+    # editor that is not about the cells: a reviewer who ticked `direction_wrong`
+    # was being asked to re-affirm a statistic they had said nothing about. It is
+    # the verdict that already carries the claim, and this only refines it into
+    # which half is wrong. Possible now that the verdict takes several ticks --
+    # while it was one radio, saying the statistic was wrong meant not saying the
+    # direction was.
+    #
+    # Nothing is lost by dropping the affirmative: `accept` asserts the whole
+    # contrast, statistic included, and `statistic_correct` said no more than that.
+    stat_gate = x.when(editor, spec.Editor("when", ("statistic_wrong",)), kind.verdict)
+    stat = x.repeater(stat_gate, "$statistic", 1)
     x.panel(stat, "ns-card", f"{x.item('statistic', 1)}.summary")
     x.dynamic_choices(stat, kind.named("stat", 2), "$options", inline=True)
     # Only once something has been called wrong, and it says what to write rather

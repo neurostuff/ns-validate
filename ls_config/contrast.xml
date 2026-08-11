@@ -412,15 +412,17 @@
               <TextArea name="contrast_label_{{i}}_{{j}}" toName="paper" rows="1" editable="true" maxSubmissions="1" placeholder="source wording" smart="false" />
             </View>
           </Repeater>
-          <Repeater on="$statistic" indexFlag="{{j}}">
-            <View className="ns-card">
-              <Markdown value="$statistic[{{j}}].summary" />
-            </View>
-            <Choices name="contrast_stat_{{i}}_{{j}}" toName="paper" choice="single-radio" value="$options" showInline="true" smart="false" />
-            <View visibleWhen="choice-selected" whenTagName="contrast_stat_{{i}}_{{j}}" whenChoiceValue="family_wrong,df_wrong,df_absent">
-              <TextArea name="contrast_statnote_{{i}}_{{j}}" toName="paper" rows="1" editable="true" maxSubmissions="1" placeholder="what the paper reports, e.g. F(1,57) or t(33)" smart="false" />
-            </View>
-          </Repeater>
+          <View visibleWhen="choice-selected" whenTagName="contrast_verdict_{{i}}" whenChoiceValue="statistic_wrong">
+            <Repeater on="$statistic" indexFlag="{{j}}">
+              <View className="ns-card">
+                <Markdown value="$statistic[{{j}}].summary" />
+              </View>
+              <Choices name="contrast_stat_{{i}}_{{j}}" toName="paper" choice="single-radio" value="$options" showInline="true" smart="false" />
+              <View visibleWhen="choice-selected" whenTagName="contrast_stat_{{i}}_{{j}}" whenChoiceValue="family_wrong,df_wrong,df_absent">
+                <TextArea name="contrast_statnote_{{i}}_{{j}}" toName="paper" rows="1" editable="true" maxSubmissions="1" placeholder="what the paper reports, e.g. F(1,57) or t(33)" smart="false" />
+              </View>
+            </Repeater>
+          </View>
         </View>
       </Repeater>
       <Header value="Notes" size="5" />
