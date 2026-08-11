@@ -915,7 +915,7 @@ class Exporter:
                 self.record.models().get(analysis.get("model_estimation")) or {}
             )
         }
-        sides: dict[str, list[str]] = {"positive": [], "negative": []}
+        sides: dict[str, list[str]] = {"positive": [], "negative": [], "unsigned": []}
         for cell in cells:
             direction = record_module.unwrap(cell.get("direction")).lower()
             level = record_module.unwrap(cell.get("level"))
@@ -925,15 +925,29 @@ class Exporter:
                 sides["positive"].append(handle)
             elif "neg" in direction:
                 sides["negative"].append(handle)
+            else:
+                sides["unsigned"].append(f"{handle} _({direction or 'no direction'})_")
 
         # Each side is bolded, not the whole line: wrapping a line that already
         # contains `**vs**` in another pair nests emphasis inside emphasis, which no
         # two markdown renderers agree on.
-        comparison = " vs ".join(
+        two_sided = " vs ".join(
             f"**{side}**"
             for side in (" + ".join(sides["positive"]), " + ".join(sides["negative"]))
             if side
-        ) or "_(no signed cell)_"
+        )
+
+        # `vs` carries the sign only when both sides exist. A one-sided effect --
+        # every continuous regressor tested against zero -- used to render as the bare
+        # term, so a positive and a negative analysis of the same seed paraphrased
+        # identically and `direction_wrong` was unanswerable from what was on screen.
+        # An unsigned cell vanished entirely, which is the omnibus F and chi-square
+        # case. Both now say what they are.
+        if two_sided and not (sides["positive"] and sides["negative"]):
+            two_sided += " _(positive)_" if sides["positive"] else " _(negative)_"
+        comparison = " · ".join(
+            filter(None, [two_sided, " + ".join(sides["unsigned"])])
+        ) or "_(no cell)_"
 
         tested = {cell.get("term") for cell in cells}
         adjusted = sorted({names.get(r["term"], r["term"]) for r in rows if r["term"] not in tested})

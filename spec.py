@@ -513,6 +513,10 @@ class Kind:
     question: str
     verdicts: Vocabulary
     editor: Editor
+    #: Whether the verdict takes checkboxes instead of radios. True where the
+    #: vocabulary's values are not mutually exclusive, so that a reviewer who sees
+    #: two things wrong can say both rather than choosing which to report.
+    multi_verdict: bool = False
     #: Standing instruction, identical for every task of this kind, so it is baked
     #: into the config rather than shipped on every task. It was task data once,
     #: and every task of a family carried the same three sentences.
@@ -622,6 +626,7 @@ KINDS: tuple[Kind, ...] = (
         question="Does the record say what the paper says?",
         verdicts=CONTRAST_VERDICTS,
         editor=Editor("unless", ("accept",)),
+        multi_verdict=True,
         span_prompt="Where this contrast is reported",
         rows="Direction per term",
     ),

@@ -369,7 +369,7 @@
           <Markdown value="$gate_contrast[{{i}}].body" />
         </View>
         <Header value="Does the record say what the paper says?" size="5" />
-        <Choices name="contrast_verdict_{{i}}" toName="paper" choice="single-radio" showInline="false" required="true" requiredMessage="Answer 'Does the record say what the paper says?'" smart="false">
+        <Choices name="contrast_verdict_{{i}}" toName="paper" choice="multiple" showInline="false" required="true" requiredMessage="Answer 'Does the record say what the paper says?'" smart="false">
           <Choice value="accept" hint="The record says what the paper says" />
           <Choice value="direction_wrong" hint="Right terms, wrong sides" />
           <Choice value="wrong_axis" hint="The comparison is on the wrong term" />

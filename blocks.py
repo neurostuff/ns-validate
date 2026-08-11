@@ -61,7 +61,8 @@ def block(form: ElementTree.Element, kind: Kind) -> None:
 
     if kind.question:
         x.header(gate, kind.question)
-        x.choices(gate, kind.verdict, kind.verdicts, question=kind.question)
+        x.choices(gate, kind.verdict, kind.verdicts, question=kind.question,
+                  multiple=kind.multi_verdict)
 
     if kind.span_prompt:
         # Directly under the verdict, so the question and the tool for answering it

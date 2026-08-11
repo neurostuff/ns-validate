@@ -85,18 +85,25 @@ def choices(
     question: str = "",
     inline: bool = False,
     layout: str = "",
+    multiple: bool = False,
 ) -> ElementTree.Element:
-    """A single-select control, required exactly when it carries a question.
+    """A choice control, required exactly when it carries a question.
 
     The question doubles as the requiredMessage, so the two cannot drift: a
     reviewer told to "Answer 'Is this right?'" is pointed at wording that appears
     verbatim above the control.
+
+    `multiple` turns the radios into checkboxes, for a verdict vocabulary whose
+    values are not mutually exclusive -- a contrast can have the direction wrong
+    *and* the statistic wrong, and forcing one radio makes the reviewer drop a true
+    observation to record another. `when()` still gates on it: `choice-selected`
+    fires if any of the named values is among those ticked.
     """
 
     attrs = {
         "name": name,
         "toName": spec.PAPER,
-        "choice": "single-radio",
+        "choice": "multiple" if multiple else "single-radio",
         "showInline": "true" if inline else "false",
     }
     if layout:
