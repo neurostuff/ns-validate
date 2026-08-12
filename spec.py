@@ -302,12 +302,37 @@ VARIATION_LEVELS: Vocabulary = (
 #: effects in the baseline corpus carry `direction: unstated`, and a grid offering
 #: only the three signed options rendered an omnibus test as "every term adjusted
 #: for, none tested" -- the opposite of what the paper reports.
+#:
+#: The two unsigned options are separated by whether a sign exists at all, which is
+#: the schema's own distinction (`Direction`, `representing-models.md` §4): the
+#: question is whether a fuller report could have signed this cell. For a level an
+#: F-test spanned it could, so an undirected test is `unstated`; for a level the
+#: contrast was taken *within* it could not, because that level is on both sides at
+#: once, and that is the whole of what `not_applicable` says on a cell. Neither is
+#: labelled "unsigned": only `positive` and `negative` count as directional, which
+#: makes unsigned the property these two *share* rather than the one that tells them
+#: apart.
+#:
+#: The hints are tooltips, so they cannot be the only statement of that boundary --
+#: `DIRECTION_LEGEND` is the visible one, and each row's `meta` says which value that
+#: row's shape calls for, per `Exporter._row_meta`.
 DIRECTIONS: Vocabulary = (
     ("positive", "Weighted positively, or a positive fitted coefficient"),
     ("negative", "Weighted negatively, or the lesser side of the comparison"),
     ("absent", "Not in this contrast -- adjusted for, or a zero weight"),
-    ("unstated", "Tested, but the record does not say which way -- an omnibus F, say"),
-    ("not_applicable", "The question does not arise for this term"),
+    ("unstated", "Compared -- an F or chi-square counts -- with no sign reported"),
+    ("not_applicable", "Held at one level, so on both sides of the comparison at once"),
+)
+
+#: Standing above the grid, because the pair it separates is the one a reviewer gets
+#: wrong: both mean "no sign here", and the row that needs one is never the row that
+#: needs the other. Static, so it states the rule; the per-row `meta` applies it.
+DIRECTION_LEGEND = (
+    "Two ways to have no sign: **unstated** if a fuller report could have given one "
+    "-- an F or chi-square compares its levels and prints no direction -- and "
+    "**not applicable** if none could exist, because the contrast was taken within "
+    "that level and put it on both sides at once. **Absent** is neither: the level "
+    "was weighted out, and its term was adjusted for."
 )
 
 #: Offered per task rather than as a fixed set: the exporter drops any option whose

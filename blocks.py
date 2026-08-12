@@ -367,9 +367,19 @@ def _contrast_extras(gate: ElementTree.Element, kind: Kind) -> None:
     # direction is also how `direction_wrong` gets corrected, so the control and
     # the verdict it justifies are now one glance apart.
     x.header(gate, kind.rows)
+    # The rule the five options are cut by, stated once above the grid. Two of them
+    # mean "no sign here" and a `hint` is a tooltip, so without this the boundary is
+    # only ever visible to a reviewer who hovers the option they already chose.
+    x.panel(gate, "ns-legend", spec.DIRECTION_LEGEND)
     rows = x.repeater(gate, "$rows", 1)
     card = x.sub(rows, "View", className="ns-cell")
     x.header(card, f"{x.item('rows', 1)}.label")
+    # The legend states the rule; this applies it to the row. Which unsigned value a
+    # row can take is a property of its term and of the other rows -- a factor celled
+    # at every level is an F-test, one celled at a single level is held constant --
+    # and the static choice list cannot say that, so the row does, in the same
+    # label-then-meta shape the disposition grids use.
+    x.meta(card, f"{x.item('rows', 1)}.meta")
     x.choices(card, kind.named("row", 2), spec.DIRECTIONS, layout="inline")
 
 
@@ -379,8 +389,8 @@ def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     The rows are the model's term-and-level inventory, so a cell can only ever name
     a term the model declares -- the foreign key is enforced by the widget. Every
     row carries `absent`, which makes a term adjusted for rather than tested an
-    assertion instead of an oversight, and `unstated`, which is what an omnibus F
-    reports.
+    assertion instead of an oversight; `unstated`, which is what an omnibus F
+    reports; and `not_applicable`, for the one level a contrast was taken within.
     """
 
     # No statistic block. `Statistic` emits value tasks now that it is out of
@@ -425,7 +435,13 @@ def _contrast_sample(size: int) -> dict[str, Any]:
             "Table 3 · analysis 2 of 4 · 9 points",
             "**PwPD** vs **HC**\n\n- measure: contrast estimate\n- reported in: Table 3",
         ),
-        "rows": [{"label": f"group : cohort {i}"} for i in range(size)],
+        "rows": [
+            {
+                "label": f"group : cohort {i}",
+                "meta": "a side of the comparison, or absent to weight this level out",
+            }
+            for i in range(size)
+        ],
         "labels": [{"value": "definition", "background": spec.PALETTE[1]}],
     }
 

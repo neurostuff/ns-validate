@@ -514,7 +514,10 @@ The judgement is the **split**, not the encoding.
 grid its rows were read off. Accepting is one click; otherwise a direction grid opens
 with a row per term-and-level and five options — `positive`, `negative`, `absent`,
 `unstated`, `not_applicable`. `absent` makes a term adjusted for rather than tested an
-assertion; `unstated` is what an omnibus F reports.
+assertion; `unstated` is what an omnibus F reports; `not_applicable` is the one level a
+contrast was taken *within*, which sits on both sides at once. A legend above the grid
+states that boundary and each row's caption applies it to that row, since which unsigned
+value a row may take follows from its term and from the other rows.
 
 **adjudication.** Two canonical forms side by side with the diff above them, and a
 resolution of `take_left`, `take_right`, `synthesize` or `escalate`. Canonical, not

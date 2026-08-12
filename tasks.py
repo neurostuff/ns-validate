@@ -862,25 +862,79 @@ class Exporter:
             "which is itself worth reporting on the table task.",
         )
 
-    def _term_rows(self, model: Mapping[str, Any]) -> list[dict[str, Any]]:
+    def _row_meta(
+        self, term: Mapping[str, Any], level: str, celled: list[str], levels: int
+    ) -> str:
+        """Which unsigned option this row can take, and why.
+
+        The five options are one static control -- Label Studio choices live in the
+        config, and `visibleWhen` reads only choices, never task data -- so the
+        conditional part is a line of data above them. It is worth spending, because
+        which of `unstated` and `not_applicable` a row is entitled to is not a
+        property of the row: it follows from the term (a cell with no level cannot sit
+        on both sides of anything) and from the *other* rows (a factor celled at every
+        level is an undirected test, one celled at a single level is held constant).
+        `spec.DIRECTION_LEGEND` states that rule above the grid; this applies it, so a
+        reviewer in the middle of editing need not reconstruct it.
+        """
+
+        if term.get("interaction_with"):
+            return ("product column, so never a level: unstated here is the interaction's "
+                    "F or chi-square, signed is a moderation")
+        if not level:
+            # Levelless is not the same as continuous. A categorical term declaring no
+            # levels has nothing for a cell to name, which is a defect in the model
+            # rather than a slope to sign, and calling it a slope hid that.
+            if record_module.unwrap(term.get("type")) == "continuous":
+                return ("slope: the sign of the fitted coefficient, or unstated if the test "
+                        "reported none")
+            return ("declares no levels, so a cell here can name none -- if this factor was "
+                    "compared, its levels belong on the model first")
+        if celled == [level]:
+            return ("the only level of this factor with a cell: not_applicable if the "
+                    "contrast was taken within it, which puts it on both sides at once")
+        if levels and len(celled) == levels:
+            return ("every level of this factor is celled: sign them for a comparison, or "
+                    "unstated on each for an F-test over the factor")
+        return "a side of the comparison, or absent to weight this level out"
+
+    def _term_rows(
+        self,
+        model: Mapping[str, Any],
+        recorded: Mapping[tuple[str, str], str] | None = None,
+    ) -> list[dict[str, Any]]:
         """One grid row per term, or per level of a categorical term.
 
         The inventory comes from the model's whole stage chain, so a cell can only
         ever name a term that chain declares -- the foreign key is enforced by the
         widget rather than checked afterwards.
+
+        `recorded` is the analysis's cells, keyed as the grid keys them. It is only
+        read to write each row's `meta`, so a caller with no analysis in hand -- the
+        term inventory of a model, with nothing celled -- passes nothing and gets the
+        rows without the guidance.
         """
 
+        recorded = recorded or {}
         rows: list[dict[str, Any]] = []
         for term in self.record.stage_terms(model):
             name = record_module.unwrap(term.get("name")) or term.get("local_id", "?")
+            local_id = term.get("local_id", "")
             levels = term.get("levels") or []
+            # Which of this term's levels the analysis celled, in the order the grid
+            # shows them, so `_row_meta` can compare "this level" against "all of them".
+            labels = [
+                record_module.unwrap(level.get("level")) if isinstance(level, Mapping) else ""
+                for level in levels
+            ]
+            celled = [label for label in labels if (local_id, label) in recorded]
             if levels:
-                for level in levels:
-                    label = record_module.unwrap(level.get("level")) if isinstance(level, Mapping) else ""
+                for label in labels:
                     rows.append(
                         {
                             "label": f"{name} : {label}" if label else name,
-                            "term": term.get("local_id", ""),
+                            "meta": self._row_meta(term, label, celled, len(labels)),
+                            "term": local_id,
                             "level": label,
                         }
                     )
@@ -889,7 +943,8 @@ class Exporter:
             rows.append(
                 {
                     "label": f"{name}  ({kind})" if kind else f"{name}  (no levels)",
-                    "term": term.get("local_id", ""),
+                    "meta": self._row_meta(term, "", celled, 0),
+                    "term": local_id,
                     "level": "",
                 }
             )
@@ -988,7 +1043,17 @@ class Exporter:
                     )
                 ),
             ),
-            ("region", record_module.unwrap(analysis.get("roi_label"))),
+            # `regions` is a reference list, so it resolves through the entity rather
+            # than unwrapping. It read `roi_label` before -- singular, and never a field
+            # of any schema version -- so this line has been silently blank throughout.
+            (
+                "region",
+                ", ".join(
+                    self.record.name_of("Region", local_id)
+                    for local_id in analysis.get("regions") or []
+                    if isinstance(local_id, str)
+                ),
+            ),
             ("method", ", ".join(methods)),
             ("statistic", record_module.unwrap((effect.get("statistic") or {}).get("family"))),
             ("sample", ", ".join(groups)),
@@ -1004,6 +1069,12 @@ class Exporter:
     #: answer, not a missing one: both F-test main effects in the baseline corpus
     #: carry it, and folding it onto `absent` rendered an omnibus test as "every
     #: term adjusted for, none tested".
+    #:
+    #: A recorded `not_applicable` is shown as recorded, including on the rows where
+    #: it is now wrong -- an omnibus F extracted under the old reading of the enum.
+    #: Correcting it is the reviewer's answer, and a grid that quietly rewrote the
+    #: record before showing it would be asking them to confirm something the record
+    #: does not say.
     _DIRECTIONS = {"pos": "positive", "neg": "negative", "not_applicable": "not_applicable"}
 
     def _direction(self, recorded: str | None) -> str:
@@ -1021,7 +1092,6 @@ class Exporter:
         for analysis in self.record.analyses():
             local_id = analysis.get("local_id", "")
             model = models.get(analysis.get("model_estimation")) or {}
-            rows = self._term_rows(model)
 
             effect = analysis.get("effect") or {}
             recorded = {
@@ -1030,6 +1100,10 @@ class Exporter:
                 for cell in effect.get("cells") or []
                 if isinstance(cell, Mapping)
             }
+            # Built before the rows, which read it: each row's `meta` says what the
+            # unsigned options mean there, and that depends on what the other levels
+            # of the same term carry.
+            rows = self._term_rows(model, recorded)
             results = [
                 self._choice(
                     spec.instance(kind.name, "row", index),

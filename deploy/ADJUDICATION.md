@@ -211,6 +211,18 @@ indistinguishable from "the model did not look". `Direction` has `not_applicable
 the record uses it for the stage cells but `unstated` for the group cells, inconsistently.
 **The vocabulary needs to separate "unsigned by construction" from "not stated".**
 
+> **Resolved, and not the way this asked.** The inconsistency was real and is now
+> unconstructable: `not_applicable` was re-cut to mean only a level the contrast was taken
+> *within*, which sits on both sides at once, so every unsigned cell of a χ² or F is
+> `unstated` and there is no second value to be inconsistent with
+> (`representing-models.md` §4). That merges the two facts this asked to separate — but
+> not the distinction, which was never in `Direction` to begin with. "Unsigned by
+> construction" is a property of the *test*, and the record already states it in
+> `Effect.statistic.family`: `unstated` beside `chi_square` or `f` is a test that could
+> not have a sign, `unstated` beside `t` or `z` is a sign the paper or the extractor did
+> not supply. Putting it on `Direction` as well would have made one fact answerable in two
+> places, which is the failure this document names twice elsewhere.
+
 ### E. `Allocation` cannot describe a single-arm trial with a comparison cohort
 
 `TgcHKMRfrVog` gives CBT to patients and scans healthy volunteers twice with no

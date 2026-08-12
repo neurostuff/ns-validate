@@ -98,6 +98,15 @@ _BLOCKS = """
            color: var(--color-neutral-content);
            border-bottom: 1px solid var(--color-neutral-border-subtle);
            padding: 4px 8px; }
+
+/* Standing guidance over a grid: quieter and smaller than the content blocks
+   above, because it says the same thing on every task of its kind and must not
+   compete with the row it explains. */
+.ns-legend { background: var(--color-neutral-background);
+             color: var(--color-neutral-content-subtler);
+             border-left: 3px solid var(--color-neutral-border);
+             padding: 6px 12px; margin: 6px 0 10px; border-radius: 3px;
+             font-size: 12.5px; line-height: 1.45; }
 """
 
 _CHAT = """

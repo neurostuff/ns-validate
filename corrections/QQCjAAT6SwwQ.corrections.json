@@ -69,13 +69,13 @@
  {
   "op": "raw",
   "path": "analyses[5].effect.cells",
-  "why": "An interaction F-test is 'an unsigned cell on t-dx-x-load' (representing-models.md §3.1 and the worked 2x2). The chi-square this row reports is unsigned by construction, so one unsigned cell on the product column is the whole effect -- and it is what distinguishes this analysis from the main effect of group beside it. The group cells go: averaging over a factor is the absence of its cells, and this does not average over group, it crosses it.",
+  "why": "An interaction F-test is 'an unsigned cell on t-dx-x-load' (representing-models.md §3.1 and the worked 2x2). The chi-square this row reports is unsigned by construction, so one unsigned cell on the product column is the whole effect -- and it is what distinguishes this analysis from the main effect of group beside it. The group cells go: averaging over a factor is the absence of its cells, and this does not average over group, it crosses it. Unsigned here is `unstated`, per §4: the interaction coefficient has a sign and the chi-square does not report it. `not_applicable` says a level sat on both sides of the comparison, and a product column names no level to have sat anywhere.",
   "value": [
    {
     "term": "term_group_x_stage",
     "direction": {
      "extraction_status": "extracted",
-     "value": "not_applicable",
+     "value": "unstated",
      "value_source": "generated",
      "evidence": {
       "status": "present",

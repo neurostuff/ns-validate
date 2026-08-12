@@ -4,7 +4,11 @@
 > the cell grid over the model's term inventory. Two corrections. The grid's vocabulary
 > is five values, not three: `unstated` and `not_applicable` were added because an
 > omnibus F carries `direction: unstated` and folding it onto `absent` said the
-> opposite of what the paper reports. And `Taxonomy labeling="true"` -- ruled out below
+> opposite of what the paper reports. Those two are separated by one question --
+> could a fuller report have signed this cell? -- so an undirected test is `unstated`
+> and `not_applicable` means only a level the contrast was taken within, which sits on
+> both sides at once. `spec.DIRECTION_LEGEND` states that above the grid and each row's
+> `meta` applies it to the row. And `Taxonomy labeling="true"` -- ruled out below
 > on the OSS feature-flag chain -- does work with `legacy="true"`, which is what every
 > select-or-create span layer now uses; it is the one way to report an object the
 > record lacks.
@@ -272,14 +276,19 @@ This is the single highest-value widget. A cell is (term, level, direction). Ren
 model's full term × level inventory as **rows**, with direction as a three-way choice:
 
 ```
-                                   positive   negative   absent
-  group : PwPD                        (•)        ( )      ( )
-  group : HC                          ( )        (•)      ( )
-  load : 1-back                       ( )        ( )      (•)
-  load : 2-back                       ( )        ( )      (•)
-  age (continuous)                    ( )        ( )      (•)
-  24 motion parameters                ( )        ( )      (•)
+                          positive  negative  absent  unstated  n/a
+  group : PwPD               (•)      ( )      ( )      ( )     ( )
+  group : HC                 ( )      (•)      ( )      ( )     ( )
+  load : 1-back              ( )      ( )      (•)      ( )     ( )
+  load : 2-back              ( )      ( )      (•)      ( )     ( )
+  age (continuous)           ( )      ( )      (•)      ( )     ( )
+  24 motion parameters       ( )      ( )      (•)      ( )     ( )
 ```
+
+Three-way as drafted; five as shipped. The two added columns are the two ways to have
+no sign, and they are not interchangeable — `unstated` for a comparison whose direction
+went unreported (an omnibus F is exactly this), `not_applicable` for the single level a
+contrast was taken *within*, which no report could sign because it sits on both sides.
 
 Why a grid beats an object list:
 
