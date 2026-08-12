@@ -21,20 +21,42 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import upstream  # noqa: E402  (the schema repo's committed example records)
+import upstream  # noqa: E402  (puts the schema submodule on sys.path)
 
 import tables  # noqa: E402
 
+#: Gitignored bulk source material, re-syncable per deploy/RUNBOOK.md, so the
+#: corpus-gated tests below skip on a fresh clone by design.
+#:
+#: Nothing here names a paper: a named one goes stale on the next sync and the guard
+#: then skips forever without failing. The corpus is discovered, and a test needing a
+#: table of a particular shape searches for it (`_first_table_where`).
 TEXTS = ROOT / "data" / "texts"
+RECORDS = ROOT / "data" / "records"
 
-TABLE_PAPERS = ("4cRnHYtfSwuK", "5Rw4BhGBShSR", "HU6mqxmtySg3")
+
+def _corpus_tables() -> list[tuple[str, str]]:
+    """Every (paper, table_id) the synced corpus has a stage-1 parse for."""
+
+    found: list[tuple[str, str]] = []
+    if not TEXTS.is_dir():
+        return found
+    for paper in sorted(path.name for path in TEXTS.iterdir() if path.is_dir()):
+        stage1 = TEXTS / paper / "stage1" / "analyses.json"
+        if not stage1.is_file():
+            continue
+        parsed = tables.load_stage1(stage1)
+        found += [(paper, table_id) for table_id in sorted(tables.read_manifest(TEXTS / paper))
+                  if parsed.get(table_id)]
+    return found
+
+
+CORPUS = _corpus_tables()
+CORPUS_IDS = [f"{paper}/{table_id}" for paper, table_id in CORPUS]
+CORPUS_PAPERS = sorted({paper for paper, _ in CORPUS})
 
 requires_tables = pytest.mark.skipif(
-    not all(
-        (TEXTS / paper / "processed" / "pubget" / "tables.jsonl").is_file()
-        for paper in TABLE_PAPERS
-    ),
-    reason="the synced pubget tables are not present",
+    not CORPUS, reason=f"no synced pubget tables with a stage-1 parse under {TEXTS}"
 )
 
 
@@ -56,23 +78,43 @@ def _table_fixture(paper: str, table_id: str):
 
 def _data_rows(table) -> int:
     return sum(1 for row in table["body"] if row["type"] == "data")
-@requires_tables
-@pytest.mark.parametrize(
-    "paper,table_id",
-    [("HU6mqxmtySg3", "brb3829-tbl-0003"), ("5Rw4BhGBShSR", "t0005"), ("4cRnHYtfSwuK", "t2")],
-)
-def test_the_strict_match_never_claims_more_than_the_fallback(paper, table_id) -> None:
-    """On this corpus the two rules agree, and that is worth stating rather than implying.
 
-    Restricting the comparison to the x/y/z columns does *not* reduce the match count on
-    any of the three papers here -- `5Rw4BhGBShSR` Table 1 yields 107 claims either way.
-    What it buys is a well-defined answer when a coordinate value also appears in a
-    cluster-size or statistic column (the next test), and it may never be looser. The
-    reduction from 107 claims to 47 owned and 30 contested comes from `attribute_rows`.
+
+def _points(analyses) -> int:
+    return sum(len(analysis.get("points") or []) for analysis in analyses)
+
+
+def _sections(table) -> list[str]:
+    return [row["text"] for row in table["body"] if row["type"] == "section"]
+
+
+def _first_table_where(predicate):
+    """`(label, table, analyses)` for the first corpus table satisfying `predicate`.
+
+    Several tests below need a table of a particular shape -- headings that name
+    contrasts, one peak under two of them, an ambiguity surviving a dropped point.
+    Stating that as a predicate makes the premise executable rather than a docstring
+    claim, and a premise no table meets skips saying so instead of passing vacuously.
+    The label is returned only so a failure names its table.
+    """
+
+    for paper, table_id in CORPUS:
+        table, analyses = _table_fixture(paper, table_id)
+        if predicate(table, analyses):
+            return f"{paper}/{table_id}", table, analyses
+    return None, None, None
+@requires_tables
+@pytest.mark.parametrize("paper,table_id", CORPUS, ids=CORPUS_IDS)
+def test_the_strict_match_never_claims_more_than_the_fallback(paper, table_id) -> None:
+    """Restricting the comparison to the x/y/z columns may never claim more rows than
+    comparing against the whole row does. What it buys is a well-defined answer when a
+    coordinate value also appears in a cluster-size or statistic column (the next test);
+    finding matches the looser rule missed would mean it was no restriction at all.
     """
 
     table, analyses = _table_fixture(paper, table_id)
-    assert table["axis_cols"] is not None
+    if table["axis_cols"] is None:
+        pytest.skip("the header names no axes, so there is no strict rule to compare")
     strict = sum(len(tables.match_rows(table, a["points"])) for a in analyses)
     loose = sum(
         len(tables.match_rows({**table, "axis_cols": None}, a["points"]))
@@ -106,99 +148,112 @@ def test_a_coordinate_repeated_in_a_cluster_column_does_not_match() -> None:
 
 @requires_tables
 def test_the_same_peak_in_two_blocks_is_settled_by_the_section_heading() -> None:
-    """This paper reports (-58, 22, 16) under two contrasts, so coordinates alone tie.
+    """A peak reported under two contrasts ties on coordinates alone, and the section
+    heading is what resolves it.
 
-    Raw matching hands rows 1, 3, 9 and 11 to both "Proverbs > Literal" and "Opaque
-    proverbs > Literal", which is correct -- those coordinates really do appear twice.
-    The table names each contrast in a section heading, and that is what resolves it:
-    every analysis ends up with exactly the three rows of its own block.
+    Raw matching handing one row to two analyses is correct -- the coordinates really
+    do appear twice. The table names each contrast in a heading, so the ambiguity is
+    only in the matcher's view of it, and `attribute_rows` must come out with each
+    analysis holding exactly the rows of its own block.
     """
 
-    table, analyses = _table_fixture("HU6mqxmtySg3", "brb3829-tbl-0003")
-    raw = [tables.match_rows(table, a["points"]) for a in analyses]
-    assert len(set(raw[0]) & set(raw[2])) == 4, "the premise of this test changed"
+    def ties_across_blocks(table, analyses) -> bool:
+        if len(analyses) < 2 or not _sections(table):
+            return False
+        raw = [set(tables.match_rows(table, a["points"])) for a in analyses]
+        return any(raw[i] & raw[j] for i in range(len(raw)) for j in range(i + 1, len(raw)))
+
+    label, table, analyses = _first_table_where(ties_across_blocks)
+    if label is None:
+        pytest.skip("no corpus table reports one peak under two contrasts")
 
     owner, contested = tables.attribute_rows(table, analyses)
-    assert not contested
-    for position in range(len(analyses)):
-        assert sum(1 for holder in owner.values() if holder == position) == 3
+    assert not contested, label
+    for position, analysis in enumerate(analyses):
+        mine = sum(1 for holder in owner.values() if holder == position)
+        assert mine == len(analysis.get("points") or []), f"{label} analysis {position}"
 
 
 @requires_tables
-@pytest.mark.parametrize(
-    "paper,table_id",
-    [
-        ("4cRnHYtfSwuK", "t2"),
-        ("4cRnHYtfSwuK", "t3"),
-        ("5Rw4BhGBShSR", "t0015"),
-        ("HU6mqxmtySg3", "brb3829-tbl-0003"),
-        ("HU6mqxmtySg3", "brb3829-tbl-0004"),
-    ],
-)
-def test_every_row_of_an_unambiguous_table_gets_exactly_one_analysis(paper, table_id) -> None:
-    """Five of the six real coordinate tables attribute cleanly and must stay that way."""
-
-    table, analyses = _table_fixture(paper, table_id)
-    owner, contested = tables.attribute_rows(table, analyses)
-    assert not contested
-    assert len(owner) == _data_rows(table)
-
-
-@requires_tables
-@pytest.mark.parametrize(
-    "paper,table_id",
-    [("5Rw4BhGBShSR", "t0005"), ("5Rw4BhGBShSR", "t0015"), ("4cRnHYtfSwuK", "t2"),
-     ("4cRnHYtfSwuK", "t3"), ("HU6mqxmtySg3", "brb3829-tbl-0003"),
-     ("HU6mqxmtySg3", "brb3829-tbl-0004")],
-)
-def test_the_parse_already_partitions_the_table(paper: str, table_id: str) -> None:
-    """The parser hands each analysis a run of consecutive rows, so nothing is ambiguous.
-
+@pytest.mark.parametrize("paper,table_id", CORPUS, ids=CORPUS_IDS)
+def test_the_parse_partitions_exactly_the_tables_its_points_account_for(
+    paper: str, table_id: str
+) -> None:
+    """The parser hands each analysis a run of consecutive rows, so where its points
+    account for every data row nothing is ambiguous and every row is assigned.
     Coordinate matching discarded that and asked "which analyses report this triple?",
-    which on a paper reporting one peak under several contrasts answers "several" -- 22
-    of 77 rows on `5Rw4BhGBShSR` Table 1 came out contested when the parse had assigned
-    every one of them. Confirmed rather than assumed: each row's own x/y/z must equal
-    the point the ordering predicts, and it does on all six tables in the corpus.
+    which on a paper reporting one peak under several contrasts answers "several".
+
+    The precondition is what makes this checkable over the whole corpus rather than a
+    hand-picked list of tables that happen to attribute cleanly. Where the points do
+    *not* account for every row, the ordering must decline instead of guessing -- the
+    other half, and the one that goes untested if only clean tables are named.
+
+    Note what is *not* asserted: that every analysis owns a row. A contrast reporting
+    "no significant clusters" owns none and is right to, so the check is each
+    analysis's row count against its own point count.
     """
 
     table, analyses = _table_fixture(paper, table_id)
     owner, contested = tables.attribute_rows(table, analyses)
+
+    if _points(analyses) != _data_rows(table):
+        assert tables.sequential_partition(table, analyses) is None, (
+            "the points do not account for every data row, so the ordering cannot be "
+            "confirmed and must decline rather than assign"
+        )
+        return
 
     assert contested == {}, "the parse partitions this table; nothing should be contested"
     assert len(owner) == _data_rows(table)
-    assert sorted(set(owner.values())) == list(range(len(analyses)))
     for position, analysis in enumerate(analyses):
         mine = [row for row, holder in owner.items() if holder == position]
         assert len(mine) == len(analysis.get("points") or [])
+
+
+def _lame(analyses):
+    """`analyses` with one point dropped, so the counts no longer reconcile -- the
+    condition under which `sequential_partition` declines and matching takes over.
+    """
+
+    lame = [dict(analysis) for analysis in analyses]
+    lame[0] = {**lame[0], "points": (lame[0].get("points") or [])[1:]}
+    return lame
 
 
 @requires_tables
 def test_a_repeated_peak_is_reported_contested_rather_than_guessed() -> None:
     """The fallback's guarantee, which still has to hold when the ordering cannot.
 
-    `5Rw4BhGBShSR` Table 1 is seven analyses over 77 rows with no section headings, and
-    the same peak is reported under several contrasts. When the parse cannot be checked
-    against the rows -- here because its points no longer account for every one -- the
-    ambiguity is real, and handing each row to whichever analysis matched first would
-    hide a `wrong_rows` finding behind a confident colour.
+    When the parse cannot be checked against the rows the ambiguity is real, and
+    handing each row to whichever analysis matched first would hide a `wrong_rows`
+    finding behind a confident colour. The fixture is any table where dropping a point
+    leaves a genuine tie, since what is under test is the fallback and not the paper.
     """
 
-    table, analyses = _table_fixture("5Rw4BhGBShSR", "t0005")
-    # Drop one point so the counts no longer reconcile, which is exactly the condition
-    # under which `sequential_partition` declines and matching takes over.
-    lame = [dict(a) for a in analyses]
-    lame[0] = {**lame[0], "points": (lame[0].get("points") or [])[1:]}
+    def ties_once_lamed(table, analyses) -> bool:
+        if len(analyses) < 2 or not (analyses[0].get("points") or []):
+            return False
+        lame = _lame(analyses)
+        if tables.sequential_partition(table, lame) is not None:
+            return False
+        return bool(tables.attribute_rows(table, lame)[1])
+
+    label, table, analyses = _first_table_where(ties_once_lamed)
+    if label is None:
+        pytest.skip("no corpus table leaves a genuine tie when a point is dropped")
+
+    lame = _lame(analyses)
     assert tables.sequential_partition(table, lame) is None
 
     owner, contested = tables.attribute_rows(table, lame)
-    assert contested, "ambiguity was resolved by guessing"
+    assert contested, f"{label}: ambiguity was resolved by guessing"
     assert not set(owner) & set(contested)
 
     markup = tables.render_table_html(table, owner=owner, contested=contested)
     assert f"claimed by more than one — {len(contested)}" in markup
 
 
-@requires_tables
 def test_a_section_block_settles_its_own_contested_rows() -> None:
     """A table that names the contrast in a heading has already said whose block it is."""
 
@@ -266,16 +321,21 @@ def test_name_overlap_separates_a_subset_from_an_identity() -> None:
 
 
 @requires_tables
-@pytest.mark.parametrize("paper", TABLE_PAPERS)
-def test_every_encoded_analysis_links_to_the_parse_it_was_read_off(paper) -> None:
-    """These records were extracted with stage 1 in the prompt, so the names agree.
+@pytest.mark.parametrize("paper", CORPUS_PAPERS)
+def test_a_link_stays_inside_the_table_the_record_declared(paper) -> None:
+    """Three things the join owes: a link never leaves the table the record declared, a
+    perfect score means the names really were identical, and a name left unlinked was
+    not there to link.
 
-    That makes the correct join the identity, and any deviation a defect in the
-    matcher rather than a judgement call.
+    Deliberately not that the join is the *identity* or *total*. Neither holds of a
+    fuzzy matcher meeting real records -- `rxaz3qhEmJhx` names three of its four
+    analyses with a truncated table caption, one of which still links correctly on
+    content overlap while the rest do not link at all. Both are defects in that record,
+    and asserting them here would report them as failures of this code.
     """
 
     root = TEXTS / paper
-    record_path = upstream.EXAMPLES / f"{paper}.extraction.json"
+    record_path = RECORDS / f"{paper}.extraction.json"
     if not record_path.is_file():
         pytest.skip(f"no extraction record for {paper}")
 
@@ -289,10 +349,30 @@ def test_every_encoded_analysis_links_to_the_parse_it_was_read_off(paper) -> Non
         record[analysis["local_id"]] = (name or "", analysis.get("tables") or [])
 
     links = tables.link_analyses(record, parsed, table_map)
-    assert not links.unmatched_records
-    assert not links.unmatched_siblings
-    for local_id, (table_id, position, _score) in links.matched.items():
-        assert record[local_id][0].strip() == parsed[table_id][position]["name"].strip()
+
+    for local_id, (table_id, position, score) in links.matched.items():
+        declared = record[local_id][1]
+        assert table_map.get(table_id) in declared, (
+            f"{local_id} declares {declared} but was linked to a parse under "
+            f"{table_id} ({table_map.get(table_id)})"
+        )
+        identical = record[local_id][0].strip() == parsed[table_id][position]["name"].strip()
+        assert (score == 1) == identical, (
+            f"{local_id} scored {score} against "
+            f"{parsed[table_id][position]['name']!r}: a perfect score has to mean the "
+            "names agreed, and agreement has to score perfectly"
+        )
+
+    reachable = {
+        name.strip()
+        for table_id, declared in table_map.items()
+        for name in (entry["name"] for entry in parsed.get(table_id) or [])
+        if declared
+    }
+    for local_id in links.unmatched_records:
+        assert record[local_id][0].strip() not in reachable, (
+            f"{local_id} names a parse the matcher left unlinked"
+        )
 
 
 def test_linking_never_gives_one_parse_to_two_records() -> None:
@@ -310,40 +390,54 @@ def test_linking_never_gives_one_parse_to_two_records() -> None:
 
 @requires_tables
 def test_rendered_table_escapes_the_paper_own_contrast_names() -> None:
-    """Every analysis name in this paper contains a ">", which is markup if unescaped."""
+    """A contrast named in a section heading contains a ">", which is markup unescaped."""
 
-    table, analyses = _table_fixture("HU6mqxmtySg3", "brb3829-tbl-0003")
+    label, table, analyses = _first_table_where(
+        lambda t, _a: bool(_sections(t)) and all(">" in text for text in _sections(t))
+    )
+    if label is None:
+        pytest.skip("no corpus table names its contrasts in section headings")
+
     owner, contested = tables.attribute_rows(table, analyses)
     markup = tables.render_table_html(table, owner=owner, contested=contested)
-    # The publisher sets these names with non-breaking spaces around the ">", so the
+    # The publisher may set these names with non-breaking spaces around the ">", so the
     # assertion reads the paper's own bytes rather than a retyped guess -- a literal
     # typed here would carry ordinary spaces and pass or fail for the wrong reason.
-    sections = [row["text"] for row in table["body"] if row["type"] == "section"]
-    assert sections, "the premise of this test changed"
-    for text in sections:
-        assert ">" in text
-        assert text.replace(">", "&gt;") in markup
-        assert text not in markup, "the raw name reached the markup unescaped"
+    for text in _sections(table):
+        assert text.replace(">", "&gt;") in markup, label
+        assert text not in markup, f"{label}: the raw name reached the markup unescaped"
     assert "<script" not in markup.lower()
 
 
 @requires_tables
 def test_rendered_table_carries_a_gutter_and_one_class_per_analysis() -> None:
-    table, analyses = _table_fixture("HU6mqxmtySg3", "brb3829-tbl-0003")
+    label, table, analyses = _first_table_where(
+        lambda t, a: len(a) > 1 and bool(_sections(t))
+    )
+    if label is None:
+        pytest.skip("no corpus table has section headings over several analyses")
+
     owner, contested = tables.attribute_rows(table, analyses)
-    markup = tables.render_table_html(table, owner=owner, contested=contested, tints=4)
-    for position in range(len(analyses)):
-        assert f'class="ns-a{position}"' in markup
+    markup = tables.render_table_html(table, owner=owner, contested=contested,
+                                      tints=len(analyses))
+    for position in sorted(set(owner.values())):
+        assert f'class="ns-a{position}"' in markup, label
     assert markup.count('class="ns-gut"') == _data_rows(table)
     assert f'colspan="{table["width"] + 1}"' in markup, "section rows must span the gutter too"
 
 
 @requires_tables
 def test_contrast_mode_marks_only_its_own_rows() -> None:
-    table, analyses = _table_fixture("4cRnHYtfSwuK", "t2")
+    label, table, analyses = _first_table_where(
+        lambda t, a: len(a) > 1 and bool(tables.match_rows(t, a[1]["points"]))
+    )
+    if label is None:
+        pytest.skip("no corpus table has a second analysis matching any row")
+
     rows = tables.match_rows(table, analyses[1]["points"])
     markup = tables.render_table_html(table, highlight=rows)
-    assert markup.count("ns-hit") == len(rows) == 2
+    assert rows
+    assert markup.count("ns-hit") == len(rows), label
 
 
 def test_a_table_that_cannot_be_read_still_renders_a_string() -> None:

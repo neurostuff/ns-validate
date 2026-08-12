@@ -39,18 +39,47 @@ import tasks as tasks_module  # noqa: E402
 import text_index  # noqa: E402
 import xmlbuild  # noqa: E402
 
-#: The corpus this repo takes as input: schematized studies and the texts their
-#: offsets address. The records here are the schema repo's committed examples,
-#: used as fixtures -- production input is `data/records`, which is not in git.
+#: The corpus this repo takes as input: schematized studies and the texts their offsets
+#: address. Both are gitignored and re-syncable (deploy/RUNBOOK.md), so these tests skip
+#: on a fresh clone by design.
+#:
+#: The paper is discovered rather than named. A named one goes stale on the next sync,
+#: silently -- and none of these tests needs a particular study, only invariants that
+#: hold of every record: spans resolve against the staged text, review keys are unique,
+#: each prediction names a control its task renders.
 TEXTS = ROOT / "data" / "texts"
+RECORDS = ROOT / "data" / "records"
 
-PAPER = "HU6mqxmtySg3"
-RECORD = upstream.EXAMPLES / f"{PAPER}.extraction.json"
+#: Everything `exported` reads for one paper, beyond the record itself.
+PAPER_ARTIFACTS = (
+    "processed/local/text.tables.txt",
+    "stage1/analyses.json",
+    "stage1/table-map.json",
+)
+
+
+def _synced_paper() -> str:
+    """The first paper, by id, with a record and every artifact the exporter reads.
+
+    `*.extraction.json` and not `*.extraction.raw.json`: the raw payload is the
+    model's output before the builder resolved its quotes to offsets, and the offsets
+    are what half of these tests check.
+    """
+
+    for record in sorted(RECORDS.glob("*.extraction.json")):
+        paper = record.name.removesuffix(".extraction.json")
+        if all((TEXTS / paper / part).is_file() for part in PAPER_ARTIFACTS):
+            return paper
+    return ""
+
+
+PAPER = _synced_paper()
+RECORD = RECORDS / f"{PAPER}.extraction.json"
 TEXT = TEXTS / PAPER / "processed" / "local" / "text.tables.txt"
 
 requires_paper = pytest.mark.skipif(
-    not (RECORD.is_file() and TEXT.is_file()),
-    reason="the example paper's record or text is not present",
+    not PAPER,
+    reason=f"no paper under {RECORDS} has both a record and its synced text",
 )
 
 VARIANTS = [(project, kind) for project, kind in lint.variants()]
@@ -185,6 +214,104 @@ def test_a_cell_can_say_the_record_does_not_say() -> None:
 
     directions = {value for value, _hint in spec.DIRECTIONS}
     assert {"unstated", "not_applicable"} <= directions
+
+
+def test_the_two_unsigned_options_do_not_read_alike() -> None:
+    """`unstated` is a sign the source withheld and `not_applicable` is a level with
+    no sign to withhold. Both are unsigned in the derivation -- only positive and
+    negative count -- so neither may be labelled "unsigned", which names what they
+    share."""
+
+    hints = dict(spec.DIRECTIONS)
+    assert len(set(hints.values())) == len(hints)
+    assert "unsigned" not in " ".join(hints.values()).lower()
+    assert hints["unstated"] != hints["not_applicable"]
+
+
+def test_an_undirected_test_is_offered_as_unstated_and_not_as_the_other_one() -> None:
+    """The re-cut (`representing-models.md` §4): an F or chi-square compares its levels
+    and withholds the sign, so it is `unstated`. `not_applicable` is left meaning one
+    thing -- a level the contrast was taken within, which is on both sides at once --
+    and the hints have to say which is which, since they are all a reviewer who hovers
+    an option gets."""
+
+    hints = dict(spec.DIRECTIONS)
+    assert "F or chi-square" in hints["unstated"]
+    assert "both sides" in hints["not_applicable"]
+    assert "F" not in hints["not_applicable"]
+
+
+def test_the_legend_states_the_rule_the_hints_can_only_gesture_at() -> None:
+    """A `hint` is a tooltip on one option, so the boundary between the two unsigned
+    values is invisible to a reviewer who never hovers the one they did not pick. The
+    legend is markdown in a panel above the grid, which is always on screen."""
+
+    legend = spec.DIRECTION_LEGEND.lower()
+    for value in ("unstated", "not applicable", "absent"):
+        assert value in legend
+    assert "both sides" in legend
+
+
+# -- the direction grid -----------------------------------------------------
+
+#: A factor, its levels declared, plus the levelless shapes a grid has to caption.
+GRID_MODEL = {
+    "local_id": "m1",
+    "terms": [
+        {"local_id": "t_group", "type": {"extraction_status": "extracted", "value": "categorical"},
+         "levels": [{"level": {"extraction_status": "extracted", "value": "patients"}},
+                    {"level": {"extraction_status": "extracted", "value": "controls"}}]},
+        {"local_id": "t_stage", "type": {"extraction_status": "extracted", "value": "categorical"},
+         "levels": [{"level": {"extraction_status": "extracted", "value": "wake"}},
+                    {"level": {"extraction_status": "extracted", "value": "N2"}}]},
+        {"local_id": "t_age", "type": {"extraction_status": "extracted", "value": "continuous"}},
+        {"local_id": "t_sex", "type": {"extraction_status": "extracted", "value": "categorical"}},
+        {"local_id": "t_gxs", "type": {"extraction_status": "extracted", "value": "categorical"},
+         "interaction_with": ["t_group", "t_stage"]},
+    ],
+}
+
+
+def _grid(cells: list[tuple[str, str, str]]) -> dict[str, str]:
+    """label -> meta for the rows one contrast task would show."""
+
+    exporter = tasks_module.Exporter({"model_estimations": [GRID_MODEL]}, "", "p", {}, "")
+    recorded = {(term, level): direction for term, level, direction in cells}
+    return {row["label"]: row["meta"] for row in exporter._term_rows(GRID_MODEL, recorded)}
+
+
+def test_a_held_level_and_an_f_test_are_captioned_differently() -> None:
+    """Which unsigned value a row may take is a property of the OTHER rows -- every
+    level celled is an undirected test, one level celled is held constant -- so a
+    reviewer editing one cell cannot see it. The caption names the value, not just the
+    shape: "no sign to have" described both of them and chose neither."""
+
+    grid = _grid([("t_group", "patients", "unstated"), ("t_group", "controls", "unstated"),
+                  ("t_stage", "N2", "not_applicable")])
+
+    assert "both sides" in grid["t_stage : N2"]
+    assert "not_applicable" in grid["t_stage : N2"]
+    assert "F-test over the factor" in grid["t_group : patients"]
+    assert "unstated" in grid["t_group : patients"]
+    assert "weight this level out" in grid["t_stage : wake"]
+
+
+def test_a_levelless_row_is_never_captioned_toward_not_applicable() -> None:
+    """The re-cut's corollary, which the grid has to carry: a slope and a product
+    column name no level, so neither has anything to sit on both sides of the
+    comparison. An undirected test of one is `unstated`.
+
+    `sex` declaring no levels is the third levelless shape and a defect in the model,
+    not a coefficient to sign."""
+
+    grid = _grid([])
+
+    assert "slope" in grid["t_age  (continuous)"]
+    assert "declares no levels" in grid["t_sex  (categorical)"]
+    assert "product column" in grid["t_gxs  (categorical)"]
+    for label in ("t_age  (continuous)", "t_gxs  (categorical)"):
+        assert "unstated" in grid[label]
+    assert "not_applicable" not in " ".join(grid.values())
 
 
 def test_every_verdict_names_a_failure_and_explains_itself() -> None:
@@ -555,25 +682,37 @@ def test_the_stylesheet_has_no_character_the_sanitizer_escapes() -> None:
     assert not set("<>&") & set(style.stylesheet())
 
 
-def test_every_class_the_table_renderer_emits_is_styled() -> None:
-    """The renderer and the stylesheet are one artifact split across two files: a
-    class emitted and not styled renders as unstyled markup with nothing to say why."""
+def test_every_class_the_renderer_declares_is_styled() -> None:
+    """The renderer and the stylesheet are one artifact split across two files: a class
+    emitted and not styled renders as unstyled markup with nothing to say why.
+
+    The declared half, which needs no corpus -- kept separate so a clone without one
+    still checks it instead of skipping both.
+    """
 
     sheet = style.stylesheet()
     for name in style.TABLE_CLASSES:
         assert f".{name}" in sheet, name
 
+
+@requires_paper
+def test_every_class_the_table_renderer_emits_is_styled() -> None:
+    """The other half: what the renderer actually emits, which `TABLE_CLASSES` can fall
+    behind. Any table serves -- the classes come from the renderer, not from the data.
+    """
+
+    sheet = style.stylesheet()
+    manifest = tables.read_manifest(TEXTS / PAPER)
+    assert manifest, f"{PAPER} has a synced text but no table manifest"
+    _, entry = next(iter(sorted(manifest.items())))
+    table = tables.read_table(TEXTS / PAPER / "source/pubget", entry["data_file"])
+    markup = tables.render_table_html(table, owner={0: 0, 1: 1}, contested={2: [0, 1]})
+
     emitted = set()
-    for paper, table_id in (("HU6mqxmtySg3", "brb3829-tbl-0003"),):
-        entry = tables.read_manifest(TEXTS / paper).get(table_id)
-        if not entry:
-            pytest.skip("the rendered-table fixture is not present")
-        table = tables.read_table(
-            TEXTS / paper / "source/pubget", entry["data_file"]
-        )
-        markup = tables.render_table_html(table, owner={0: 0, 1: 1}, contested={2: [0, 1]})
-        for value in re.findall(r'class="([^"]+)"', markup):
-            emitted.update(value.split())
+    for value in re.findall(r'class="([^"]+)"', markup):
+        emitted.update(value.split())
+
+    assert emitted
     for name in emitted:
         assert f".{name}" in sheet, name
 
@@ -852,22 +991,23 @@ def test_a_table_task_offers_the_parsed_analyses_and_nothing_else(exported) -> N
 
 
 @requires_paper
-def test_a_verdict_is_offered_only_when_its_subject_exists(exported) -> None:
-    """No analysis in the corpus records degrees of freedom, so a fixed `df_wrong`
-    asked every reviewer about a value that was never there. `df_absent` is the half
-    that IS answerable when the record has none, because it asks about the paper."""
+def test_the_statistic_is_asked_in_exactly_one_project(exported) -> None:
+    """`Statistic` left STRUCTURAL_CLASSES, and the contrast editor lost its statistic
+    controls with it: three plain scalars naming no other object, which a per-field
+    verdict expresses fully through the value project's dotted path. Asking in both
+    would put one assertion in two projects, so the split is checked both ways.
+    """
 
     for task in exported.tasks["contrast"]:
-        data = task["data"]
-        if data["task_kind"] != "contrast" or not data["statistic"]:
-            continue
-        offered = {option["value"] for option in data["options"]}
-        assert "statistic_correct" in offered
-        assert ("df_wrong" in offered) != ("df_absent" in offered)
-        summary = data["statistic"][0]["summary"]
-        assert ("df " in summary) == ("df_wrong" in offered)
-        for option in data["options"]:
-            assert option["hint"] == spec.STATISTIC_VERDICTS[option["value"]]
+        assert "statistic" not in task["data"]
+
+    addressed = {
+        task["data"]["field_path"]
+        for task in exported.tasks["value"]
+        if task["data"]["entity_class"] == "Statistic"
+    }
+    assert addressed, "no value task addresses a Statistic"
+    assert all(path.startswith("effect.statistic.") for path in addressed)
 
 
 @requires_paper
