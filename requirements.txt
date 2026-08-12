@@ -1,5 +1,7 @@
-# The layer is standard library apart from these two.
+# The layer is standard library apart from these three.
 #   PyYAML   reads the extraction schema and the priority inventory
 #   openai   only `ls.py chat`; everything else runs without it
+#   linkml   only the submodule's rule evaluation and schema checks
 PyYAML>=6
 openai>=1.40
+linkml>=1.8
