@@ -127,7 +127,7 @@ AXES: dict[str, tuple[str, str, list[str]]] = {
     ),
     "roi": (
         "an ROI whose provenance can be judged for independence",
-        "SpatialScope / RoiDefinition",
+        "SpatialScope / Region.definition_method",
         ["region of interest", "regions of interest", "roi", "rois",
          "anatomical mask", "atlas", "aal", "harvard-oxford", "freesurfer",
          "functional localizer", "localiser", "small volume correction", "svc",
