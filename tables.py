@@ -42,7 +42,9 @@ import upstream  # noqa: F401  (puts the schema submodule on sys.path)
 # the boundary it came from is not their business.
 from table_parse import (  # noqa: E402,F401
     TABLES_SUBDIR,
+    TRIPLE_CELL,
     markdown_table,
+    normalize_number,
     read_manifest,
     read_table,
 )
@@ -56,8 +58,50 @@ TINTS = 3
 NUMTOK = re.compile(r"[-−+]?\d+\.?\d*")
 
 #: Cells are compared after this, because publishers use U+2212 MINUS SIGN for negative
-#: coordinates and the parser emits ASCII.
+#: coordinates and the parser emits ASCII. `table_parse.normalize_number` additionally
+#: closes the gap a publisher leaves between a sign and its digits, which NUMTOK would
+#: otherwise read as an unsigned number -- so the two are not interchangeable and the
+#: parser's is the one to reach for on anything that must keep its sign.
 _MINUS = str.maketrans({"−": "-", "–": "-", "—": "-"})
+
+
+def _triple_of(row: Mapping[str, Any], table: Mapping[str, Any]):
+    """One data row's (x, y, z) however the table lays it out, or None.
+
+    Two layouts, and a caller should not care which: three axis columns, or one column
+    holding the whole triple. Six of the corpus's coordinate tables are the second kind --
+    `MNI coordinates (x, y, z)` over cells reading `- 52,- 42,56` -- and before
+    `table_parse` reported `axis_cell` they had no axis columns at all, so every one of
+    them fell to the whole-row number fallback that `match_rows` documents as
+    over-attributing.
+    """
+
+    cells = row.get("cells") or []
+    columns = table.get("axis_cols")
+    if columns:
+        try:
+            return tuple(round(float(normalize_number(cells[column])), 1)
+                         for column in columns)
+        except (ValueError, IndexError):
+            return None
+    column = table.get("axis_cell")
+    if column is None or column >= len(cells):
+        return None
+    found = TRIPLE_CELL.match(normalize_number(cells[column]))
+    if not found:
+        return None
+    try:
+        return tuple(round(float(value), 1) for value in found.groups())
+    except ValueError:
+        return None
+
+
+def has_triple_source(table: Mapping[str, Any] | None) -> bool:
+    """Whether a row's coordinates can be read from named columns rather than guessed."""
+
+    return bool(table) and (
+        bool(table.get("axis_cols")) or table.get("axis_cell") is not None
+    )
 
 
 def load_stage1(path: Path) -> dict[str, list[dict[str, Any]]]:
@@ -87,9 +131,18 @@ def load_stage1(path: Path) -> dict[str, list[dict[str, Any]]]:
 
 
 def _nums(cells: Iterable[str]) -> list[float]:
+    """Every number in a row, for the fallback match.
+
+    Through `normalize_number` rather than `_MINUS` alone: a publisher setting a space
+    between a minus sign and its digits made `NUMTOK` find the magnitude and leave the sign,
+    so the fallback matched a peak at -54 against one at +54 -- and, on `kzMj26hGWacQ`,
+    matched nothing at all where the strict rule matched five rows, which is the wrong way
+    round for a rule that is supposed to be looser.
+    """
+
     values: list[float] = []
     for cell in cells:
-        for token in NUMTOK.findall((cell or "").translate(_MINUS)):
+        for token in NUMTOK.findall(normalize_number(cell)):
             try:
                 values.append(float(token))
             except ValueError:
@@ -113,60 +166,84 @@ def _point_triples(points: Iterable[Mapping[str, Any]]) -> set[tuple[float, floa
 def match_rows(table: Mapping[str, Any] | None, points: Iterable[Mapping[str, Any]]) -> list[int]:
     """Body-row indices reporting one of `points`.
 
-    Compares the x, y and z columns only. The whole-row fallback is reached solely when
-    the header names no axes, and it is the behaviour that over-attributes -- so a caller
-    that cares can tell which path ran from `table["axis_cols"]`.
+    Compares the coordinate columns only, whether that is three of them or one holding the
+    triple. The whole-row fallback is reached solely when the header names neither, and it
+    is the behaviour that over-attributes -- so a caller that cares can tell which path ran
+    from `has_triple_source(table)`.
     """
 
     wanted = _point_triples(points)
     if not table or not wanted:
         return []
 
-    axis_cols = table.get("axis_cols")
+    strict = has_triple_source(table)
     hits: list[int] = []
     for index, row in enumerate(table["body"]):
         if row["type"] != "data":
             continue
-        cells = row["cells"]
-        if axis_cols:
-            try:
-                triple = tuple(
-                    round(float((cells[column] or "").translate(_MINUS)), 1)
-                    for column in axis_cols
-                )
-            except (ValueError, IndexError):
-                continue
-            if triple in wanted:
+        if strict:
+            if _triple_of(row, table) in wanted:
                 hits.append(index)
         else:
-            have = {round(value, 1) for value in _nums(cells)}
+            have = {round(value, 1) for value in _nums(row["cells"])}
             if any(all(value in have for value in triple) for triple in wanted):
                 hits.append(index)
     return hits
 
 
-def _section_blocks(body: Sequence[Mapping[str, Any]]) -> list[list[int]]:
-    """Data-row indices grouped by the section heading above them."""
+_DIGIT = re.compile(r"\d")
+
+
+def _is_heading(row: Mapping[str, Any], table: Mapping[str, Any]) -> bool:
+    """Whether a row heads the block beneath it rather than reporting a coordinate.
+
+    `table_parse.read_table` already answers this for the two shapes it can see, and this
+    adds a third: `Encoding | | | | | | r`, where the publisher put the block's statistic
+    symbol in the last column, so the row has two filled cells with different text and
+    `is_section` recognises neither shape.
+
+    Recognised **here and not in `table_parse`**, deliberately. `markdown_table` renders a
+    section row as a bolded first cell with the rest empty, and that markdown is inlined
+    into `text.tables.txt`, whose sha256 *is* every record's `source_text_hash`. Promoting
+    this row upstream would drop the "r", change the text, and invalidate every span offset
+    in every record built against it. Attribution can afford to know things the rendering
+    must not.
+
+    Gated on the coordinate cells being empty and on no filled cell carrying a digit, which
+    is what keeps `kzMj26hGWacQ`'s sub-region rows -- `Superior parietal gyrus | | B | 468.0`
+    -- as the data rows they are.
+    """
+
+    if row.get("type") == "section":
+        return True
+    if row.get("type") != "data" or not has_triple_source(table):
+        return False
+    cells = row.get("cells") or []
+    columns = table.get("axis_cols") or [table.get("axis_cell")]
+    if any(column is not None and column < len(cells) and cells[column] for column in columns):
+        return False
+    filled = [cell for cell in cells if cell]
+    return 1 <= len(filled) <= 2 and not any(_DIGIT.search(cell) for cell in filled)
+
+
+def _section_blocks(
+    body: Sequence[Mapping[str, Any]], table: Mapping[str, Any] | None = None
+) -> list[list[int]]:
+    """Data-row indices grouped by the heading above them."""
 
     blocks: list[list[int]] = [[]]
     for index, row in enumerate(body):
-        if row["type"] == "section":
+        if _is_heading(row, table) if table else row["type"] == "section":
             blocks.append([])
         else:
             blocks[-1].append(index)
     return [block for block in blocks if block]
 
 
-def _row_triple(row: Mapping[str, Any], axis_cols: Sequence[int]):
-    """One data row's (x, y, z), or None if any axis cell is not a number."""
+def _row_triple(row: Mapping[str, Any], table: Mapping[str, Any]):
+    """One data row's (x, y, z), or None if the coordinate cells are not numbers."""
 
-    cells = row["cells"]
-    try:
-        return tuple(
-            round(float((cells[column] or "").translate(_MINUS)), 1) for column in axis_cols
-        )
-    except (ValueError, IndexError):
-        return None
+    return _triple_of(row, table)
 
 
 def sequential_partition(
@@ -183,19 +260,24 @@ def sequential_partition(
     parse had in fact assigned every one of them.
 
     Returned only when the reading is checkable and checks out: the header must name the
-    axis columns, the point counts must account for every data row exactly, and each
-    row's own x/y/z must equal the point the sequence predicts. Any disagreement means
+    coordinate columns -- three of them, or one holding the triple -- the point counts must
+    account for every data row exactly, and each row's own x/y/z must equal the point the
+    sequence predicts. Any disagreement means
     the rows and the parse are not in step and the caller falls back to matching. So this
     never *guesses* an ordering -- it confirms one, against the coordinates in the table.
     """
 
     if not table:
         return None
-    axis_cols = table.get("axis_cols")
-    if not axis_cols:
+    if not has_triple_source(table):
         return None
 
-    data_rows = [index for index, row in enumerate(table["body"]) if row["type"] == "data"]
+    # Headings excluded, including the third shape only `_is_heading` sees: on
+    # `YwwKWoEFwY3G` Table 1 the three phase headings carry a statistic symbol in the last
+    # column, so counting them as data made 18 rows against 15 points and the reading was
+    # declined on a mismatch that was not one.
+    data_rows = [index for index, row in enumerate(table["body"])
+                 if row["type"] == "data" and not _is_heading(row, table)]
     expected: list[tuple[int, tuple[float, float, float]]] = []
     for position, analysis in enumerate(analyses):
         for point in analysis.get("points") or []:
@@ -214,7 +296,7 @@ def sequential_partition(
 
     owner: dict[int, int] = {}
     for row_index, (position, triple) in zip(data_rows, expected):
-        if _row_triple(table["body"][row_index], axis_cols) != triple:
+        if _row_triple(table["body"][row_index], table) != triple:
             return None
         owner[row_index] = position
     return owner
@@ -253,7 +335,7 @@ def attribute_rows(
     # ones too: a table that names the contrast in a section heading has already said
     # which analysis the block is, and a repeated peak inside it is not evidence against
     # that.
-    for block in _section_blocks(table["body"]):
+    for block in _section_blocks(table["body"], table):
         anchors = {owner[row] for row in block if row in owner}
         if len(anchors) != 1:
             continue

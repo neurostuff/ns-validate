@@ -320,19 +320,21 @@ DIRECTIONS: Vocabulary = (
     ("positive", "Weighted positively, or a positive fitted coefficient"),
     ("negative", "Weighted negatively, or the lesser side of the comparison"),
     ("absent", "Not in this contrast -- adjusted for, or a zero weight"),
-    ("unstated", "Compared -- an F or chi-square counts -- with no sign reported"),
-    ("not_applicable", "Held at one level, so on both sides of the comparison at once"),
+    ("undirected", "An F or chi-square over this factor, which yields no per-level sign"),
+    ("unstated", "Compared directionally, and the paper does not print which way"),
+    ("held", "Held at one level, so on both sides of the comparison at once"),
 )
 
 #: Standing above the grid, because the pair it separates is the one a reviewer gets
 #: wrong: both mean "no sign here", and the row that needs one is never the row that
 #: needs the other. Static, so it states the rule; the per-row `meta` applies it.
 DIRECTION_LEGEND = (
-    "Two ways to have no sign: **unstated** if a fuller report could have given one "
-    "-- an F or chi-square compares its levels and prints no direction -- and "
-    "**not applicable** if none could exist, because the contrast was taken within "
-    "that level and put it on both sides at once. **Absent** is neither: the level "
-    "was weighted out, and its term was adjusted for."
+    "Three ways to have no sign. **Undirected** if the test gives none -- an F or "
+    "chi-square over a factor returns one statistic for the set. **Unstated** if the "
+    "test had a direction and the paper does not print it. **Held** if none could "
+    "exist, because the contrast was taken within that level and put it on both sides "
+    "at once. **Absent** is none of the three: the level was weighted out, and its "
+    "term was adjusted for."
 )
 
 #: Offered per task rather than as a fixed set: the exporter drops any option whose

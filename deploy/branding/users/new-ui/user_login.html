@@ -1,0 +1,48 @@
+{% extends 'users/new-ui/user_base.html' %}
+
+{% comment %}
+Overriding only user_content drops upstream's content block, which fired a Google
+Analytics iframe and a labelstud.io beacon from an unauthenticated page.
+
+Field names and the form action are load-bearing: users/forms.py binds by name, and
+user_login reads persist_session to decide whether the session outlives the browser.
+{% endcomment %}
+
+{% block user_content %}
+  <div class="form-wrapper">
+    <h2>Sign in</h2>
+    <form id="login-form" action="{% url 'user-login' %}?next={{ next }}" method="post">
+      {% csrf_token %}
+      <div class="input-wrapper">
+        <label>Email Address</label>
+        <input type="text" class="lsf-input-ls" name="email" id="email" value="{{ form.data.email }}">
+      </div>
+      <div class="input-wrapper">
+        <label>Password</label>
+        <input type="password" class="lsf-input-ls" name="password" id="password">
+      </div>
+      {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+          <p class="error">
+            {{ error }}
+          </p>
+        {% endfor %}
+      {% endif %}
+      <div class="form-group">
+        <input type="checkbox" id="persist_session" name="persist_session" class="lsf-checkbox-ls" checked="checked" style="width: auto;" />
+        <label for="persist_session">Keep me logged in this browser</label>
+      </div>
+      <button type="submit" aria-label="Sign in" class="login-button">Sign in</button>
+    </form>
+  </div>
+  {% if settings.DISABLE_SIGNUP_WITHOUT_LINK %}
+  <p class="ns-note">
+    Reviewer accounts are created by invitation. Ask the study team for an invite link.
+  </p>
+  {% else %}
+  <div class="text-wrapper">
+    <p class="">Don't have an account?</p>
+    <a href="{% url 'user-signup' %}{% querystring %}">Sign up</a>
+  </div>
+  {% endif %}
+{% endblock %}

@@ -45,6 +45,15 @@ from record import Record
 #: "name match 1.00" on every task is a diagnostic nobody can act on.
 WEAK_MATCH = 1.0
 
+#: And the blind spot that leaves. `tables.name_score` divides token overlap by the
+#: *smaller* set, deliberately, so a short name still matches a longer one -- with the
+#: consequence that a strict subset scores a perfect 1.00 and never trips WEAK_MATCH. On
+#: `YwwKWoEFwY3G` the parse named three analyses `Encoding`, `Maintenance` and `Retrieval`
+#: while the record splits each by frequency band, so five records competed for three
+#: parses at 1.00 apiece and the reviewer was told nothing. `name_overlap` is the Jaccard
+#: that separates them: 0.14-0.17 on those three, 1.0 on every other link in the corpus.
+WEAK_OVERLAP = 0.5
+
 #: Statuses meaning "no reported result rests on this".
 WITHOUT_COORDINATES = frozenset({"no_table", "no_contrast", "no_coordinates"})
 
@@ -181,7 +190,31 @@ class Exporter:
 
     # -- predictions -------------------------------------------------------
 
-    def _spans(self, control: str, sets: list[Any], label: str) -> list[dict[str, Any]]:
+    def _spans(
+        self,
+        kind: spec.Kind,
+        sets: list[Any],
+        label: str,
+        object_index: int = 0,
+    ) -> list[dict[str, Any]]:
+        """The highlights that support one object, as Label Studio results.
+
+        Two constraints hold at once here, and both fail silently when broken.
+
+        The result type is the *control's*, not the layer's: Label Studio reads a
+        result as `value[from_name.valueType]`, so a naming layer -- a `<Taxonomy>`
+        -- finds nothing under `labels` and throws while rendering the region the
+        reviewer just clicked. Hence the branch on `kind.naming`, which is the same
+        predicate `blocks.py` uses to choose the tag.
+
+        And `id` addresses a *region*, not a result. Label Studio keys areas by it,
+        and a repeated id is not a second region: the later span is folded into the
+        first and its offsets are dropped. `object_index` is what keeps ids apart
+        across the callers that loop one object at a time.
+        """
+
+        control = spec.instance(kind.name, "spans")
+        value_key = "taxonomy" if kind.naming else "labels"
         results = []
         for set_index, evidence_set in enumerate(sets):
             for span_index, span in enumerate(evidence_set.get("spans", [])):
@@ -190,15 +223,17 @@ class Exporter:
                 staging.verify(self.normalized, span)
                 results.append(
                     {
-                        "id": f"{control}_{set_index}_{span_index}",
+                        "id": f"{control}_{object_index}_{set_index}_{span_index}",
                         "from_name": control,
                         "to_name": spec.PAPER,
-                        "type": "labels",
+                        "type": "taxonomy" if kind.naming else "labels",
                         "value": {
                             "start": span["start_char"],
                             "end": span["end_char"],
                             "text": span["text"],
-                            "labels": [label],
+                            # A Taxonomy value is a list of *paths*; these layers
+                            # are one level deep, so the path is the name alone.
+                            value_key: [[label]] if kind.naming else [label],
                         },
                     }
                 )
@@ -226,6 +261,21 @@ class Exporter:
     @staticmethod
     def _palette(index: int) -> str:
         return spec.PALETTE[index % len(spec.PALETTE)]
+
+    def _label(self, kind: spec.Kind, value: str, index: int) -> dict[str, str]:
+        """One entry of a task's `$labels`, keyed the way its own control reads it.
+
+        `<Labels>` colours a highlight from `background`. A `<Taxonomy>` ignores that
+        key -- its dynamic children carry `color` and nothing else through -- so a
+        naming layer whose labels only say `background` draws every span uncoloured
+        and the reviewer cannot tell which object a highlight belongs to.
+        """
+
+        colour = self._palette(index)
+        item = {"value": value, "background": colour}
+        if kind.naming:
+            item["color"] = colour
+        return item
 
     #: Extraction stores the source's wording; these controls offer a fixed
     #: vocabulary. Matching is on a normalized stem, so "between subjects",
@@ -292,9 +342,7 @@ class Exporter:
                 if found.node.get("value_source") == "reported"
                 else "inferred support"
             )
-            results = self._spans(
-                spec.instance(kind.name, "spans"), found.sets, predicted
-            )
+            results = self._spans(kind, found.sets, predicted)
 
             handle = (
                 f"{found.class_name} {found.local_id}" if found.local_id else found.class_name
@@ -478,10 +526,8 @@ class Exporter:
                     {"id": local_id, "descriptor": descriptor, "references": references}
                 )
                 rows.append({"label": local_id, "meta": f"{descriptor}  ·  {references}"})
-                labels.append({"value": local_id, "background": self._palette(index)})
-                results += self._spans(
-                    spec.instance(kind.name, "spans"), sets, local_id
-                )
+                labels.append(self._label(kind, local_id, index))
+                results += self._spans(kind, sets, local_id, index)
 
             bearing = sum(
                 1 for i in ids if self.record.object_status(i, self.counts) == "yes"
@@ -549,13 +595,14 @@ class Exporter:
                         ],
                     }
                 )
-                labels.append({"value": f"term: {name}", "background": self._palette(index)})
+                labels.append(self._label(kind, f"term: {name}", index))
 
                 node = term.get("name") if isinstance(term.get("name"), Mapping) else {}
                 results += self._spans(
-                    spec.instance(kind.name, "spans"),
+                    kind,
                     ((node.get("evidence") or {}).get("sets")) or [],
                     f"term: {name}",
+                    index,
                 )
 
                 matched = self._match(record_module.unwrap(term.get("type")), self._TERM_TYPES)
@@ -593,7 +640,7 @@ class Exporter:
                 record_module.unwrap(model.get("model_type")),
                 record_module.unwrap(model.get("estimator")),
                 record_module.unwrap(model.get("software")),
-                record_module.unwrap(model.get("level")),
+                record_module.unwrap(model.get("stage")),
                 f"fitted on {', '.join(inputs)}" if inputs else "",
             ]
             data = self._blank(kind)
@@ -765,7 +812,7 @@ class Exporter:
                 # missed analyses, and both spans came back wearing it. The control
                 # is a naming layer, so a reviewer types the name instead.
                 labels=[
-                    {"value": f"analysis: {name}", "background": self._palette(index)}
+                    self._label(kind, f"analysis: {name}", index)
                     for index, name in enumerate(names)
                 ],
                 rows=[
@@ -838,8 +885,15 @@ class Exporter:
                 f"{label} · analysis {position + 1} of {len(self.parsed[table_id])} · "
                 f"{len(sibling.get('points') or [])} points"
             )
-            if score < WEAK_MATCH:
-                line += f" · weak name match {score:.2f}, check the rows are this contrast's"
+            # Two ways a link can be weak, and the second is invisible to the score: a
+            # record name that strictly contains the parse's scores 1.00 while sharing
+            # little of it. Both get the same caution, because both mean the same thing to
+            # a reviewer -- the marked rows may be another contrast's.
+            overlap = tables.name_overlap(
+                record_module.unwrap(analysis.get("name")) or "", sibling.get("name") or "")
+            if score < WEAK_MATCH or overlap < WEAK_OVERLAP:
+                line += (f" · weak name match {score:.2f}/{overlap:.2f}, "
+                         "check the rows are this contrast's")
             return (
                 table_id,
                 tables.render_table_html(
@@ -870,32 +924,33 @@ class Exporter:
         The five options are one static control -- Label Studio choices live in the
         config, and `visibleWhen` reads only choices, never task data -- so the
         conditional part is a line of data above them. It is worth spending, because
-        which of `unstated` and `not_applicable` a row is entitled to is not a
-        property of the row: it follows from the term (a cell with no level cannot sit
-        on both sides of anything) and from the *other* rows (a factor celled at every
-        level is an undirected test, one celled at a single level is held constant).
+        which unsigned value a row is entitled to is not a property of the row: it
+        follows from the term (a cell with no level cannot sit on both sides of
+        anything) and from the *other* rows (a factor celled at every level is an
+        undirected test, one celled at a single level is held constant).
         `spec.DIRECTION_LEGEND` states that rule above the grid; this applies it, so a
         reviewer in the middle of editing need not reconstruct it.
         """
 
         if term.get("interaction_with"):
-            return ("product column, so never a level: unstated here is the interaction's "
+            return ("product column, so never a level: undirected here is the interaction's "
                     "F or chi-square, signed is a moderation")
         if not level:
             # Levelless is not the same as continuous. A categorical term declaring no
             # levels has nothing for a cell to name, which is a defect in the model
             # rather than a slope to sign, and calling it a slope hid that.
             if record_module.unwrap(term.get("type")) == "continuous":
-                return ("slope: the sign of the fitted coefficient, or unstated if the test "
-                        "reported none")
+                return ("slope: the sign of the fitted coefficient, undirected if the test "
+                        "yields none, unstated if the paper withheld it")
             return ("declares no levels, so a cell here can name none -- if this factor was "
                     "compared, its levels belong on the model first")
         if celled == [level]:
-            return ("the only level of this factor with a cell: not_applicable if the "
-                    "contrast was taken within it, which puts it on both sides at once")
+            return ("the only level of this factor with a cell: held if the contrast was "
+                    "taken within it, which puts it on both sides at once")
         if levels and len(celled) == levels:
-            return ("every level of this factor is celled: sign them for a comparison, or "
-                    "unstated on each for an F-test over the factor")
+            return ("every level of this factor is celled: sign them for a comparison, "
+                    "undirected on each for an F-test over the factor, or unstated on each "
+                    "if it was directional and the paper withheld the way")
         return "a side of the comparison, or absent to weight this level out"
 
     def _term_rows(
@@ -1070,12 +1125,13 @@ class Exporter:
     #: carry it, and folding it onto `absent` rendered an omnibus test as "every
     #: term adjusted for, none tested".
     #:
-    #: A recorded `not_applicable` is shown as recorded, including on the rows where
-    #: it is now wrong -- an omnibus F extracted under the old reading of the enum.
-    #: Correcting it is the reviewer's answer, and a grid that quietly rewrote the
-    #: record before showing it would be asking them to confirm something the record
-    #: does not say.
-    _DIRECTIONS = {"pos": "positive", "neg": "negative", "not_applicable": "not_applicable"}
+    #: A recorded `held` is shown as recorded, including on the rows where it is now
+    #: wrong. Correcting it is the reviewer's answer, and a grid that quietly rewrote
+    #: the record before showing it would be asking them to confirm something the
+    #: record does not say. `undirected` is matched before `unstated` because the
+    #: fallback below returns `unstated` for anything unrecognised.
+    _DIRECTIONS = {"pos": "positive", "neg": "negative", "held": "held",
+                   "undirected": "undirected"}
 
     def _direction(self, recorded: str | None) -> str:
         if recorded is None:
@@ -1124,10 +1180,8 @@ class Exporter:
                 field = analysis.get(slot) if isinstance(analysis.get(slot), Mapping) else {}
                 sets = ((field.get("evidence") or {}).get("sets")) or []
                 if sets:
+                    results = self._spans(kind, sets, label, len(labelled)) + results
                     labelled.append((label, self._palette(len(labelled) + 1)))
-                    results = self._spans(
-                        spec.instance(kind.name, "spans"), sets, label
-                    ) + results
             sets = labelled
 
             table_id, table_html, parsed_line = self._contrast_grid(analysis)

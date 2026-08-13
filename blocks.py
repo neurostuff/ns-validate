@@ -389,8 +389,9 @@ def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     The rows are the model's term-and-level inventory, so a cell can only ever name
     a term the model declares -- the foreign key is enforced by the widget. Every
     row carries `absent`, which makes a term adjusted for rather than tested an
-    assertion instead of an oversight; `unstated`, which is what an omnibus F
-    reports; and `not_applicable`, for the one level a contrast was taken within.
+    assertion instead of an oversight; `undirected`, which is what an omnibus F
+    reports; `unstated`, for a direction the paper had and did not print; and `held`,
+    for the one level a contrast was taken within.
     """
 
     # No statistic block. `Statistic` emits value tasks now that it is out of

@@ -161,8 +161,9 @@ def attach_quote(field: dict, quote: str, normalized: str, folded: str, path: st
     field["evidence"] = {"status": "present", "sets": [{"spans": [found.as_record()]}]}
 
 
-def apply_one(paper: str, *, dry_run: bool) -> int:
-    record_path = RECORDS / f"{paper}.extraction.json"
+def apply_one(paper: str, *, dry_run: bool,
+              records: Path = RECORDS, texts: Path = TEXTS) -> int:
+    record_path = records / f"{paper}.extraction.json"
     corrections_path = CORRECTIONS / f"{paper}.corrections.json"
     if not corrections_path.is_file():
         print(f"{paper}: no corrections file, left as the model wrote it")
@@ -171,7 +172,7 @@ def apply_one(paper: str, *, dry_run: bool) -> int:
     record = json.loads(record_path.read_text("utf-8"))
     operations = json.loads(corrections_path.read_text("utf-8"))
 
-    text_file = TEXTS / paper / "processed" / "local" / "text.tables.txt"
+    text_file = texts / paper / "processed" / "local" / "text.tables.txt"
     normalized = text_index.normalize(text_file.read_text("utf-8"))
     folded = span_tools.fold(normalized) if hasattr(span_tools, "fold") else normalized
 
@@ -251,7 +252,9 @@ def apply_one(paper: str, *, dry_run: bool) -> int:
 def command_apply(args: argparse.Namespace) -> int:
     papers = ([p.stem.split(".")[0] for p in sorted(CORRECTIONS.glob("*.corrections.json"))]
               if args.all else [args.paper])
-    return max(apply_one(p, dry_run=args.dry_run) for p in papers) if papers else 0
+    return max(apply_one(p, dry_run=args.dry_run,
+                         records=args.records_dir, texts=args.texts_dir)
+               for p in papers) if papers else 0
 
 
 def main() -> int:
@@ -268,6 +271,10 @@ def main() -> int:
     apply_cmd.add_argument("paper", nargs="?")
     apply_cmd.add_argument("--all", action="store_true")
     apply_cmd.add_argument("--dry-run", action="store_true")
+    # The §5 referents are a second corpus of records, under study-schema/review, and a
+    # correction to one has to resolve its quotes against that copy's text.
+    apply_cmd.add_argument("--records-dir", type=Path, default=RECORDS)
+    apply_cmd.add_argument("--texts-dir", type=Path, default=TEXTS)
     apply_cmd.set_defaults(func=command_apply)
 
     args = parser.parse_args()

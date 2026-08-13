@@ -203,6 +203,19 @@ def decode(task: Mapping[str, Any], result: list[Mapping[str, Any]]) -> dict[str
     return decoded
 
 
+def _labels_of(value: Mapping[str, Any]) -> list[str]:
+    """The object names a highlight wears, whichever control drew it.
+
+    A `<Labels>` layer stores them under `labels` as plain strings; a naming layer
+    is a `<Taxonomy>` and stores paths under `taxonomy`. These layers are one level
+    deep, so the leaf is the whole name -- but read the leaf rather than the path so
+    a nested taxonomy would degrade to its label instead of a list.
+    """
+
+    labels = value.get("labels") or value.get("taxonomy") or []
+    return [label[-1] if isinstance(label, list) and label else label for label in labels]
+
+
 def _spans_of(entry: Mapping[str, Any], index: Mapping[str, str]) -> list[dict[str, Any]]:
     """A highlight, with each label resolved to the object it supports.
 
@@ -216,8 +229,6 @@ def _spans_of(entry: Mapping[str, Any], index: Mapping[str, str]) -> list[dict[s
     value = entry.get("value") or {}
     if "start" not in value:
         return []
-    labels = value.get("labels") or value.get("taxonomy") or []
-    flat = [label[-1] if isinstance(label, list) and label else label for label in labels]
     return [
         {
             "local_id": index.get(label),
@@ -226,7 +237,7 @@ def _spans_of(entry: Mapping[str, Any], index: Mapping[str, str]) -> list[dict[s
             "end": value["end"],
             "text": value.get("text", ""),
         }
-        for label in flat or [None]
+        for label in _labels_of(value) or [None]
     ]
 
 
@@ -274,7 +285,7 @@ def spans_in(results: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             "start": entry["value"]["start"],
             "end": entry["value"]["end"],
             "text": entry["value"].get("text", ""),
-            "labels": entry["value"].get("labels", []),
+            "labels": _labels_of(entry["value"]),
         }
         for entry in results
         if "start" in (entry.get("value") or {})

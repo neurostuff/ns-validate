@@ -227,8 +227,14 @@ def naming_layer(parent: ElementTree.Element, name: str, value: str, prompt: str
     needs, and the name they typed is what lands in the result.
 
     `legacy="true"` is what exposes the add control, and it costs only `apiUrl`,
-    which nothing here uses. `value=` still supplies the known names through
-    DynamicChildrenMixin, so picking an existing one stays a single click.
+    which nothing here uses. It has nothing to do with labeling mode, which is on by
+    default -- see `docs/analysis-review-design.md`. `value=` still supplies the known
+    names through DynamicChildrenMixin, so picking an existing one stays a single click.
+
+    The exporter has to know a task's layer is this one and not `<Labels>`: the
+    predicted results are typed for the control, and a Taxonomy reads its value under
+    `taxonomy` and a list of paths. `tasks.Exporter._spans` branches on `Kind.naming`,
+    the same predicate `blocks.py` uses to pick between the two layers.
     """
 
     header(parent, prompt)

@@ -130,6 +130,12 @@ services:
       # logs everyone out and invalidates every session token.
       - lsdata:/label-studio/data
       - ../ls_files:/label-studio/files:ro
+      # Rebrands the logged-out pages. This path is the first entry in
+      # TEMPLATES['DIRS'], which Django searches before app directories, so these
+      # shadow the image's users/new-ui templates. Mount the `users` subdirectory
+      # and not `templates` itself: that would hide base.html and the error pages.
+      # See branding/README.md before a Label Studio upgrade.
+      - ./branding/users:/label-studio/label_studio/templates/users:ro
     # Reachable from nginx-proxy over the shared network and from nowhere else.
     expose:
       - "8080"

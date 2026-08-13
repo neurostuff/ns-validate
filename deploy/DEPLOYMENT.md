@@ -244,6 +244,11 @@ deliberately: a tenth good factorial paper is worth less than the only mediation
 The resulting set, its axis matrix and what the extraction produced are in
 [PAPERS.md](PAPERS.md).
 
+Six more were added afterwards, on a different target: three aimed at the slots the ten
+*extracted into* rather than the axes they were screened for, and three drawn at random as
+a control. [PAPERS-6.md](PAPERS-6.md) is that set, and its §1 is the argument for why
+covering an axis and filling a slot are not the same thing.
+
 ---
 
 ## 6. Known loose ends

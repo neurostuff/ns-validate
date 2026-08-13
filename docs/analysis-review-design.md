@@ -2,16 +2,14 @@
 
 > **What shipped.** Most of this, including the paraphrase as the primary judgement and
 > the cell grid over the model's term inventory. Two corrections. The grid's vocabulary
-> is five values, not three: `unstated` and `not_applicable` were added because an
-> omnibus F carries `direction: unstated` and folding it onto `absent` said the
-> opposite of what the paper reports. Those two are separated by one question --
-> could a fuller report have signed this cell? -- so an undirected test is `unstated`
-> and `not_applicable` means only a level the contrast was taken within, which sits on
-> both sides at once. `spec.DIRECTION_LEGEND` states that above the grid and each row's
-> `meta` applies it to the row. And `Taxonomy labeling="true"` -- ruled out below
-> on the OSS feature-flag chain -- does work with `legacy="true"`, which is what every
-> select-or-create span layer now uses; it is the one way to report an object the
-> record lacks.
+> is six values, not three: the unsigned ones were added because an omnibus F folded
+> onto `absent` said the opposite of what the paper reports. They are separated by two
+> questions -- was the level on both sides at once, which is `held`; and does the test
+> yield a per-level sign at all, which separates `undirected` from a direction the paper
+> merely withheld, `unstated`. `spec.DIRECTION_LEGEND` states that above the grid and each row's
+> `meta` applies it to the row. And `Taxonomy labeling="true"` works on the OSS image,
+> with `legacy="true"` for the add control, which is what every select-or-create span
+> layer now uses; it is the one way to report an object the record lacks.
 
 A brainstorm, not a decision. The attribute-level review in `README.md` puts one field in
 one task. That works for `Group.species` and it cannot work for `Effect.cells`. This
@@ -75,7 +73,7 @@ existing field-level task.
 
 | Structural task | Stays field-level |
 |---|---|
-| `ModelEstimation.terms` and everything under `ModelTerm` | `ModelEstimation.model_family`, `model_type`, `hrf_model`, `estimator`, `level`, `software`, `model_settings` |
+| `ModelEstimation.terms` and everything under `ModelTerm` | `ModelEstimation.model_family`, `model_type`, `hrf_model`, `estimator`, `stage`, `software`, `model_settings` |
 | `ModelTerm.levels` / all of `FactorLevel` | `Analysis.spatial_scope`, `spatial_unit`, `roi_definition`, `roi_label`, `coordinate_space` |
 | `Effect.cells` (term, level, direction, label) | `Analysis.prespecification`, `interpretations`, `model_representation_notes` |
 | `Effect.statistic` (family + dfs read together) | all of `InferenceSettings`, all of `Preprocessing` |
@@ -260,13 +258,20 @@ Per-span judgments hang off `perRegion` controls (`mixins/PerRegion.js`, documen
 `TextArea.jsx:76`): keep `supports / irrelevant / boundary_off` from the field-level config,
 and add a per-region note.
 
-**Do not** reach for `Taxonomy labeling="true"` for this, tempting as the hierarchy is
-(term → level → direction). It is gated behind `FF_TAXONOMY_LABELING`
-(`Taxonomy.jsx:231`), frontend flags fall back to `window.APP_SETTINGS.feature_flags_default_value`
-(`utils/feature-flags.ts:164-179`), that defaults to `False`
-(`label_studio/core/settings/base.py:727`), and there is no shipped flags file to turn it
-on. Plain `Taxonomy` as a classifier is fine; labeling mode is not available in the OSS
-image.
+`Taxonomy labeling="true"` is tempting for this, given the hierarchy (term → level →
+direction), and it is available: it is gated behind `FF_TAXONOMY_LABELING`
+(`Taxonomy.jsx:231`), but 1.23.0 ships `label_studio/feature_flags.json` carrying
+`fflag_feat_front_lsdv_5452_taxonomy_labeling_110823_short` with `on: true` and a
+fallthrough variation of `true`, so `isFF` never reaches the
+`window.APP_SETTINGS.feature_flags_default_value` fallback
+(`utils/feature-flags.ts:164-179`) that defaults to `False`
+(`label_studio/core/settings/base.py:727`). Re-check the shipped flags file on a version
+bump rather than the default.
+
+What it costs is that the result is the *control's* shape, not the layer's: a labeling
+Taxonomy stores `type: "taxonomy"` with `value.taxonomy` as a list of paths, and a `labels`
+value under it resolves to undefined and throws in the editor. `tasks.Exporter._spans`
+carries that constraint.
 
 ## Editing the structure
 
@@ -285,10 +290,11 @@ model's full term × level inventory as **rows**, with direction as a three-way 
   24 motion parameters       ( )      ( )      (•)      ( )     ( )
 ```
 
-Three-way as drafted; five as shipped. The two added columns are the two ways to have
-no sign, and they are not interchangeable — `unstated` for a comparison whose direction
-went unreported (an omnibus F is exactly this), `not_applicable` for the single level a
-contrast was taken *within*, which no report could sign because it sits on both sides.
+Three-way as drafted; six as shipped. The added columns are the three ways to have no
+sign, and they are not interchangeable — `undirected` for a test that yields none (an
+omnibus F is exactly this), `unstated` for a directional comparison whose way went
+unreported, and `held` for the single level a contrast was taken *within*, which no
+report could sign because it sits on both sides.
 
 Why a grid beats an object list:
 

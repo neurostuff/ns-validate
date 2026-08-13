@@ -11,6 +11,7 @@ ever used here, which is why the module lives on this side.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -77,7 +78,17 @@ def _table_fixture(paper: str, table_id: str):
 
 
 def _data_rows(table) -> int:
-    return sum(1 for row in table["body"] if row["type"] == "data")
+    """Rows that report a coordinate, which is not the same as rows the parser typed `data`.
+
+    `tables._is_heading` recognises a third heading shape `table_parse` deliberately does
+    not -- a block heading carrying a statistic symbol, `Encoding | | | | | | r`. It cannot
+    be promoted upstream without changing the rendered markdown and so every record's
+    `source_text_hash`, which means attribution knows about rows the parse does not, and a
+    count of "rows an analysis could own" has to use attribution's notion.
+    """
+
+    return sum(1 for row in table["body"]
+               if row["type"] == "data" and not tables._is_heading(row, table))
 
 
 def _points(analyses) -> int:
@@ -356,11 +367,19 @@ def test_a_link_stays_inside_the_table_the_record_declared(paper) -> None:
             f"{local_id} declares {declared} but was linked to a parse under "
             f"{table_id} ({table_map.get(table_id)})"
         )
-        identical = record[local_id][0].strip() == parsed[table_id][position]["name"].strip()
-        assert (score == 1) == identical, (
-            f"{local_id} scored {score} against "
-            f"{parsed[table_id][position]['name']!r}: a perfect score has to mean the "
-            "names agreed, and agreement has to score perfectly"
+        # `name_score` alone cannot carry this: it divides by the *smaller* token set on
+        # purpose, so a short parse name that is a strict subset of a long record name
+        # scores a perfect 1.00 -- which is how `YwwKWoEFwY3G` matched three parses named
+        # `Encoding`, `Maintenance` and `Retrieval` against five band-split records. What
+        # separates a subset from an identity is `name_overlap`, the Jaccard, which is why
+        # `tasks.WEAK_OVERLAP` gates the reviewer's caution on it as well as on the score.
+        parsed_name = parsed[table_id][position]["name"]
+        identical = record[local_id][0].strip() == parsed_name.strip()
+        agreed = score == 1 and tables.name_overlap(record[local_id][0], parsed_name) == 1
+        assert agreed == identical, (
+            f"{local_id} scored {score} against {parsed_name!r}: a perfect score and a "
+            "perfect overlap together have to mean the names agreed, and agreement has to "
+            "score perfectly on both"
         )
 
     reachable = {
@@ -584,3 +603,76 @@ def test_a_section_row_is_not_counted_as_a_data_row_by_the_ordering() -> None:
     assert owner == {0: 0, 2: 1}
 
 
+
+
+# -- the coordinate columns, over the whole corpus --------------------------
+
+
+@requires_tables
+@pytest.mark.parametrize("paper,table_id", CORPUS, ids=CORPUS_IDS)
+def test_no_coordinate_table_leaves_its_coordinates_unlocatable(paper, table_id) -> None:
+    """Every table stage 1 found coordinates in must say where they are.
+
+    Not a style point. Where neither `axis_cols` nor `axis_cell` is set, `match_rows` falls
+    back to comparing any number in the row against the point's three -- the path its own
+    docstring calls over-attributing, and the one that left 13 of 15 rows on
+    `SULKxviGFurw` Table 1 claimed by nobody. Eight of 37 coordinate tables failed this
+    before the header shapes below were read: a merged colspan, a parenthesised axis
+    letter, and one column holding the whole triple.
+    """
+
+    table, _ = _table_fixture(paper, table_id)
+    assert tables.has_triple_source(table), (
+        f"{paper}/{table_id} names neither three axis columns nor one triple column, so its "
+        f"rows can only be guessed at; header was {[c['text'] for c in table['header'][-1]]}"
+    )
+
+
+@requires_tables
+@pytest.mark.parametrize("paper,table_id", CORPUS, ids=CORPUS_IDS)
+def test_the_columns_called_axes_hold_numbers(paper, table_id) -> None:
+    """A header naming an axis in a column that does not hold one is worse than silence.
+
+    `kzMj26hGWacQ` t0015 put `X Y Z` on the second level of a colspan and pandas
+    left-aligned it, so the header claimed the axes were `Brain regions`, `Voxels in
+    cluster` and `Hem.`. Row matching believed it, parsed region names as floats, and
+    attributed zero of 34 rows -- confidently, with nothing on the face of it to say so.
+    """
+
+    table, _ = _table_fixture(paper, table_id)
+    if not table["axis_cols"]:
+        pytest.skip("no axis columns to confirm")
+    rows = [row for row in table["body"] if row["type"] == "data"]
+    assert any(tables._triple_of(row, table) is not None for row in rows), (
+        f"{paper}/{table_id} names axis columns {table['axis_cols']} that no data row "
+        "parses as three numbers"
+    )
+
+
+@requires_tables
+@pytest.mark.parametrize("paper", CORPUS_PAPERS)
+def test_the_built_text_still_hashes_to_what_every_record_claims(paper) -> None:
+    """The guard that makes `table_parse` safe to touch at all.
+
+    `markdown_table` output is inlined into `processed/local/text.tables.txt`, and that
+    file's sha256 *is* the record's `source_text_hash`. Change how a row is classified or
+    how many columns a table has and every span offset in every record built against it
+    becomes a lie -- and `ls.py export` refuses to stage, which is the good outcome. This
+    is why the third heading shape lives in `tables._is_heading` and not in `read_table`,
+    and why a merged coordinate column is reported beside `axis_cols` rather than split
+    into three.
+    """
+
+    record_path = RECORDS / f"{paper}.extraction.json"
+    text_path = TEXTS / paper / "processed" / "local" / "text.tables.txt"
+    if not record_path.is_file() or not text_path.is_file():
+        pytest.skip(f"no record or built text for {paper}")
+    declared = (json.loads(record_path.read_text("utf-8"))
+                .get("extraction_metadata") or {}).get("source_text_hash")
+    if not declared:
+        pytest.skip(f"{paper} declares no source_text_hash")
+    actual = hashlib.sha256(text_path.read_bytes()).hexdigest()
+    assert declared.removeprefix("sha256:") == actual, (
+        f"{paper}: the built text no longer hashes to what its record was extracted "
+        "against, so every span offset in it is wrong"
+    )

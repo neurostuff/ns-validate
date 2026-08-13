@@ -30,6 +30,7 @@ import blocks  # noqa: E402
 import chat  # noqa: E402
 import config  # noqa: E402
 import lint  # noqa: E402
+import ls  # noqa: E402
 import record as record_module  # noqa: E402
 import spec  # noqa: E402
 import staging  # noqa: E402
@@ -59,18 +60,38 @@ PAPER_ARTIFACTS = (
 
 
 def _synced_paper() -> str:
-    """The first paper, by id, with a record and every artifact the exporter reads.
+    """The first paper, by id, that has a record, every artifact the exporter reads, and
+    at least one analysis reporting a coordinate table.
 
     `*.extraction.json` and not `*.extraction.raw.json`: the raw payload is the
     model's output before the builder resolved its quotes to offsets, and the offsets
     are what half of these tests check.
+
+    The last condition is not decoration, and "names a table" is not enough for it. Taking
+    simply the first paper that parses made the whole module's coverage depend on which ids
+    happen to be in `data/records`: adding `6oTrCJA43Jcd`, whose one coordinate table reports
+    ICA component peaks and so belongs to no analysis, silently re-pointed every test here at
+    a paper with no row attribution to check. Requiring merely a `tables` reference then
+    picked it again, because its connectivity analyses do name Table 3 -- which reports the
+    result without any coordinates in it, so there are still no rows to mark. What the module
+    exercises is an analysis pointing at a table **stage 1 found coordinates in**.
     """
 
+    fallback = ""
     for record in sorted(RECORDS.glob("*.extraction.json")):
         paper = record.name.removesuffix(".extraction.json")
-        if all((TEXTS / paper / part).is_file() for part in PAPER_ARTIFACTS):
+        if not all((TEXTS / paper / part).is_file() for part in PAPER_ARTIFACTS):
+            continue
+        fallback = fallback or paper
+        body = json.loads(record.read_text(encoding="utf-8"))
+        parsed = tables.load_stage1(TEXTS / paper / "stage1" / "analyses.json")
+        local_of = json.loads(
+            (TEXTS / paper / "stage1" / "table-map.json").read_text(encoding="utf-8"))
+        with_coordinates = {local_of[table_id] for table_id in parsed if table_id in local_of}
+        if any(with_coordinates.intersection(analysis.get("tables") or [])
+               for analysis in body.get("analyses") or []):
             return paper
-    return ""
+    return fallback
 
 
 PAPER = _synced_paper()
@@ -213,32 +234,33 @@ def test_a_cell_can_say_the_record_does_not_say() -> None:
     renders an omnibus test as "every term adjusted for, none tested"."""
 
     directions = {value for value, _hint in spec.DIRECTIONS}
-    assert {"unstated", "not_applicable"} <= directions
+    assert {"undirected", "unstated", "held"} <= directions
 
 
-def test_the_two_unsigned_options_do_not_read_alike() -> None:
-    """`unstated` is a sign the source withheld and `not_applicable` is a level with
-    no sign to withhold. Both are unsigned in the derivation -- only positive and
-    negative count -- so neither may be labelled "unsigned", which names what they
-    share."""
+def test_the_three_unsigned_options_do_not_read_alike() -> None:
+    """`undirected` is a test with no sign to give, `unstated` is a sign the source
+    withheld, `held` is a level with no sign to withhold. All three are unsigned in the
+    derivation -- only positive and negative count -- so none may be labelled
+    "unsigned", which names what they share."""
 
     hints = dict(spec.DIRECTIONS)
     assert len(set(hints.values())) == len(hints)
     assert "unsigned" not in " ".join(hints.values()).lower()
-    assert hints["unstated"] != hints["not_applicable"]
+    assert len({hints["undirected"], hints["unstated"], hints["held"]}) == 3
 
 
-def test_an_undirected_test_is_offered_as_unstated_and_not_as_the_other_one() -> None:
-    """The re-cut (`representing-models.md` §4): an F or chi-square compares its levels
-    and withholds the sign, so it is `unstated`. `not_applicable` is left meaning one
-    thing -- a level the contrast was taken within, which is on both sides at once --
-    and the hints have to say which is which, since they are all a reviewer who hovers
-    an option gets."""
+def test_each_unsigned_option_names_its_own_reason() -> None:
+    """`representing-models.md` §4: an F or chi-square yields no per-level sign, which is
+    `undirected`; a directional test whose sign the paper withheld is `unstated`; a level
+    the contrast was taken within is `held`. The hints have to say which is which, since
+    they are all a reviewer who hovers an option gets."""
 
     hints = dict(spec.DIRECTIONS)
-    assert "F or chi-square" in hints["unstated"]
-    assert "both sides" in hints["not_applicable"]
-    assert "F" not in hints["not_applicable"]
+    assert "F or chi-square" in hints["undirected"]
+    assert "does not print" in hints["unstated"]
+    assert "F" not in hints["unstated"]
+    assert "both sides" in hints["held"]
+    assert "F" not in hints["held"]
 
 
 def test_the_legend_states_the_rule_the_hints_can_only_gesture_at() -> None:
@@ -247,7 +269,7 @@ def test_the_legend_states_the_rule_the_hints_can_only_gesture_at() -> None:
     legend is markdown in a panel above the grid, which is always on screen."""
 
     legend = spec.DIRECTION_LEGEND.lower()
-    for value in ("unstated", "not applicable", "absent"):
+    for value in ("undirected", "unstated", "held", "absent"):
         assert value in legend
     assert "both sides" in legend
 
@@ -286,20 +308,20 @@ def test_a_held_level_and_an_f_test_are_captioned_differently() -> None:
     reviewer editing one cell cannot see it. The caption names the value, not just the
     shape: "no sign to have" described both of them and chose neither."""
 
-    grid = _grid([("t_group", "patients", "unstated"), ("t_group", "controls", "unstated"),
-                  ("t_stage", "N2", "not_applicable")])
+    grid = _grid([("t_group", "patients", "undirected"), ("t_group", "controls", "undirected"),
+                  ("t_stage", "N2", "held")])
 
     assert "both sides" in grid["t_stage : N2"]
-    assert "not_applicable" in grid["t_stage : N2"]
+    assert "held" in grid["t_stage : N2"]
     assert "F-test over the factor" in grid["t_group : patients"]
-    assert "unstated" in grid["t_group : patients"]
+    assert "undirected" in grid["t_group : patients"]
     assert "weight this level out" in grid["t_stage : wake"]
 
 
-def test_a_levelless_row_is_never_captioned_toward_not_applicable() -> None:
-    """The re-cut's corollary, which the grid has to carry: a slope and a product
-    column name no level, so neither has anything to sit on both sides of the
-    comparison. An undirected test of one is `unstated`.
+def test_a_levelless_row_is_never_captioned_toward_held() -> None:
+    """§4's corollary, which the grid has to carry: a slope and a product column name no
+    level, so neither has anything to sit on both sides of the comparison. An undirected
+    test of one is `undirected`.
 
     `sex` declaring no levels is the third levelless shape and a defect in the model,
     not a coefficient to sign."""
@@ -310,8 +332,10 @@ def test_a_levelless_row_is_never_captioned_toward_not_applicable() -> None:
     assert "declares no levels" in grid["t_sex  (categorical)"]
     assert "product column" in grid["t_gxs  (categorical)"]
     for label in ("t_age  (continuous)", "t_gxs  (categorical)"):
-        assert "unstated" in grid[label]
-    assert "not_applicable" not in " ".join(grid.values())
+        assert "undirected" in grid[label]
+    # Word-boundary: "withheld" contains "held", and the slope caption legitimately
+    # uses it to describe `unstated`.
+    assert not re.search(r"\bheld\b", " ".join(grid.values()))
 
 
 def test_every_verdict_names_a_failure_and_explains_itself() -> None:
@@ -864,8 +888,73 @@ def test_every_predicted_label_is_one_the_task_offers(exported) -> None:
             }
             for prediction in task.get("predictions") or []:
                 for entry in prediction["result"]:
-                    for label in (entry["value"].get("labels") or []):
+                    # Either key: a naming layer stores the same name as a taxonomy
+                    # path, and reading only `labels` would quietly stop covering
+                    # the three kinds that use one.
+                    for label in answers._labels_of(entry["value"]):
                         assert label in offered, label
+
+
+@requires_paper
+def test_a_predicted_span_is_typed_for_the_tag_that_owns_it(exported) -> None:
+    """Label Studio reads a result as `value[from_name.valueType]`, so the type is
+    the control's and not the layer's. A `labels` value under a `<Taxonomy>` resolves
+    to undefined and the editor throws while rendering the region the reviewer just
+    clicked -- there is no server-side rejection and nothing in the task file looks
+    wrong."""
+
+    for project in spec.PROJECTS:
+        label_config = ElementTree.fromstring(config.build(project))
+        wanted = {
+            (node.get("name") or "").replace("{{i}}", "0"): (
+                "taxonomy" if node.tag == "Taxonomy" else "labels"
+            )
+            for node in label_config.iter()
+            if node.tag in ("Taxonomy", "Labels")
+        }
+        for task in exported.tasks[project.name]:
+            for prediction in task.get("predictions") or []:
+                for entry in prediction["result"]:
+                    if "start" not in entry["value"]:
+                        continue
+                    expected = wanted[entry["from_name"]]
+                    assert entry["type"] == expected, entry["from_name"]
+                    assert expected in entry["value"], entry["from_name"]
+
+
+@requires_paper
+def test_predicted_region_ids_are_unique_within_a_task(exported) -> None:
+    """The id addresses a region, not a result. Label Studio keys areas by it and
+    folds a repeat into the area it already has, so a collision does not raise -- it
+    silently drops the later span's offsets and leaves the reviewer a region whose
+    text and position came from different passages."""
+
+    for items in exported.tasks.values():
+        for task in items:
+            for prediction in task.get("predictions") or []:
+                ids = [e["id"] for e in prediction["result"] if "id" in e]
+                assert len(ids) == len(set(ids)), sorted(
+                    i for i in set(ids) if ids.count(i) > 1
+                )
+
+
+@requires_paper
+def test_a_naming_layer_colours_its_labels(exported) -> None:
+    """`<Labels>` reads `background`; a `<Taxonomy>`'s dynamic children only carry
+    `color`, so a naming layer whose labels omit it draws every span uncoloured and
+    the reviewer cannot tell which object a highlight belongs to."""
+
+    seen = 0
+    for kind in spec.KINDS:
+        if not kind.naming:
+            continue
+        for task in exported.tasks[spec.PROJECT_OF[kind.name].name]:
+            if task["data"]["task_kind"] != kind.name:
+                continue
+            for option in task["data"]["labels"]:
+                assert option.get("color") == option["background"], option
+                seen += 1
+    assert seen > 0
 
 
 @requires_paper
@@ -1035,7 +1124,8 @@ def test_a_recorded_direction_is_never_read_as_an_absence() -> None:
     exporter = tasks_module.Exporter.__new__(tasks_module.Exporter)
     assert exporter._direction("positive") == "positive"
     assert exporter._direction("negative weight") == "negative"
-    assert exporter._direction("not_applicable") == "not_applicable"
+    assert exporter._direction("held") == "held"
+    assert exporter._direction("undirected") == "undirected"
     assert exporter._direction("unstated") == "unstated"
     assert exporter._direction("something the enum grew later") == "unstated"
     # Only a row with no cell at all is an absence.
@@ -1203,6 +1293,67 @@ def test_a_name_the_reviewer_typed_comes_back_as_a_finding() -> None:
             "text": "a missed contrast",
         }
     ]
+
+
+def test_the_repair_retypes_a_naming_span_and_refuses_to_invent_a_label() -> None:
+    """`repair-spans` reaches the copies `sync` cannot: Label Studio seeds an
+    annotation and a draft from the prediction, and neither is rewritten afterwards.
+
+    A span that names no object is dropped rather than guessed. That entry is the
+    residue of the region collapse a repeated `id` used to cause, and there is
+    nothing left in it saying which object it supported -- a guess would put a
+    fabricated attribution into a reviewer's submitted answer.
+    """
+
+    config_root = ElementTree.fromstring(config.build(spec.PROJECT_OF["entities"]))
+    naming = ls._naming_controls(config_root)
+    assert ("entities", "spans") in naming
+
+    span = {
+        "id": "entities_spans_0_0_0",
+        "from_name": "entities_spans_0",
+        "to_name": "paper",
+        "type": "labels",
+        "value": {"start": 1, "end": 5, "text": "wxyz", "labels": ["grp-td"]},
+    }
+    verdict = {"from_name": "entities_verdict_0", "type": "choices",
+               "value": {"choices": ["correct"]}}
+
+    assert ls._is_naming_span(span, naming)
+    assert not ls._is_naming_span(verdict, naming)
+    assert not ls._is_naming_span({**span, "type": "taxonomy"}, naming)
+
+    repaired = ls._retype_span(span)
+    assert repaired["type"] == "taxonomy"
+    assert repaired["value"] == {"start": 1, "end": 5, "text": "wxyz",
+                                 "taxonomy": [["grp-td"]]}
+    assert "labels" not in repaired["value"]
+
+    stripped = {**span, "value": {"start": 1, "end": 5, "text": "wxyz"}}
+    assert ls._retype_span(stripped) is None
+
+
+def test_a_reshaped_prediction_counts_as_stale_though_the_count_is_the_same() -> None:
+    """Reconciling on cardinality cannot see a result whose shape changed, which is
+    the whole of this correction: same spans, different type. A task whose `data` is
+    untouched would report "unchanged" and the fix would never reach a reviewer."""
+
+    def prediction(result_type, value_key):
+        return {
+            "model_version": "m@1",
+            "result": [{
+                "id": "entities_spans_0_0_0_0",
+                "from_name": "entities_spans_0",
+                "to_name": "paper",
+                "type": result_type,
+                "value": {"start": 1, "end": 5, "text": "wxyz",
+                          value_key: [["grp-td"]] if value_key == "taxonomy" else ["grp-td"]},
+            }],
+        }
+
+    live = [{**prediction("labels", "labels"), "id": 9, "task": 1, "created_at": "..."}]
+    assert ls._predictions_current([prediction("labels", "labels")], live)
+    assert not ls._predictions_current([prediction("taxonomy", "taxonomy")], live)
 
 
 def test_the_evidence_diff_separates_a_nudge_from_a_different_sentence() -> None:

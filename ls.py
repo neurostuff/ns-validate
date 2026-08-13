@@ -512,6 +512,41 @@ def command_deploy(args: argparse.Namespace) -> int:
 # -- sync -------------------------------------------------------------------
 
 
+def _prediction_shape(prediction: dict[str, Any]) -> str:
+    """A prediction reduced to the fields the exporter authors, canonically ordered.
+
+    Only those fields: Label Studio hands back a row carrying its own id, timestamps
+    and a task reference, none of which the export has an opinion about, and a
+    comparison including them would rewrite every prediction on every sync.
+    """
+
+    fields = ("id", "from_name", "to_name", "type", "value")
+    return json.dumps(
+        {
+            "model_version": prediction.get("model_version"),
+            "result": [
+                {key: entry.get(key) for key in fields}
+                for entry in prediction.get("result") or []
+            ],
+        },
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+
+
+def _predictions_current(exported: list[dict[str, Any]], live: list[dict[str, Any]]) -> bool:
+    """Whether what is stored already says what the export says.
+
+    Counting them -- which this used to do -- cannot see a prediction whose *shape*
+    changed while its cardinality did not, and that is precisely the case a
+    corrected exporter has to push: same spans, different result type. A task whose
+    `data` is untouched then reports "unchanged" and the fix never reaches a
+    reviewer.
+    """
+
+    return sorted(map(_prediction_shape, exported)) == sorted(map(_prediction_shape, live))
+
+
 def _replace_predictions(client: lsapi.Client, task_id: int, task: dict[str, Any]) -> int:
     """Swap a task's predictions for the exported ones.
 
@@ -573,15 +608,16 @@ def command_sync(args: argparse.Namespace) -> int:
             if current == task["data"]:
                 # Predictions can change without the data changing at all -- adding a
                 # pre-selected radio alters what the reviewer sees, not what is asked
-                # -- so they are reconciled independently. Compare like with like and
-                # only our own rows: counting another producer's is where a
-                # 388-versus-609 discrepancy came from.
-                wanted = len(task.get("predictions") or [])
+                # -- so they are reconciled independently. Only our own rows: reading
+                # another producer's is where a 388-versus-609 discrepancy came from.
+                wanted = task.get("predictions") or []
                 mine = [p for p in client.predictions(existing["id"]) if spec.ours(p.get("model_version"))]
-                if wanted != len(mine) and args.apply:
+                if _predictions_current(wanted, mine):
+                    unchanged += 1
+                elif args.apply:
                     repredicted += _replace_predictions(client, existing["id"], task)
                 else:
-                    unchanged += 1
+                    repredicted += len(wanted)
                 continue
 
             # Two ways the data can differ, needing opposite treatment. A changed
@@ -694,6 +730,158 @@ def _prune_orphan_answers(
         for annotation_id, kept, _ in pending:
             client.update_annotation(annotation_id, {"result": kept})
     return 0
+
+
+# -- repair-spans -----------------------------------------------------------
+
+
+def _naming_controls(label_config: ElementTree.Element) -> set[tuple[str, str]]:
+    """Every `<Taxonomy>` in this config, as the (kind, role) its name spells.
+
+    Read from the config rather than from `spec.Kind.naming` so the repair judges an
+    annotation against the layer Label Studio is actually rendering: a config on disk
+    that lags the spec is exactly the situation a repair runs in.
+
+    Kind and role rather than the name, because the name in a config still carries
+    the Repeater's `{{i}}` and a stored `from_name` carries the index it expanded to.
+    """
+
+    found = set()
+    for node in label_config.iter("Taxonomy"):
+        control = spec.parse_control((node.get("name") or "").replace("{{i}}", "").rstrip("_"))
+        if control:
+            found.add((control.kind, control.role))
+    return found
+
+
+def _is_naming_span(entry: dict[str, Any], naming: set[tuple[str, str]]) -> bool:
+    """A stored result that draws a span on a naming layer but is not shaped like one."""
+
+    if entry.get("type") == "taxonomy" or "start" not in (entry.get("value") or {}):
+        return False
+    control = spec.parse_control(entry.get("from_name") or "")
+    return bool(control) and (control.kind, control.role) in naming
+
+
+def _retype_span(entry: dict[str, Any]) -> dict[str, Any] | None:
+    """One `<Labels>`-shaped span rewritten for the `<Taxonomy>` that owns it.
+
+    `None` means unrecoverable: the entry names no label at all. That is the
+    signature of the region collapse a repeated `id` used to cause -- Label Studio
+    folded the span into an earlier region and dropped the value on the way -- and
+    there is nothing left in the row to say which object it supported. Inventing one
+    would put a fabricated attribution into a reviewer's submitted answer.
+    """
+
+    value = dict(entry.get("value") or {})
+    labels = value.pop("labels", None) or []
+    if not labels:
+        return None
+    value["taxonomy"] = [[label] for label in labels]
+    return {**entry, "type": "taxonomy", "value": value}
+
+
+def _repair_spans(
+    client: lsapi.Client, project: spec.Project, project_id: int, args: argparse.Namespace
+) -> int:
+    """Rewrite stored span entries that name a Taxonomy control but carry a Labels value.
+
+    Predictions are replaced wholesale by `sync`, so this is for the copies Label
+    Studio made when the reviewer first opened the task: it seeds an annotation and a
+    draft from the prediction's results, and nothing downstream rewrites either.
+
+    Drafts are repaired here and not left alone the way `_prune_orphan_answers` leaves
+    them. That rule rests on a draft being rewritten wholesale at the reviewer's next
+    save, and this defect is exactly the case where there will not be one -- the
+    malformed entry throws while the editor is deserializing the draft, so the task
+    cannot be opened, let alone saved.
+    """
+
+    path = args.config_dir / project.config_file
+    if not path.is_file():
+        return 0
+    naming = _naming_controls(ElementTree.fromstring(path.read_text(encoding="utf-8")))
+    if not naming:
+        return 0
+
+    pending: list[tuple[str, int, list[dict[str, Any]]]] = []
+    dropped = 0
+
+    for stub in client.iter_tasks(project_id):
+        task = client.task(stub["id"])
+        for holder, items in (("annotation", task.get("annotations")),
+                              ("draft", task.get("drafts"))):
+            for item in items or []:
+                result = item.get("result") or []
+                if not any(_is_naming_span(entry, naming) for entry in result):
+                    continue
+                fixed: list[dict[str, Any]] = []
+                retyped = lost = 0
+                for entry in result:
+                    if not _is_naming_span(entry, naming):
+                        fixed.append(entry)
+                        continue
+                    repaired = _retype_span(entry)
+                    if repaired is None:
+                        lost += 1
+                        print(
+                            f"    task {stub['id']}: dropping {entry.get('from_name')} span "
+                            f"{entry['value'].get('start')}-{entry['value'].get('end')} "
+                            "-- it names no object, so there is nothing to retype it to"
+                        )
+                        continue
+                    retyped += 1
+                    fixed.append(repaired)
+                dropped += lost
+                pending.append((holder, item["id"], fixed))
+                print(f"  {holder} {item['id']}: {retyped} retyped, {lost} dropped "
+                      f"-- {len(result)} -> {len(fixed)} entries")
+
+    if not pending:
+        print("  nothing to repair")
+        return 0
+    if dropped:
+        print(
+            f"  {dropped} span(s) had lost their label and could not be recovered. The "
+            "corrected prediction still carries them, so a reviewer reopening the task "
+            "can draw them again."
+        )
+    if args.apply:
+        BACKUP.mkdir(parents=True, exist_ok=True)
+        snapshot = BACKUP / f"{project.title}-spans-{_stamp()}.json"
+        snapshot.write_text(
+            json.dumps(
+                [{"holder": h, "id": i, "result": r} for h, i, r in pending], indent=1
+            ),
+            encoding="utf-8",
+        )
+        print(f"  saved {len(pending)} record(s) to {snapshot} before rewriting")
+        for holder, item_id, fixed in pending:
+            if holder == "draft":
+                client.update_draft(item_id, {"result": fixed})
+            else:
+                client.update_annotation(item_id, {"result": fixed})
+    return 0
+
+
+def command_repair_spans(args: argparse.Namespace) -> int:
+    client = _client(args)
+    live_projects = client.projects()
+    print(f"Label Studio at {client.base_url}{'' if args.apply else ' (dry run)'}")
+    exit_code = 0
+
+    for project in _projects(args.only):
+        print(f"\n{project.title}")
+        found = live_projects.get(project.title)
+        if found is None:
+            print("  project missing; run deploy first")
+            exit_code = 1
+            continue
+        exit_code = _repair_spans(client, project, found["id"], args) or exit_code
+
+    if not args.apply:
+        print("\nnothing written; re-run with --apply")
+    return exit_code
 
 
 # -- verify -----------------------------------------------------------------
@@ -979,6 +1167,15 @@ def build_parser() -> argparse.ArgumentParser:
                       "longer declares")
     _add_server(sync)
     sync.set_defaults(run=command_sync, dry_run=False)
+
+    repair = commands.add_parser(
+        "repair-spans",
+        help="retype stored span answers that name a Taxonomy control but carry a Labels value",
+    )
+    repair.add_argument("--config-dir", type=Path, default=CONFIG_DIR)
+    repair.add_argument("--apply", action="store_true", help="write; without it this is a dry run")
+    _add_server(repair)
+    repair.set_defaults(run=command_repair_spans)
 
     verify = commands.add_parser("verify", help="prove the deployment actually works")
     verify.add_argument("--tasks-dir", type=Path, default=TASKS_DIR)

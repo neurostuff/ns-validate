@@ -263,6 +263,9 @@ class Client:
     def create_draft(self, task_id: int, payload: dict[str, Any]) -> Any:
         return self.post(f"/api/tasks/{task_id}/drafts", payload)
 
+    def update_draft(self, draft_id: int, payload: dict[str, Any]) -> Any:
+        return self.patch(f"/api/drafts/{draft_id}/", payload)
+
     def delete_draft(self, draft_id: int) -> Any:
         return self.delete(f"/api/drafts/{draft_id}/")
 
