@@ -169,6 +169,35 @@ Trade-offs, honestly:
   guarantee that priority-0 work is complete); and a 25-field form is long enough that
   attention drops down the page.
 
+### The context, without the grouping
+
+Per-field shipped, so the "holds one entity's context" half of the argument above had to
+be answered some other way. It is: each value task carries the rest of its instance in a
+collapsed `<Collapse>` panel — every sibling value, then every slot that names another
+object, rendered as that object's descriptor rather than its bare `local_id`
+(`tasks.Exporter._entity_preview`). `model_type: voxel-wise whole-brain GLM` reads the
+same whether the model is the first level or the group stage; the panel is where `stage:
+within-subject` and `estimator: paired t test` sit one click away.
+
+This is not the same thing as grouping, and it does not recover the arguments that
+depend on grouping: agreement stays per field, priority triage stays per field, and an
+`enrolled_count` contradicting an `acquired_count` is now *visible* from either task
+rather than *answerable* in one. What it removes is the reviewer reconstructing the
+instance from memory, which was the strongest of the five.
+
+Measured on the 16 records in `data/records/`:
+
+| | |
+|---|---|
+| rows per instance | median 6, max 70 (`Analysis`, `ModelEstimation`, `Group`) |
+| extracted value length | median 12 chars, p90 100, max 1203 — hence the 120-char cap |
+| value task JSON per paper | +5% to +54%, median +13% |
+
+The cost is quadratic in an instance's field count — one task per field, each carrying
+every field — which is what the cap is for and why the panel holds no evidence, no
+status and no second column. Grouping would make it linear; that trade is the section
+above.
+
 The distribution argues for a **hybrid**: per-entity for the classes with many fields
 (`Group` at 13–25, `Task` at 8, `InferenceSettings` at 8–15, `Acquisition`, `Assessment`,
 `ModelEstimation`), per-field for the long tail — the median instance has only 2–3 populated

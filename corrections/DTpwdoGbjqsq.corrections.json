@@ -1,0 +1,1731 @@
+[
+ {
+  "op": "delete",
+  "path": "acquisitions[1].number_of_volumes",
+  "why": "PET declares no number_of_volumes -- validate_record.py rejects the record on it. The frame schedule has no slot on this class; scan_type already says the acquisition was dynamic."
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[1].tracer_radionuclide",
+  "value": "11C",
+  "quote": "the intravenous bolus injection of approximately 555 MBq of  C-PiB or 370 MBq of  C-PK11195",
+  "value_source": "generated",
+  "why": "PET has the slot and it was left empty. The pubget text drops the superscript from 11C, so the tracer names read as ' C-PiB' throughout and the radionuclide is only recoverable from the name."
+ },
+ {
+  "op": "append",
+  "path": "acquisitions",
+  "why": "The paper acquired two PET scans with different tracers on different visits, and only the 11C-PiB one was recorded. analysis-2 measures 11C-PK11195 binding potential and pointed at acq-pib, so the record attributed the neuroinflammation measure to the amyloid scan. The two differ in tracer, dose (370 vs 555 MBq), duration (60 vs 90 min) and frame schedule, which is why they are two Acquisition records and not one reused. acquisition_type is a bare string, not an ExtractedValue: the builder derives it, and it is the discriminator that tells the validator which subclass's attributes are legal on the record.",
+  "value": {
+   "local_id": "acq-pk11195",
+   "acquisition_type": "PET",
+   "modality": {
+    "extraction_status": "extracted",
+    "value": "PET",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "acquisition_duration_seconds": {
+    "extraction_status": "extracted",
+    "value": 3600.0,
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the dynamic  C-PK11195 image of 22 frames (total duration of 60 min"
+       ]
+      }
+     ]
+    }
+   },
+   "instrument": {
+    "manufacturer": {
+     "extraction_status": "extracted",
+     "value": "Philips Medical Systems",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Philips Gemini GXL PET/CT scanner (Philips Medical Systems, Best, the Nether-lands)"
+        ]
+       }
+      ]
+     }
+    },
+    "model": {
+     "extraction_status": "extracted",
+     "value": "Gemini GXL PET/CT",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Philips Gemini GXL PET/CT scanner"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "tracer_name": {
+    "extraction_status": "extracted",
+    "value": "11C-PK11195",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The radiotracer  C-PK11195 is a ligand to the Peripheral Benzodiazepine Receptor"
+       ]
+      }
+     ]
+    }
+   },
+   "tracer_radionuclide": {
+    "extraction_status": "extracted",
+    "value": "11C",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the intravenous bolus injection of approximately 555 MBq of  C-PiB or 370 MBq of  C-PK11195"
+       ]
+      }
+     ]
+    }
+   },
+   "mode_of_administration": {
+    "extraction_status": "extracted",
+    "value": "intravenous bolus injection",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The  C-PiB PET or  C-PK11195 PET image acquisition sessions started immediately after the intravenous bolus injection"
+       ]
+      }
+     ]
+    }
+   },
+   "scan_type": {
+    "extraction_status": "extracted",
+    "value": "dynamic",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the participants performed the respective dynamic 3-dimensional PET scan of the entire brain"
+       ]
+      }
+     ]
+    }
+   },
+   "reconstructed_voxel_size_mm": {
+    "extraction_status": "extracted",
+    "value": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The PET images were reconstructed to a 128×128×90 matrix, with 2 mm isotropic voxel dimension"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].acquisitions",
+  "value": [
+   "acq-pk11195"
+  ],
+  "why": "analysis-2 is the 11C-PK11195 BP group comparison. It named acq-pib, which is the amyloid scan."
+ },
+ {
+  "op": "set",
+  "path": "design.blinding",
+  "value": "not_applicable",
+  "value_source": "generated",
+  "why": "'not_reported' was written into the value slot and is not a Blinding value -- validate_record.py warns on it. Nothing was administered in this observational study, so there was no assignment to be blind to, which is what not_applicable means. The same reading gives allocation its not_applicable, which the extraction already had right."
+ },
+ {
+  "op": "delete",
+  "path": "design.timepoints",
+  "why": "The three visits were recorded as Timepoints. A Timepoint is reached by exactly one slot, FactorLevel.timepoints, and exists to name the occasions a factor compares; these three are one MRI and two PET sessions of a cross-sectional study, no factor compares them, and nothing references them. Left in, the record reads as longitudinal. The visit order is already in design.description, which is where it belongs."
+ },
+ {
+  "op": "set",
+  "path": "groups[0].age_mean",
+  "value": 66.25,
+  "quote": "| Age               | 66.25 (6.87)                | 65.24 (7.00)                | 0.66    |",
+  "why": "Table 1 is in the text and none of its demographics were extracted for either group."
+ },
+ {
+  "op": "set",
+  "path": "groups[0].age_standard_deviation",
+  "value": 6.87,
+  "quote": "| Age               | 66.25 (6.87)                | 65.24 (7.00)                | 0.66    |",
+  "why": "Table 1, AD column"
+ },
+ {
+  "op": "set",
+  "path": "groups[0].age_unit",
+  "value": "years",
+  "value_source": "generated",
+  "why": "Table 1 gives age with no unit; years is the only reading for a 66.25 mean in a dementia cohort."
+ },
+ {
+  "op": "set",
+  "path": "groups[1].age_mean",
+  "value": 65.24,
+  "quote": "| Age               | 66.25 (6.87)                | 65.24 (7.00)                | 0.66    |",
+  "why": "Table 1, HC column"
+ },
+ {
+  "op": "set",
+  "path": "groups[1].age_standard_deviation",
+  "value": 7.0,
+  "quote": "| Age               | 66.25 (6.87)                | 65.24 (7.00)                | 0.66    |",
+  "why": "Table 1, HC column"
+ },
+ {
+  "op": "set",
+  "path": "groups[1].age_unit",
+  "value": "years",
+  "value_source": "generated",
+  "why": "as for the AD group"
+ },
+ {
+  "op": "set",
+  "path": "groups[0].education_summary",
+  "value": "9.30 (5.93) years",
+  "quote": "| Education         | 9.30 (5.93)                 | 11.59 (5.82)                | 0.26    |",
+  "why": "Table 1, AD column; the groups were matched on education and the value was never recorded."
+ },
+ {
+  "op": "set",
+  "path": "groups[1].education_summary",
+  "value": "11.59 (5.82) years",
+  "quote": "| Education         | 9.30 (5.93)                 | 11.59 (5.82)                | 0.26    |",
+  "why": "Table 1, HC column"
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].sex_distribution",
+  "why": "Table 1's female/male ratio, unextracted for both groups.",
+  "value": [
+   {
+    "category": {
+     "extraction_status": "extracted",
+     "value": "female",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "count": {
+     "extraction_status": "extracted",
+     "value": 10,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "denominator": {
+     "extraction_status": "extracted",
+     "value": 20,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "AD group (n = 20)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "category": {
+     "extraction_status": "extracted",
+     "value": "male",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "count": {
+     "extraction_status": "extracted",
+     "value": 10,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "denominator": {
+     "extraction_status": "extracted",
+     "value": 20,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "AD group (n = 20)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "op": "raw",
+  "path": "groups[1].sex_distribution",
+  "why": "Table 1's HC column. The denominator is the 17 controls kept, not the 21 recruited: four were excluded as 11C-PiB positive and the 8/9 split is reported over the analysed group.",
+  "value": [
+   {
+    "category": {
+     "extraction_status": "extracted",
+     "value": "female",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "count": {
+     "extraction_status": "extracted",
+     "value": 8,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "denominator": {
+     "extraction_status": "extracted",
+     "value": 17,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "HC group (n = 17)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "category": {
+     "extraction_status": "extracted",
+     "value": "male",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "count": {
+     "extraction_status": "extracted",
+     "value": 9,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "| Female/male ratio | 10/10                       | 8/9                         | 1.00    |"
+        ]
+       }
+      ]
+     }
+    },
+    "denominator": {
+     "extraction_status": "extracted",
+     "value": 17,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "HC group (n = 17)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "op": "set",
+  "path": "groups[1].excluded_count",
+  "value": 4,
+  "quote": "Four participants from the control group were found positive for the  C-PiB PET exam, being excluded from the subsequent analysis",
+  "why": "The record has enrolled 21 and acquired 17 with nothing saying where the other four went; the exclusion is stated and is the reason every control in the analyses is amyloid-negative."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations",
+  "value": [
+   {
+    "local_id": "me-vbm-group",
+    "model_family": {
+     "extraction_status": "extracted",
+     "value": "glm",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "model_type": {
+     "extraction_status": "extracted",
+     "value": "two-sample t-test",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "in order to test whether GM volume,  C-PK11195 BP and  C-PiB SUVR were different between AD and HC groups we performed at voxel-level group comparisons by computing two-sample   t  -tests in SPM12"
+        ]
+       }
+      ]
+     }
+    },
+    "model_settings": {
+     "extraction_status": "extracted",
+     "value": "Voxel-wise two-sample t-test on modulated GM maps with total intracranial volume as a covariate.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "For the VBM data, TIV (total intracranial volume) was used as a covariate"
+        ]
+       }
+      ]
+     }
+    },
+    "stage": {
+     "extraction_status": "extracted",
+     "value": "group",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "estimator": {
+     "extraction_status": "extracted",
+     "value": "two-sample t-test",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "in order to test whether GM volume,  C-PK11195 BP and  C-PiB SUVR were different between AD and HC groups we performed at voxel-level group comparisons by computing two-sample   t  -tests in SPM12"
+        ]
+       }
+      ]
+     }
+    },
+    "software": {
+     "extraction_status": "extracted",
+     "value": "SPM12",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "we performed at voxel-level group comparisons by computing two-sample   t  -tests in SPM12"
+        ]
+       }
+      ]
+     }
+    },
+    "terms": [
+     {
+      "local_id": "term-group-vbm",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "diagnostic group",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "AD group (n = 20)"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "categorical",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "levels": [
+       {
+        "level": {
+         "extraction_status": "extracted",
+         "value": "AD group",
+         "value_source": "reported",
+         "evidence": {
+          "status": "present",
+          "sets": [
+           {
+            "quotes": [
+             "AD group (n = 20)"
+            ]
+           }
+          ]
+         }
+        },
+        "groups": [
+         "grp-ad"
+        ]
+       },
+       {
+        "level": {
+         "extraction_status": "extracted",
+         "value": "HC group",
+         "value_source": "reported",
+         "evidence": {
+          "status": "present",
+          "sets": [
+           {
+            "quotes": [
+             "HC group (n = 17)"
+            ]
+           }
+          ]
+         }
+        },
+        "groups": [
+         "grp-hc"
+        ]
+       }
+      ],
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      }
+     },
+     {
+      "local_id": "term-tiv",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "total intracranial volume",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For the VBM data, TIV (total intracranial volume) was used as a covariate"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "continuous",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "local_id": "me-pk-group",
+    "model_family": {
+     "extraction_status": "extracted",
+     "value": "glm",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "model_type": {
+     "extraction_status": "extracted",
+     "value": "two-sample t-test",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "in order to test whether GM volume,  C-PK11195 BP and  C-PiB SUVR were different between AD and HC groups we performed at voxel-level group comparisons by computing two-sample   t  -tests in SPM12"
+        ]
+       }
+      ]
+     }
+    },
+    "model_settings": {
+     "extraction_status": "extracted",
+     "value": "Voxel-wise two-sample t-test on 11C-PK11195 binding potential maps. No covariate is described for this contrast.",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "in order to test whether GM volume,  C-PK11195 BP and  C-PiB SUVR were different between AD and HC groups we performed at voxel-level group comparisons by computing two-sample   t  -tests in SPM12"
+        ]
+       }
+      ]
+     }
+    },
+    "stage": {
+     "extraction_status": "extracted",
+     "value": "group",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "estimator": {
+     "extraction_status": "extracted",
+     "value": "two-sample t-test",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "in order to test whether GM volume,  C-PK11195 BP and  C-PiB SUVR were different between AD and HC groups we performed at voxel-level group comparisons by computing two-sample   t  -tests in SPM12"
+        ]
+       }
+      ]
+     }
+    },
+    "software": {
+     "extraction_status": "extracted",
+     "value": "SPM12",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "two-sample   t  -tests in SPM12"
+        ]
+       }
+      ]
+     }
+    },
+    "terms": [
+     {
+      "local_id": "term-group-pk",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "diagnostic group",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "AD group (n = 20)"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "categorical",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "levels": [
+       {
+        "level": {
+         "extraction_status": "extracted",
+         "value": "AD group",
+         "value_source": "reported",
+         "evidence": {
+          "status": "present",
+          "sets": [
+           {
+            "quotes": [
+             "AD group (n = 20)"
+            ]
+           }
+          ]
+         }
+        },
+        "groups": [
+         "grp-ad"
+        ]
+       },
+       {
+        "level": {
+         "extraction_status": "extracted",
+         "value": "HC group",
+         "value_source": "reported",
+         "evidence": {
+          "status": "present",
+          "sets": [
+           {
+            "quotes": [
+             "HC group (n = 17)"
+            ]
+           }
+          ]
+         }
+        },
+        "groups": [
+         "grp-hc"
+        ]
+       }
+      ],
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "local_id": "me-ancova-pib",
+    "model_family": {
+     "extraction_status": "extracted",
+     "value": "ancova",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "we have computed an ANCOVA entering the VBM-GM images as the primary modality and the corresponding  C-PiB SUVR images as the covariate image"
+        ]
+       }
+      ]
+     }
+    },
+    "model_type": {
+     "extraction_status": "extracted",
+     "value": "Biological Parametric Mapping ANCOVA with an imaging covariate",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "we have computed an ANCOVA entering the VBM-GM images as the primary modality and the corresponding  C-PiB SUVR images as the covariate image"
+        ]
+       }
+      ]
+     }
+    },
+    "model_settings": {
+     "extraction_status": "extracted",
+     "value": "VBM-GM entered as the primary modality and the participant's own 11C-PiB SUVR map as the covariate image, so the group difference is adjusted voxel by voxel for amyloid load.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "we have computed an ANCOVA entering the VBM-GM images as the primary modality and the corresponding  C-PiB SUVR images as the covariate image"
+        ]
+       }
+      ]
+     }
+    },
+    "stage": {
+     "extraction_status": "extracted",
+     "value": "group",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "estimator": {
+     "extraction_status": "extracted",
+     "value": "ANCOVA",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "we have computed an ANCOVA entering the VBM-GM images as the primary modality and the corresponding  C-PiB SUVR images as the covariate image"
+        ]
+       }
+      ]
+     }
+    },
+    "software": {
+     "extraction_status": "extracted",
+     "value": "Biological Parametric Mapping (BPM) toolbox in SPM5",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Biological Parametric Mapping (BPM) [ 49 ], a MATLAB toolbox integrated in SPM5"
+        ]
+       }
+      ]
+     }
+    },
+    "terms": [
+     {
+      "local_id": "term-group-ancova",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "diagnostic group",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "AD group (n = 20)"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "categorical",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "levels": [
+       {
+        "level": {
+         "extraction_status": "extracted",
+         "value": "AD group",
+         "value_source": "reported",
+         "evidence": {
+          "status": "present",
+          "sets": [
+           {
+            "quotes": [
+             "AD group (n = 20)"
+            ]
+           }
+          ]
+         }
+        },
+        "groups": [
+         "grp-ad"
+        ]
+       },
+       {
+        "level": {
+         "extraction_status": "extracted",
+         "value": "HC group",
+         "value_source": "reported",
+         "evidence": {
+          "status": "present",
+          "sets": [
+           {
+            "quotes": [
+             "HC group (n = 17)"
+            ]
+           }
+          ]
+         }
+        },
+        "groups": [
+         "grp-hc"
+        ]
+       }
+      ],
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      }
+     },
+     {
+      "local_id": "term-pib-ancova",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "11C-PiB SUVR",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "we have computed an ANCOVA entering the VBM-GM images as the primary modality and the corresponding  C-PiB SUVR images as the covariate image"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "continuous",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "source_definition": {
+       "extraction_status": "extracted",
+       "value": "Voxel-level 11C-PiB SUVR map, summed 40-70 min post-injection and divided by the mean signal of the individual's cerebellar grey matter reference region.",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The individual  C-PiB standard uptake value ratio (SUVR) map was computed by summing voxel-level signal from 40 to 70 min post-injection, and dividing by the mean signal from the individual’s reference region, the cerebellar grey matter"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "local_id": "me-regression-ad",
+    "model_family": {
+     "extraction_status": "extracted",
+     "value": "robust_regression",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We performed both regressions controlling for age and the presence of outliers (bi-square robust regression)"
+        ]
+       }
+      ]
+     }
+    },
+    "model_type": {
+     "extraction_status": "extracted",
+     "value": "voxel-based multiple regression between modalities",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "voxel-based multiple regression analysis between-modalities"
+        ]
+       }
+      ]
+     }
+    },
+    "model_settings": {
+     "extraction_status": "extracted",
+     "value": "Bi-square robust regression in the 20 AD patients, GM-VBM as the dependent variable and the 11C-PiB SUVR map as the imaging regressor, controlling for age, within a grey matter mask.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We performed both regressions controlling for age and the presence of outliers (bi-square robust regression)"
+        ]
+       }
+      ]
+     }
+    },
+    "stage": {
+     "extraction_status": "extracted",
+     "value": "group",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "estimator": {
+     "extraction_status": "extracted",
+     "value": "bi-square robust regression",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We performed both regressions controlling for age and the presence of outliers (bi-square robust regression)"
+        ]
+       }
+      ]
+     }
+    },
+    "software": {
+     "extraction_status": "extracted",
+     "value": "Biological Parametric Mapping (BPM) toolbox",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The BPM toolbox was used in MATLAB (version 7.12 (R2011a))"
+        ]
+       }
+      ]
+     }
+    },
+    "terms": [
+     {
+      "local_id": "term-pib-ad",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "11C-PiB SUVR",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "entering GM-VBM as the dependent variable and the corresponding  C-PiB SUVR data as the imaging regressor"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "continuous",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "source_definition": {
+       "extraction_status": "extracted",
+       "value": "Voxel-level 11C-PiB SUVR map, summed 40-70 min post-injection and divided by the mean signal of the individual's cerebellar grey matter reference region.",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The individual  C-PiB standard uptake value ratio (SUVR) map was computed by summing voxel-level signal from 40 to 70 min post-injection, and dividing by the mean signal from the individual’s reference region, the cerebellar grey matter"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "local_id": "term-age-ad",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "age",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We performed both regressions controlling for age and the presence of outliers (bi-square robust regression)"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "continuous",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "unit": {
+       "extraction_status": "extracted",
+       "value": "years",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "local_id": "me-regression-merged",
+    "model_family": {
+     "extraction_status": "extracted",
+     "value": "robust_regression",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We performed both regressions controlling for age and the presence of outliers (bi-square robust regression)"
+        ]
+       }
+      ]
+     }
+    },
+    "model_type": {
+     "extraction_status": "extracted",
+     "value": "voxel-based multiple regression between modalities, both groups pooled",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Posteriorly, we have repeated the same regression analysis but merging both groups (17 HC and 20 AD)"
+        ]
+       }
+      ]
+     }
+    },
+    "model_settings": {
+     "extraction_status": "extracted",
+     "value": "The same bi-square robust regression of GM-VBM on 11C-PiB SUVR, refitted over the 20 AD patients and 17 healthy controls together.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Posteriorly, we have repeated the same regression analysis but merging both groups (17 HC and 20 AD)"
+        ]
+       }
+      ]
+     }
+    },
+    "stage": {
+     "extraction_status": "extracted",
+     "value": "group",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "estimator": {
+     "extraction_status": "extracted",
+     "value": "bi-square robust regression",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We performed both regressions controlling for age and the presence of outliers (bi-square robust regression)"
+        ]
+       }
+      ]
+     }
+    },
+    "software": {
+     "extraction_status": "extracted",
+     "value": "Biological Parametric Mapping (BPM) toolbox",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The BPM toolbox was used in MATLAB (version 7.12 (R2011a))"
+        ]
+       }
+      ]
+     }
+    },
+    "terms": [
+     {
+      "local_id": "term-pib-merged",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "11C-PiB SUVR",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Posteriorly, we have repeated the same regression analysis but merging both groups (17 HC and 20 AD)"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "continuous",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "source_definition": {
+       "extraction_status": "extracted",
+       "value": "Voxel-level 11C-PiB SUVR map, summed 40-70 min post-injection and divided by the mean signal of the individual's cerebellar grey matter reference region.",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The individual  C-PiB standard uptake value ratio (SUVR) map was computed by summing voxel-level signal from 40 to 70 min post-injection, and dividing by the mean signal from the individual’s reference region, the cerebellar grey matter"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "local_id": "term-age-merged",
+      "name": {
+       "extraction_status": "extracted",
+       "value": "age",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We performed both regressions controlling for age and the presence of outliers (bi-square robust regression)"
+          ]
+         }
+        ]
+       }
+      },
+      "type": {
+       "extraction_status": "extracted",
+       "value": "continuous",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "variation_level": {
+       "extraction_status": "extracted",
+       "value": "between_subject",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      },
+      "unit": {
+       "extraction_status": "extracted",
+       "value": "years",
+       "value_source": "generated",
+       "evidence": {
+        "status": "not_found"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "why": "One ModelEstimation stood behind three different design matrices, so the derived adjustment set was false for all three. me-between-group carried group, TIV, 11C-PiB SUVR, 11C-PK11195 BP and grey matter volume as one term list, and analyses 1, 2, 3 and 5 all named it. Read against 'the adjustment set is derived', analysis-2 -- a bare two-sample t-test of PK11195 BP -- claimed to have controlled for TIV, amyloid load and grey matter volume, none of which is in that model; and analysis-5, a pooled regression, claimed a group term it does not fit. extraction-readme.md says it directly: 'Analyses whose design matrices differ must not share a ModelEstimation record.' Split into the five the paper describes: two two-sample t-tests (one with TIV, one without), the BPM ANCOVA with PiB as an imaging covariate, and the two BPM regressions, which differ in whom they are fitted over and so are two records rather than one used twice. Also dropped term-gm and term-pk11195, which were the dependent variables of these analyses rather than columns of any design matrix -- as terms they put the measure being tested into its own adjustment set -- and dropped ModelTerm.region from the PiB term, which pointed at the cerebellar reference region: that slot means the column carries that region's signal, and a voxelwise SUVR map does not. The reference region stays in source_definition, where it is stated."
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].model_estimation",
+  "value": "me-vbm-group",
+  "why": "the two-sample t-test of GM volume with TIV as its covariate"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].model_estimation",
+  "value": "me-pk-group",
+  "why": "the two-sample t-test of 11C-PK11195 BP, which has no covariate"
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].model_estimation",
+  "value": "me-ancova-pib",
+  "why": "the BPM ANCOVA, whose covariate is the participant's own amyloid map"
+ },
+ {
+  "op": "set",
+  "path": "analyses[4].model_estimation",
+  "value": "me-regression-merged",
+  "why": "analysis-5 is the regression refitted over both groups pooled, not the between-group t-test model it named."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].effect.cells",
+  "value": [
+   {
+    "term": "term-group-vbm",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "AD group",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results show, as expected, a significant diffuse pattern of volume loss in AD brains"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "negative",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results show, as expected, a significant diffuse pattern of volume loss in AD brains"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term-group-vbm",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "HC group",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results show, as expected, a significant diffuse pattern of volume loss in AD brains"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "positive",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results show, as expected, a significant diffuse pattern of volume loss in AD brains"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The cells said level 'AD' and 'HC' while the term declares 'AD group' and 'HC group'. Invariant 3 joins a cell to its level on the string, so neither cell resolved to a declared FactorLevel. Directions unchanged: GM volume is lower in AD."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].effect.cells",
+  "value": [
+   {
+    "term": "term-group-pk",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "AD group",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Microglial activation was assessed by the localization of clusters with increased  C-PK11195 BP in AD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "positive",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Microglial activation was assessed by the localization of clusters with increased  C-PK11195 BP in AD patients"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term-group-pk",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "HC group",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Microglial activation was assessed by the localization of clusters with increased  C-PK11195 BP in AD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "negative",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Microglial activation was assessed by the localization of clusters with increased  C-PK11195 BP in AD patients"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "same level-string mismatch, and the term now belongs to this analysis's own model"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].effect.cells",
+  "value": [
+   {
+    "term": "term-group-ancova",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "AD group",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results revealed that apparently  C-PiB SUVR did not account for GM differences in some regions such as medial temporal lobe, thalamus, prefrontal cortex and superior parietal cortex"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "negative",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results revealed that apparently  C-PiB SUVR did not account for GM differences in some regions such as medial temporal lobe, thalamus, prefrontal cortex and superior parietal cortex"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term-group-ancova",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "HC group",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results revealed that apparently  C-PiB SUVR did not account for GM differences in some regions such as medial temporal lobe, thalamus, prefrontal cortex and superior parietal cortex"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "positive",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results revealed that apparently  C-PiB SUVR did not account for GM differences in some regions such as medial temporal lobe, thalamus, prefrontal cortex and superior parietal cortex"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "same level-string mismatch. The ANCOVA is still the AD < HC volume contrast; what the imaging covariate changes is the adjustment set, which is derived from the term list rather than from a cell."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].effect.cells",
+  "value": [
+   {
+    "term": "term-pib-ad",
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Results from the regression analysis between VBM-GM data and  C-PiB SUVR images in the AD group have revealed weak associations between the two image modalities in fusiform gyrus, lateral temporal lobe and parietal lobe"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The term reference is unchanged in name but now resolves to a term of the model this analysis actually names. unstated is kept and is right: Table 5 reports 'regions of significant association' with no sign, and a cell on a slope names no level, so it cannot be the not_applicable kind of unsigned."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[4].effect.cells",
+  "value": [
+   {
+    "term": "term-pib-merged",
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Posteriorly, we have repeated the same regression analysis but merging both groups (17 HC and 20 AD)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "was pointing at term-pib on the between-group model; the pooled regression has its own"
+ },
+ {
+  "op": "append",
+  "path": "regions",
+  "why": "The clusters from analysis-2 were reused as masks for the ROI correlations, which is a Region the study delimited from its own earlier result -- definition_method same_study_analysis, the case the vocabulary exists for. Recording it is also what lets analyses[1].defines_regions say which analysis it came from.",
+  "value": {
+   "local_id": "reg-microglia-clusters",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "clusters that revealed higher microglia activation in AD",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the clusters that revealed higher microglia activation in AD were used to define masks"
+       ]
+      }
+     ]
+    }
+   },
+   "definition_method": {
+    "extraction_status": "extracted",
+    "value": "same_study_analysis",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the clusters that revealed higher microglia activation in AD were used to define masks that were then applied to extract the regional mean values"
+       ]
+      }
+     ]
+    }
+   },
+   "region_type": {
+    "extraction_status": "extracted",
+    "value": "functional_cluster",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "description": {
+    "extraction_status": "extracted",
+    "value": "Clusters of significantly elevated 11C-PK11195 binding potential in AD versus controls, used as masks to extract regional mean 11C-PiB SUVR, VBM-GM and 11C-PK11195 BP values in the AD group.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the clusters that revealed higher microglia activation in AD were used to define masks that were then applied to extract the regional mean values of  C-PiB SUVR, VBM-GM, and  C-PK11195 BP in AD subjects"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].defines_regions",
+  "value": [
+   "reg-microglia-clusters"
+  ],
+  "why": "This analysis is where the ROI masks came from. The slot exists for exactly this and was empty."
+ }
+]

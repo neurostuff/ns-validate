@@ -50,6 +50,33 @@
            border-bottom: 1px solid var(--color-neutral-border-subtle);
            padding: 4px 8px; }
 
+/* One row of the entity preview: the slot on the left, its value beside it rather
+   than beneath it. Both are Headers, which are block elements, so the flex row is
+   what puts them on one line -- and the panel is scanned rather than read, which
+   stacked pairs at 6 rows a median instance and 47 at the largest are not.
+
+   `h5:first-child` is a pseudo-class, not a child combinator, so it survives the
+   sanitizer. It is what distinguishes the two, both Headers being size 5: the slot
+   takes a fixed share so the values line up down the column, and the value takes
+   the rest. */
+.ns-attr { display: flex; gap: 10px; align-items: baseline; padding: 2px 0;
+           background: transparent;
+           color: var(--color-neutral-content);
+           border-bottom: 1px solid var(--color-neutral-border-subtle); }
+.ns-attr h5 { font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere;
+              background: transparent; color: var(--color-neutral-content); }
+.ns-attr h5:first-child { flex: 0 0 38%; font-weight: 600;
+              background: transparent; color: var(--color-neutral-content); }
+
+/* Standing guidance over a grid: quieter and smaller than the content blocks
+   above, because it says the same thing on every task of its kind and must not
+   compete with the row it explains. */
+.ns-legend { background: var(--color-neutral-background);
+             color: var(--color-neutral-content-subtler);
+             border-left: 3px solid var(--color-neutral-border);
+             padding: 6px 12px; margin: 6px 0 10px; border-radius: 3px;
+             font-size: 12.5px; line-height: 1.45; }
+
 /* The exchange reads question, answer, question, answer, with the box you type in
    at the bottom.
 

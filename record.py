@@ -41,13 +41,11 @@ PRIORITIES = upstream.PRIORITIES
 #: verdict cannot express. `Analysis` itself is not here -- its own scalars
 #: (spatial_scope, prespecification, definition) are ordinary values.
 #:
-#: `Statistic` was here and should not have been. Its three slots are `family` and
-#: the two degrees of freedom: plain scalars, none of them naming another object,
-#: so it fails the test this set is for. It was structural only because it happens
-#: to sit under `Effect`. The cost was that it was reviewed nowhere -- `Measure` and
-#: `InferenceSettings` are equally local_id-less and emit 12 and 16 value tasks a
-#: paper, addressed through the parent analysis and a dotted path, while `Statistic`
-#: emitted none and had to be asked about again in the contrast editor.
+#: `Statistic` is deliberately absent. Its three slots are `family` and the two
+#: degrees of freedom: plain scalars, none of them naming another object, so it
+#: fails the test this set is for. Sitting under `Effect` is not the test; a class
+#: listed here for its position rather than its slots is reviewed nowhere, because
+#: the subtree it belongs to carries no per-field verdict to fall back on.
 STRUCTURAL_CLASSES = frozenset({
     "Effect", "Cell", "Mediation", "ModelTerm", "FactorLevel", "AnalysisGroup",
 })
@@ -194,6 +192,13 @@ class Record:
 
         self._walk()
 
+        #: Which class each instance belongs to. Not derivable from a `Field`: a
+        #: nested value object carries its own class name and the owning instance's
+        #: id, so `Measure.type` reports `Measure` while its instance is an Analysis.
+        self.class_of: dict[str, str] = {
+            local_id: class_name for class_name, local_id in self.entities
+        }
+
         #: How many references point at each local_id. The inventory shows this so
         #: a reviewer choosing `drop` can see what it costs.
         self.inbound: dict[str, int] = {}
@@ -271,9 +276,16 @@ class Record:
                         )
                     )
             elif kind == "reference":
+                # A Mapping here holds no local_id: iterating one yields its KEYS,
+                # so an object inlined where the schema now declares a reference --
+                # `Analysis.measure` in every record extracted before `Measure` moved
+                # up to `Study.measures` -- reported `family`, `type` and `unit` as
+                # the objects the analysis points at.
                 targets = (
                     (value,)
                     if isinstance(value, str)
+                    else ()
+                    if isinstance(value, Mapping)
                     else tuple(t for t in value or [] if isinstance(t, str))
                 )
                 self.references.append(
@@ -380,6 +392,13 @@ class Record:
         return {
             m.get("local_id", ""): m
             for m in self.body.get("model_estimations") or []
+            if isinstance(m, Mapping)
+        }
+
+    def measures(self) -> dict[str, Mapping[str, Any]]:
+        return {
+            m.get("local_id", ""): m
+            for m in self.body.get("measures") or []
             if isinstance(m, Mapping)
         }
 

@@ -46,7 +46,7 @@ single owner a thing belongs to.
 | `Analysis.assessments` | `Assessment` | many |
 | `Analysis.model_estimation` | `ModelEstimation` | one, **required** |
 | `ModelEstimation.inputs_from` | `ModelEstimation` | many, self-referential |
-| `Analysis.preprocessing` | `Preprocessing` | one |
+| `ModelEstimation.preprocessing` | `Preprocessing` | one |
 | `Task.acquisitions` | `Acquisition` | many |
 | `Group.arm` | `Arm` | one |
 

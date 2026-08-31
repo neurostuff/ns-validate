@@ -75,7 +75,7 @@ the alternatives considered are in `docs/task-organization.md`.
 
 | project | kinds | overlap | the judgement |
 |---|---|---|---|
-| `ns-review-value` | `value` | 1 | one field of one entity: its value, and the passage behind it |
+| `ns-review-value` | `value` | 1 | one field of one entity: its value, the passage behind it, and the rest of the instance in a collapsed panel |
 | `ns-review-relationship` | `relationship` | 1 | one association slot as a grid over the paper's candidate targets |
 | `ns-review-structure` | `entities`, `model` | 2 | the per-class instance inventory, and one model's terms |
 | `ns-review-contrast` | `table`, `contrast` | 2 | one table's split into analyses, then each analysis's cells |
@@ -304,19 +304,20 @@ paper pane is just empty. `ls.py verify` exists to catch it.
 
 ## Pipeline
 
-The left column is the schema repo; the right is this one. The boundary is where
-a record stops being produced and starts being reviewed.
+Records are produced by [pondie](https://github.com/neurostuff/pondie) and reviewed
+here. The boundary is where a record stops being produced and starts being reviewed:
+this repository does not extract anything, and pondie knows nothing about Label Studio.
 
 ```
 beast-proxy:/data/alejandro/projects/ns-pond/data
   └── <id>/{source/pubget/article.xml, processed/pubget/text.txt}
-        │  study-schema/review/sync_texts.py  --out data/texts
+        │  pondie: sync_texts    --out data/texts
         ▼
    data/texts/<id>/...                                        [here, gitignored]
-        │  study-schema/review/build_text.py  (tables inlined as markdown)
+        │  pondie: build_text    (tables inlined as markdown)
         ▼
    data/texts/<id>/processed/local/text.tables.txt
-        │  study-schema/review/build_record.py  (payloads + quote->offset)
+        │  pondie: build_record  (payloads + quote->offset)
         ▼
    data/records/<id>.extraction.json                          [here, gitignored]
         │  ls.py export                       (stages the text, emits tasks)
@@ -329,8 +330,13 @@ beast-proxy:/data/alejandro/projects/ns-pond/data
 
 Both inputs live here rather than in the submodule. They are what the extraction
 produces, not what the schema is: the submodule pins the schema a record was built
-against, and `data/` holds the records themselves. The schema repo's three committed
-example records are used as test fixtures, and only as that.
+against, and `data/` holds the records themselves. The schema repo's committed example
+records are used as test fixtures, and only as that.
+
+What the submodule carries is the three modules that *define* a record --
+`schema_utils`, `text_index`, `table_parse`. `source_text_hash` is the sha256
+`text_index` computes, so a second copy of it here would be a second definition of a
+schema field. See `upstream.py`, which is the only place that knows the layout.
 
 Staging refuses to write unless `sha256(text)` equals the record's
 `source_text_hash`, and export re-verifies every span against that text. The bytes
@@ -410,7 +416,17 @@ display-only changes refresh the data and keep the answer, a changed hash is rep
 as needing re-review, a new address is imported, and a vanished one is reported
 rather than deleted unless `--prune` says so. Predictions are reconciled separately,
 because adding a pre-selected radio changes what the reviewer sees without changing
-what is asked.
+what is asked -- and on their own comparison, so a task whose paraphrase improved
+keeps the rows that did not move.
+
+What that costs is worth knowing before running it against a live instance, because
+a sync that touches everything is the slowest thing here. Reading is one paged
+request per 200 tasks, and every new task goes in one import; what is left is a PATCH
+per changed task, which has no bulk form on the API, run `lsapi.WORKERS` at a time. A
+whole-corpus sync of 16 papers -- 4400 live tasks, 3000 of them changed -- is about
+two minutes. A personal access token expires inside that window and is re-minted
+mid-run; see `lsapi._expired` for the part of that which only shows up under
+concurrency.
 
 `--prune-answers` additionally drops result entries whose control the config no longer
 declares. Removing a control does not touch the answers already given to it: Label
@@ -512,10 +528,11 @@ The judgement is the **split**, not the encoding.
 
 **contrast.** One `Analysis`, as the record rendered back into one sentence beside the
 grid its rows were read off. Accepting is one click; otherwise a direction grid opens
-with a row per term-and-level and five options — `positive`, `negative`, `absent`,
-`unstated`, `not_applicable`. `absent` makes a term adjusted for rather than tested an
-assertion; `unstated` is what an omnibus F reports; `not_applicable` is the one level a
-contrast was taken *within*, which sits on both sides at once. A legend above the grid
+with a row per term-and-level and six options — `positive`, `negative`, `absent`,
+`undirected`, `not_reported`, `held`. `absent` makes a term adjusted for rather than tested
+an assertion; `undirected` is what an omnibus F or χ² reports; `not_reported` is a direction
+the test had and the paper did not print; `held` is the one level a contrast was taken
+*within*, which sits on both sides at once. A legend above the grid
 states that boundary and each row's caption applies it to that row, since which unsigned
 value a row may take follows from its term and from the other rows.
 
@@ -541,6 +558,22 @@ There is no config-only way to auto-select a region on load: nothing in the edit
 it, and `stores/SettingsStore.js` has no flag for it. Making it automatic means
 patching `Annotation`/`RegionStore`, rebuilding the `web/` bundle, and shipping a
 custom image.
+
+## Showing a record to someone without an account
+
+```bash
+python3 viewer.py xevP8UDRAVh9        # -> viewer/xevP8UDRAVh9.html
+```
+
+One record as a single self-contained HTML file: the extraction as a node-link graph,
+the paper beside it, and every field wired to the sentences behind it — click a field
+to see its evidence, or tick elements to paint their evidence into the text and click
+any highlight to see what was taken from it. No server, no network, nothing to log
+into, so it travels by email.
+
+It reads the same two inputs the review layer does and asks for no verdicts; it is for
+showing the warrant, not collecting corrections. `docs/evidence-viewer.md` covers the
+two directions it supports and why instance colour is backed by an underline pattern.
 
 ## Theming
 

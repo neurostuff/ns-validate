@@ -12,6 +12,7 @@ tables -- and knows nothing about Label Studio.
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -31,6 +32,7 @@ import chat  # noqa: E402
 import config  # noqa: E402
 import lint  # noqa: E402
 import ls  # noqa: E402
+import lsapi  # noqa: E402
 import record as record_module  # noqa: E402
 import spec  # noqa: E402
 import staging  # noqa: E402
@@ -229,16 +231,19 @@ def test_every_downstream_kind_can_kick_a_task_back_upstream() -> None:
 
 
 def test_a_cell_can_say_the_record_does_not_say() -> None:
-    """Both F-test main effects in the baseline corpus carry `direction: unstated`.
-    A grid offering only positive/negative/absent folded them onto `absent`, which
-    renders an omnibus test as "every term adjusted for, none tested"."""
+    """A grid offering only positive/negative/absent folded the unsigned cells onto
+    `absent`, which renders an omnibus test as "every term adjusted for, none tested".
+
+    `not_reported` rather than `unstated`: missingness has one encoding, and the grid
+    has to offer the one the record will be written with."""
 
     directions = {value for value, _hint in spec.DIRECTIONS}
-    assert {"undirected", "unstated", "held"} <= directions
+    assert {"undirected", "not_reported", "held"} <= directions
+    assert "unstated" not in directions
 
 
 def test_the_three_unsigned_options_do_not_read_alike() -> None:
-    """`undirected` is a test with no sign to give, `unstated` is a sign the source
+    """`undirected` is a test with no sign to give, `not_reported` is a sign the source
     withheld, `held` is a level with no sign to withhold. All three are unsigned in the
     derivation -- only positive and negative count -- so none may be labelled
     "unsigned", which names what they share."""
@@ -246,19 +251,19 @@ def test_the_three_unsigned_options_do_not_read_alike() -> None:
     hints = dict(spec.DIRECTIONS)
     assert len(set(hints.values())) == len(hints)
     assert "unsigned" not in " ".join(hints.values()).lower()
-    assert len({hints["undirected"], hints["unstated"], hints["held"]}) == 3
+    assert len({hints["undirected"], hints["not_reported"], hints["held"]}) == 3
 
 
 def test_each_unsigned_option_names_its_own_reason() -> None:
     """`representing-models.md` §4: an F or chi-square yields no per-level sign, which is
-    `undirected`; a directional test whose sign the paper withheld is `unstated`; a level
-    the contrast was taken within is `held`. The hints have to say which is which, since
-    they are all a reviewer who hovers an option gets."""
+    `undirected`; a directional test whose sign the paper withheld is `not_reported`; a
+    level the contrast was taken within is `held`. The hints have to say which is which,
+    since they are all a reviewer who hovers an option gets."""
 
     hints = dict(spec.DIRECTIONS)
     assert "F or chi-square" in hints["undirected"]
-    assert "does not print" in hints["unstated"]
-    assert "F" not in hints["unstated"]
+    assert "does not print" in hints["not_reported"]
+    assert "F" not in hints["not_reported"]
     assert "both sides" in hints["held"]
     assert "F" not in hints["held"]
 
@@ -269,8 +274,13 @@ def test_the_legend_states_the_rule_the_hints_can_only_gesture_at() -> None:
     legend is markdown in a panel above the grid, which is always on screen."""
 
     legend = spec.DIRECTION_LEGEND.lower()
-    for value in ("undirected", "unstated", "held", "absent"):
-        assert value in legend
+    # Read off the vocabulary rather than listed here, so an option added to the grid
+    # without a line in the legend fails instead of going unmentioned. Underscores become
+    # spaces: the legend is prose a reviewer reads, `not_reported` is the stored token.
+    for value, _hint in spec.DIRECTIONS:
+        if value in ("positive", "negative"):
+            continue          # the signed pair is what the legend contrasts against
+        assert value.replace("_", " ") in legend, f"{value} has no line in the legend"
     assert "both sides" in legend
 
 
@@ -359,6 +369,24 @@ def test_predictions_are_ours_by_the_separator_not_the_model() -> None:
     assert not spec.ours("ns-chat gpt-5.6-luna effort=low")
     assert not spec.ours(None)
     assert not spec.ours("")
+
+
+def test_every_paper_is_stamped_with_the_one_version_a_project_can_show() -> None:
+    """A project displays only the predictions matching the version it has selected,
+    and it selects one. Stamping each paper with the model that extracted it left the
+    papers from an earlier run with no visible spans at all -- stored, correctly
+    addressed, never drawn."""
+
+    stamps = {
+        tasks_module.Exporter(
+            {"extraction_metadata": {"extractor_model": model, "extractor_version": version}},
+            "", "p", {}, "",
+        ).model_version
+        for model, version in (("gpt-5.6-luna", "review-bootstrap-0.1.0"),
+                               ("claude-opus-5", "adjudicated-0.1.0"))
+    }
+    assert stamps == {spec.PREDICTION_VERSION}
+    assert spec.ours(spec.PREDICTION_VERSION)
 
 
 def test_the_chat_backend_never_stamps_a_prediction_as_ours() -> None:
@@ -836,6 +864,71 @@ def test_no_task_carries_the_paper(exported) -> None:
 
 
 @requires_paper
+def test_a_value_task_carries_the_rest_of_its_instance(exported) -> None:
+    """Keyed on `local_id` alone. A nested value object carries its own class name and
+    the owning instance's id, so filtering the preview by class as well would show a
+    reviewer of `measure.type` the Measure's two other fields and none of the analysis
+    they belong to -- the context the panel exists for."""
+
+    record = exported.record
+    nested = [
+        task["data"]
+        for task in exported.tasks["value"]
+        if task["data"]["local_id"]
+        and task["data"]["entity_class"] != record.class_of.get(task["data"]["local_id"])
+    ]
+    if not nested:
+        pytest.skip(f"{PAPER} has no value task on a nested object")
+
+    data = nested[0]
+    paths = [row["label"] for row in data["entity"]]
+    assert data["field_path"] not in paths, "the field under review is already above"
+    assert len(paths) == len(set(paths))
+    owner = record.class_of[data["local_id"]]
+    assert data["entity_head"].startswith(f"The rest of {owner} {data['local_id']}")
+    # The owning instance's own fields, which a per-class filter would drop.
+    assert [path for path in paths if "." not in path and "[" not in path]
+
+
+@requires_paper
+def test_a_previewed_link_names_the_object_and_not_its_id(exported) -> None:
+    """`grp_1` cannot be checked against the paper and `grp_1 -- patients . n=20` can.
+    A link row falling back to the bare id is not a failure -- a target the record does
+    not hold as an instance has no descriptor to render -- but every link row resolving
+    to one means the preview is showing ids nobody can act on."""
+
+    described = 0
+    for task in exported.tasks["value"]:
+        data = task["data"]
+        for row in data["entity"]:
+            if not row["meta"].startswith("-> "):
+                continue
+            for target in row["meta"][3:].split("  ·  "):
+                described += " -- " in target or " . " in target
+        assert len(data["entity"]) == sum(
+            1 for row in data["entity"] if row["label"] and row["meta"]
+        )
+    assert described > 0
+
+
+def test_the_entity_preview_asks_nothing() -> None:
+    """It is context, not a question. A control inside it would be a second thing to
+    answer on a task whose whole design is one click, and a `required` one would block
+    submission from inside a collapsed panel."""
+
+    root = ElementTree.fromstring(config.build(spec.BY_PROJECT["value"]))
+    panels = [
+        panel
+        for collapse in root.iter("Collapse")
+        for panel in collapse
+        if panel.get("value") == "$entity_head"
+    ]
+    assert len(panels) == 1
+    assert not [node for node in panels[0].iter() if node.get("toName")]
+    assert not [node for node in panels[0].iter() if node.get("name")]
+
+
+@requires_paper
 def test_review_keys_are_unique(exported) -> None:
     """The address is what the sync matches on; two tasks sharing one would make the
     reconciliation non-deterministic."""
@@ -1118,16 +1211,19 @@ def test_a_paraphrase_names_things_rather_than_addressing_them(exported) -> None
 
 
 def test_a_recorded_direction_is_never_read_as_an_absence() -> None:
-    """The defect this fixed: `unstated` folded onto `absent` renders an omnibus F as
-    "every term adjusted for, none tested" -- the opposite of what the paper says."""
+    """The defect this fixed: an unsigned cell folded onto `absent` renders an omnibus F
+    as "every term adjusted for, none tested" -- the opposite of what the paper says."""
 
     exporter = tasks_module.Exporter.__new__(tasks_module.Exporter)
     assert exporter._direction("positive") == "positive"
     assert exporter._direction("negative weight") == "negative"
     assert exporter._direction("held") == "held"
     assert exporter._direction("undirected") == "undirected"
-    assert exporter._direction("unstated") == "unstated"
-    assert exporter._direction("something the enum grew later") == "unstated"
+    # A record written before missingness had one encoding still says `unstated`, and a
+    # not_reported wrapper unwraps to "". Both mean the sign was withheld.
+    assert exporter._direction("unstated") == "not_reported"
+    assert exporter._direction("") == "not_reported"
+    assert exporter._direction("something the enum grew later") == "not_reported"
     # Only a row with no cell at all is an absence.
     assert exporter._direction(None) == "absent"
 
@@ -1396,3 +1492,273 @@ def test_what_counts_as_orphaned_is_read_from_the_config() -> None:
         _choice("relationship_verdict_0", ["links_correct"]),
     ]
     assert answers.orphans(result, declared) == ["relationship_verdict_0"]
+
+
+def test_an_answer_given_before_a_rename_still_decodes() -> None:
+    """Label Studio stores the string the reviewer picked, not a reference to the option.
+    Renaming `unstated` to `not_reported` in `spec.DIRECTIONS` therefore leaves every
+    earlier annotation asserting a value the grid no longer offers, and a choice decodes
+    as free text so nothing would surface it."""
+
+    entry = {"from_name": "contrast_row_0_0", "to_name": "paper", "type": "choices",
+             "value": {"choices": ["unstated"]}}
+    assert answers._value_of(entry) == "not_reported"
+    # A value that was never renamed is passed through untouched.
+    assert answers._value_of({"value": {"choices": ["undirected"]}}) == "undirected"
+
+
+# -- what the sync spends its requests on -----------------------------------
+
+
+class _RecordingClient:
+    """A client that answers the sync's reads and counts its writes."""
+
+    base_url = "http://recorded"
+
+    def __init__(self, live: list[dict]) -> None:
+        self._live = live
+        self.imports: list[list[dict]] = []
+        self.patched: list[int] = []
+        self.predictions_written = 0
+        self.predictions_deleted = 0
+
+    def projects(self) -> dict[str, dict]:
+        return {p.title: {"id": i} for i, p in enumerate(spec.PROJECTS, start=1)}
+
+    def iter_tasks(self, project_id: int, detail: bool = False):
+        return iter(self._live if project_id == 1 else [])
+
+    def import_tasks(self, project_id: int, tasks: list[dict]) -> int:
+        self.imports.append(tasks)
+        return len(tasks)
+
+    def update_task_data(self, task_id: int, data: dict) -> None:
+        self.patched.append(task_id)
+
+    def predictions(self, task_id: int) -> list[dict]:
+        raise AssertionError("the rows arrived with the task; this is the lookup not to make")
+
+    def delete_prediction(self, prediction_id: int) -> None:
+        self.predictions_deleted += 1
+
+    def create_prediction(self, task_id: int, model_version: str, result: list) -> None:
+        self.predictions_written += 1
+
+
+def _live_task(task_id: int, key: str, content_hash: str, prediction: list) -> dict:
+    return {
+        "id": task_id,
+        "data": {"review_key": key, "content_hash": content_hash, "meta": "as exported"},
+        "annotations": [],
+        "drafts": [],
+        "predictions": [
+            {"id": task_id * 10, "model_version": spec.PREDICTION_VERSION, "result": prediction}
+        ],
+    }
+
+
+def _exported_task(key: str, content_hash: str, meta: str, prediction: list) -> dict:
+    return {
+        "data": {"review_key": key, "content_hash": content_hash, "meta": meta},
+        "predictions": [{"model_version": spec.PREDICTION_VERSION, "result": prediction}],
+    }
+
+
+def _sync(
+    tmp_path: Path, live: list[dict], exported: list[dict], skip_import: bool = False
+) -> _RecordingClient:
+    project = spec.PROJECTS[0]
+    (tmp_path / project.task_file("paper")).write_text(json.dumps(exported), encoding="utf-8")
+    client = _RecordingClient(live)
+    args = argparse.Namespace(
+        tasks_dir=tmp_path, config_dir=ROOT / "ls_config", apply=True, prune=False,
+        prune_answered=False, prune_answers=False, url=None, token=None,
+        only=[project.name], skip_import=skip_import,
+    )
+    ls.command_sync(args, client=client)
+    return client
+
+
+def test_new_tasks_are_imported_in_one_request(tmp_path: Path) -> None:
+    """Importing one task at a time cost 602 requests on a five-paper migration, for
+    an endpoint that takes a list."""
+
+    exported = [_exported_task(f"paper|value|Group|g{i}|name", "h", "m", []) for i in range(30)]
+    client = _sync(tmp_path, [], exported)
+
+    assert len(client.imports) == 1 and len(client.imports[0]) == 30
+    assert not client.patched
+
+
+def test_a_changed_task_keeps_predictions_that_did_not_move(tmp_path: Path) -> None:
+    """Predictions are reconciled on their own test, whichever way the data went.
+    Swapping them with every data change re-created rows identical to the ones just
+    deleted -- 4022 requests where 46 were owed."""
+
+    spans = [{"from_name": "value_span_0", "to_name": "paper", "type": "labels",
+              "value": {"start": 1, "end": 5, "labels": ["direct support"]}}]
+    live = [_live_task(7, "paper|value|Group|g0|name", "h", spans)]
+    client = _sync(tmp_path, live, [_exported_task(
+        "paper|value|Group|g0|name", "h", "a better descriptor", spans)])
+
+    assert client.patched == [7]
+    assert (client.predictions_deleted, client.predictions_written) == (0, 0)
+
+
+def test_a_prediction_that_moved_is_rewritten_even_with_the_data_unchanged(
+    tmp_path: Path,
+) -> None:
+    """The other half of the same rule: a pre-filled span the reviewer would see
+    differently is a change, and nothing in `data` records it."""
+
+    live = [_live_task(7, "paper|value|Group|g0|name", "h", [])]
+    moved = [{"from_name": "value_span_0", "to_name": "paper", "type": "labels",
+              "value": {"start": 1, "end": 5, "labels": ["direct support"]}}]
+    client = _sync(tmp_path, live, [_exported_task(
+        "paper|value|Group|g0|name", "h", "as exported", moved)])
+
+    assert not client.patched
+    assert (client.predictions_deleted, client.predictions_written) == (1, 1)
+
+
+def test_an_expired_access_token_is_discarded_once_per_mint() -> None:
+    """Eight requests in flight all 401 the moment the token expires. Whoever
+    notices first replaces it; the rest must retry against the replacement rather
+    than each throwing away a token that is already fresh."""
+
+    client = lsapi.Client("http://recorded", "a.b.c")
+    client._access = "fresh"
+
+    # The straggler: it 401'd holding the token that has already been replaced.
+    assert client._expired("Bearer stale") is True
+    assert client._access == "fresh"
+
+    # The one that noticed first.
+    assert client._expired("Bearer fresh") is True
+    assert client._access == ""
+
+
+def test_a_legacy_token_that_401s_is_not_retried() -> None:
+    """It never expires, so a 401 against it is the refusal it looks like and a
+    retry only doubles the wait before the message arrives."""
+
+    client = lsapi.Client("http://recorded", "0" * 40)
+    assert client._expired("Token " + "0" * 40) is False
+
+
+def test_skip_import_refreshes_what_is_live_and_adds_nothing(tmp_path: Path) -> None:
+    """A re-extraction that mints its own identifiers moves nearly every address, so
+    importing on that run replaces the queue instead of updating it -- and every
+    answer given against an old address stops being on a live task. This is how the
+    new values reach the tasks a reviewer already has."""
+
+    live = [_live_task(7, "paper|value|Group|g0|name", "h", [])]
+    exported = [
+        _exported_task("paper|value|Group|g0|name", "h2", "the re-extracted value", []),
+        _exported_task("paper|value|Group|group_0|name", "h3", "a renamed instance", []),
+    ]
+    client = _sync(tmp_path, live, exported, skip_import=True)
+
+    assert client.patched == [7]
+    assert not client.imports
+
+
+# -- contrast row / cell level pairing --------------------------------------
+#
+# The row grid is built from the levels a ModelTerm declares; a Cell carries its own
+# `level`, which the schema lets differ in wording. Pairing them exactly pre-selects
+# `absent` over a recorded direction -- which is not a missing hint but the opposite
+# claim -- and pairing them loosely pre-selects the wrong one.
+
+
+def _same_level(a: str, b: str) -> bool:
+    import inspect
+
+    import tasks
+
+    owner = [o for _, o in inspect.getmembers(tasks, inspect.isclass)
+             if hasattr(o, "_same_level")][0]
+    return owner._same_level(a, b)
+
+
+def test_a_cell_level_paraphrasing_its_declared_level_is_the_same_level() -> None:
+    assert _same_level("Patients with schizophrenia or schizoaffective disorder",
+                       "schizophrenia or schizoaffective disorder")
+    assert _same_level("Healthy controls", "healthy controls")
+    assert _same_level("JOL high M low (overestimated bias)", "overestimated bias")
+
+
+def test_a_level_is_never_paired_with_its_own_negation() -> None:
+    """The failure a similarity threshold cannot avoid, and the reason there is not one.
+
+    `men` is a substring of `women` and `synchronous` of `asynchronous`; an edit ratio puts
+    the second pair at 0.96. Either would pre-select one side of a contrast as the other,
+    and the sign would then be scored as correct.
+    """
+    assert not _same_level("men", "women")
+    assert not _same_level("women", "men")
+    assert not _same_level("synchronous", "asynchronous")
+    assert not _same_level("asynchronous", "synchronous")
+    assert not _same_level("before 12-week SSRI treatment", "after 12-week SSRI treatment")
+    assert not _same_level("baseline", "six-week follow-up")
+
+
+def test_a_cell_naming_a_level_the_term_does_not_declare_stays_unpaired() -> None:
+    assert not _same_level("nonresponder Rlocation (-34, 30, 46)",
+                           "active nonresponder Rlocation")
+
+
+def test_the_exporter_and_the_scorer_agree_on_level_sameness() -> None:
+    """Two implementations of one question; drift means the scorer pairs what the grid did not."""
+    from score_direction import _same_level as scorer_rule
+
+    for a, b in (("Healthy controls", "healthy controls"),
+                 ("Patients with schizophrenia", "schizophrenia"),
+                 ("men", "women"),
+                 ("synchronous", "asynchronous"),
+                 ("", "")):
+        assert scorer_rule(a, b) == _same_level(a, b), (a, b)
+
+
+# -- deterministic field derivation -----------------------------------------
+
+
+def test_a_contrast_name_gives_the_sign_of_each_side() -> None:
+    from derive_fields import derive_cell_direction
+
+    analysis = {"name": {"value": "FESZ>NC"}, "local_id": "a1"}
+    assert derive_cell_direction("x", analysis=analysis, level="FESZ") == "positive"
+    assert derive_cell_direction("x", analysis=analysis, level="NC") == "negative"
+    flipped = {"name": {"value": "FESZ<NC"}, "local_id": "a1"}
+    assert derive_cell_direction("x", analysis=flipped, level="FESZ") == "negative"
+    assert derive_cell_direction("x", analysis=flipped, level="NC") == "positive"
+
+
+def test_a_deriver_abstains_rather_than_guessing() -> None:
+    """A wrong derived value is worse than none: a model value at least carries evidence."""
+    from derive_fields import derive_cell_direction
+
+    # No operator in the name.
+    assert derive_cell_direction(
+        "x", analysis={"name": {"value": "Group effect"}}, level="patients") is None
+    # An operator, but the level names neither side.
+    assert derive_cell_direction(
+        "x", analysis={"name": {"value": "FESZ>NC"}}, level="healthy volunteers") is None
+
+
+def test_the_sign_deriver_never_pairs_a_level_with_its_negation() -> None:
+    """`men` is a substring of `women`; whole-word containment is what keeps them apart."""
+    from derive_fields import derive_cell_direction
+
+    analysis = {"name": {"value": "men > women"}}
+    assert derive_cell_direction("x", analysis=analysis, level="men") == "positive"
+    assert derive_cell_direction("x", analysis=analysis, level="women") == "negative"
+
+
+def test_numbers_agree_across_int_and_float_spelling() -> None:
+    """`3` and `3.0` are one field strength; comparing as strings invented 18 conflicts."""
+    from derive_fields import agrees
+
+    assert agrees(3.0, 3) and agrees("3", 3.0)
+    assert not agrees(3.0, 1.5)
+    assert agrees("human", "Human") and not agrees("human", "rat")

@@ -23,8 +23,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -110,10 +112,7 @@ class Exporter:
         self.sections = text_index.build_sections(normalized)
         self.report = Report()
 
-        metadata = body.get("extraction_metadata") or {}
-        self.model_version = spec.model_version(
-            metadata.get("extractor_model", ""), metadata.get("extractor_version", "")
-        )
+        self.model_version = spec.PREDICTION_VERSION
 
         self.tasks: dict[str, list[dict[str, Any]]] = {p.name: [] for p in spec.PROJECTS}
 
@@ -287,8 +286,8 @@ class Exporter:
         "within": "within_subject",
         "between": "between_subject",
         "both": "both",
-        "unstated": "unstated",
-        "not_reported": "unstated",
+        "unstated": "not_reported",
+        "not_reported": "not_reported",
     }
 
     @staticmethod
@@ -300,6 +299,64 @@ class Exporter:
         return None
 
     # -- value -------------------------------------------------------------
+
+    #: Where a previewed value stops being context and becomes prose. The corpus's
+    #: median extracted value is 12 characters and its 90th percentile is 100; the
+    #: longest is 1203, and one `definition` printed whole is taller than the
+    #: instance the preview exists to show.
+    PREVIEW_CHARS = 120
+
+    def _entity_preview(
+        self, found: record_module.Field
+    ) -> tuple[str, list[dict[str, str]]]:
+        """The instance a field was taken from: its other values, then its links.
+
+        Keyed on `local_id` alone, not on the class: a nested value object carries
+        its own class name and the owning instance's id, so `Measure.type` and
+        `Analysis.spatial_scope` are two fields of one Analysis and belong in one
+        preview. The dotted path is what says where each row sits.
+
+        A link row renders the target's descriptor rather than its `local_id`,
+        because `grp_1` cannot be checked against the paper and `grp_1 -- patients .
+        n=20` can.
+        """
+
+        owner = self.record.class_of.get(found.local_id, found.class_name)
+        rows: list[dict[str, str]] = []
+        for other in self.record.fields:
+            if other.local_id != found.local_id or other.path == found.path:
+                continue
+            value = (
+                record_module.display(other.node["value"])
+                if "value" in other.node
+                else record_module.NOT_REPORTED
+            )
+            if len(value) > self.PREVIEW_CHARS:
+                value = value[: self.PREVIEW_CHARS].rstrip() + "..."
+            rows.append({"label": other.path, "meta": value})
+
+        links = 0
+        for reference in self.record.references:
+            if reference.local_id != found.local_id:
+                continue
+            target = record_module.target_class(self.record.classes, reference.attribute)
+            described = [
+                self.record.descriptor(target, local_id) if target else local_id
+                for local_id in reference.targets
+            ]
+            links += 1
+            rows.append(
+                {
+                    "label": reference.slot,
+                    "meta": "-> " + ("  ·  ".join(described) or "nothing"),
+                }
+            )
+
+        head = (
+            f"The rest of {owner} {found.local_id}  ·  "
+            f"{len(rows) - links} field(s), {links} link(s)"
+        )
+        return head, rows
 
     def emit_value(self) -> None:
         """One task per field of one entity, including fields marked not_reported.
@@ -348,6 +405,9 @@ class Exporter:
                 f"{found.class_name} {found.local_id}" if found.local_id else found.class_name
             )
             description = (found.attribute.get("description") or "").strip().split(". ")[0][:90]
+            # Display only, and deliberately outside the content hash below: a
+            # corrected sibling changes what this task shows, not what it asks.
+            head, preview = self._entity_preview(found)
             data = self._blank(kind)
             data.update(
                 entity_class=found.class_name,
@@ -358,6 +418,8 @@ class Exporter:
                 evidence_status=found.evidence_status,
                 row_count=span_total,
                 coordinate_status=self.record.object_status(found.local_id, self.counts),
+                entity_head=head,
+                entity=preview,
                 labels=[
                     {"value": name, "background": self._palette(index)}
                     for index, (name, _hint) in enumerate(spec.SUPPORT_KINDS)
@@ -720,7 +782,16 @@ class Exporter:
             )
             for analysis in self.record.analyses()
         }
-        self.links = tables.link_analyses(encoded, self.parsed, self.local_of)
+        directions = {
+            analysis.get("local_id", ""): {
+                record_module.unwrap(cell.get("direction"))
+                for cell in ((analysis.get("effect") or {}).get("cells") or [])
+                if isinstance(cell, Mapping)
+            }
+            for analysis in self.record.analyses()
+        }
+        self.links = tables.link_analyses(encoded, self.parsed, self.local_of,
+                                          directions=directions)
         for local_id in self.links.unmatched_records:
             self.report.skipped.append(
                 f"contrast {local_id}: no parsed analysis matched, so no rows are marked"
@@ -941,7 +1012,7 @@ class Exporter:
             # rather than a slope to sign, and calling it a slope hid that.
             if record_module.unwrap(term.get("type")) == "continuous":
                 return ("slope: the sign of the fitted coefficient, undirected if the test "
-                        "yields none, unstated if the paper withheld it")
+                        "yields none, not reported if the paper withheld it")
             return ("declares no levels, so a cell here can name none -- if this factor was "
                     "compared, its levels belong on the model first")
         if celled == [level]:
@@ -949,7 +1020,7 @@ class Exporter:
                     "taken within it, which puts it on both sides at once")
         if levels and len(celled) == levels:
             return ("every level of this factor is celled: sign them for a comparison, "
-                    "undirected on each for an F-test over the factor, or unstated on each "
+                    "undirected on each for an F-test over the factor, or not reported on each "
                     "if it was directional and the paper withheld the way")
         return "a side of the comparison, or absent to weight this level out"
 
@@ -1005,6 +1076,74 @@ class Exporter:
             )
         return rows
 
+    @staticmethod
+    def _same_level(cell_level: str, declared: str) -> bool:
+        """Whether a cell's `level` names the same level the ModelTerm declares.
+
+        `Cell.level` is required to match a `FactorLevel.level` of its term, and it is still
+        free text an extractor paraphrases: "Patients with schizophrenia or schizoaffective
+        disorder" on the cell where the term declares "schizophrenia or schizoaffective
+        disorder". Compared exactly, the grid finds no cell for a level that has one.
+
+        Compared *loosely*, it finds the wrong one, and that is the worse failure. These
+        vocabularies are full of level pairs that differ by an affix and mean opposite
+        things: `men` is a substring of `women`, `synchronous` of `asynchronous`, and an
+        edit-distance ratio puts that second pair at 0.96. Substring containment and any
+        character-similarity threshold both silently pair a level with its own negation.
+
+        So the test is on whole words: equal after normalization, or one side's word set
+        contained in the other's. `{schizophrenia, or, schizoaffective, disorder}` is a
+        subset of `{patients, with, ...}` and matches; `{men}` is not a subset of `{women}`
+        and does not.
+        """
+
+        def words(text: str) -> list[str]:
+            return re.sub(r"[^a-z0-9]+", " ", (text or "").casefold()).split()
+
+        a, b = words(cell_level), words(declared)
+        if not a or not b:
+            return not a and not b
+        if a == b:
+            return True
+        return set(a) <= set(b) or set(b) <= set(a)
+
+    def _recorded_cells(self, model: Mapping[str, Any],
+                        effect: Mapping[str, Any]) -> dict[tuple[str, str], Any]:
+        """The analysis's cells, keyed by the level as its *term* declares it.
+
+        Keying on the cell's own wording is what made the grid pre-select `absent` over a
+        recorded direction: `absent` is the claim that the contrast weighted this level out,
+        so a lookup miss did not merely fail to help the reviewer, it asserted the opposite
+        of what the record says. 35 of 531 live contrast rows were shown that way.
+
+        A cell whose level matches nothing the term declares is kept under its own wording.
+        It then has no row to sit on, which is the honest outcome -- the record names a level
+        the model does not -- and `check_cell_terms` is where that defect is reported.
+        """
+
+        declared: dict[str, list[str]] = {}
+        for term in self.record.stage_terms(model):
+            declared[term.get("local_id", "")] = [
+                record_module.unwrap(level.get("level")) if isinstance(level, Mapping) else ""
+                for level in (term.get("levels") or [])
+            ]
+
+        recorded: dict[tuple[str, str], Any] = {}
+        for cell in effect.get("cells") or []:
+            if not isinstance(cell, Mapping):
+                continue
+            term_id = cell.get("term", "")
+            level = record_module.unwrap(cell.get("level"))
+            direction = record_module.unwrap(cell.get("direction"))
+            key = level
+            if level:
+                for candidate in declared.get(term_id) or []:
+                    if self._same_level(level, candidate):
+                        key = candidate
+                        break
+            recorded[(term_id, key)] = direction
+        return recorded
+
     def _paraphrase(self, analysis: Mapping[str, Any], rows: list[dict[str, Any]]) -> str:
         """The record rendered back into one sentence.
 
@@ -1018,12 +1157,18 @@ class Exporter:
         # Term ids resolved to the model's own names. A paraphrase reading
         # "term_sentence_condition:opaque proverb" is no more reviewable than a bare
         # id, which is the whole point of descriptors.
+        model = self.record.models().get(analysis.get("model_estimation")) or {}
+        # A record predating the Measure split still carries the block inline where the id
+        # belongs. Dropping that analysis's measure line beats crashing the whole export on
+        # an unhashable key; validate_record is what reports the shape.
+        measure_id = analysis.get("measure")
+        measure: Mapping[str, Any] = {}
+        if isinstance(measure_id, str):
+            measure = self.record.measures().get(measure_id) or {}
         names = {
             term.get("local_id", ""): record_module.unwrap(term.get("name"))
             or term.get("local_id", "")
-            for term in self.record.stage_terms(
-                self.record.models().get(analysis.get("model_estimation")) or {}
-            )
+            for term in self.record.stage_terms(model)
         }
         sides: dict[str, list[str]] = {"positive": [], "negative": [], "unsigned": []}
         for cell in cells:
@@ -1085,7 +1230,7 @@ class Exporter:
         # empty slot made the block twice as long and said nothing -- an absent line
         # already says the record is silent.
         facts = [
-            ("measure", record_module.unwrap((analysis.get("measure") or {}).get("source_label"))),
+            ("measure", record_module.unwrap(measure.get("source_label"))),
             (
                 "scope",
                 ", ".join(
@@ -1093,7 +1238,7 @@ class Exporter:
                         None,
                         [
                             record_module.unwrap(analysis.get("spatial_scope")),
-                            record_module.unwrap(analysis.get("spatial_unit")),
+                            record_module.unwrap(model.get("spatial_unit")),
                         ],
                     )
                 ),
@@ -1120,16 +1265,17 @@ class Exporter:
             [comparison, ""] + [f"- {label}: {value}" for label, value in facts if value]
         )
 
-    #: Which direction control value a recorded cell means. `unstated` is a real
-    #: answer, not a missing one: both F-test main effects in the baseline corpus
-    #: carry it, and folding it onto `absent` rendered an omnibus test as "every
+    #: Which direction control value a recorded cell means. `not_reported` is a real
+    #: answer, not a missing one: it says the comparison happened and its sign was
+    #: withheld, and folding it onto `absent` rendered an omnibus test as "every
     #: term adjusted for, none tested".
     #:
     #: A recorded `held` is shown as recorded, including on the rows where it is now
     #: wrong. Correcting it is the reviewer's answer, and a grid that quietly rewrote
     #: the record before showing it would be asking them to confirm something the
-    #: record does not say. `undirected` is matched before `unstated` because the
-    #: fallback below returns `unstated` for anything unrecognised.
+    #: record does not say. `undirected` is matched before the fallback, which
+    #: returns `not_reported` for anything unrecognised -- including the literal
+    #: `unstated` that records written before the rule still carry.
     _DIRECTIONS = {"pos": "positive", "neg": "negative", "held": "held",
                    "undirected": "undirected"}
 
@@ -1140,7 +1286,7 @@ class Exporter:
         for stem, value in self._DIRECTIONS.items():
             if stem in lowered:
                 return value
-        return "unstated"
+        return "not_reported"
 
     def emit_contrast(self) -> None:
         kind = spec.BY_NAME["contrast"]
@@ -1150,12 +1296,7 @@ class Exporter:
             model = models.get(analysis.get("model_estimation")) or {}
 
             effect = analysis.get("effect") or {}
-            recorded = {
-                (cell.get("term", ""), record_module.unwrap(cell.get("level"))):
-                    record_module.unwrap(cell.get("direction"))
-                for cell in effect.get("cells") or []
-                if isinstance(cell, Mapping)
-            }
+            recorded = self._recorded_cells(model, effect)
             # Built before the rows, which read it: each row's `meta` says what the
             # unsigned options mean there, and that depends on what the other levels
             # of the same term carry.

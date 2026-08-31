@@ -1,0 +1,1965 @@
+[
+  {
+    "op": "set",
+    "path": "regions[0].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "All fourteen regions were marked functional_localizer and this study ran no localizer: each is the peak of one of the 54 independent components the study's own group ICA produced, which is same_study_analysis. The distinction is what a reader judges circularity on, and here it matters more than usual -- the components are both the nodes of the connectivity analysis and its only spatial output. The peak coordinate goes in description, which extraction-readme.md names as where a region's defining geometry lives; that is the honest home for Table 4's numbers, because they locate the nodes rather than mark the foci of any contrast."
+  },
+  {
+    "op": "set",
+    "path": "regions[0].description",
+    "value": "Independent component 25 from the group ICA, peaking at MNI [-27, -96, 3] with a spatial-map z of 11.3693.",
+    "quote": "| 25                    | −27                   | −96                   | 3                     | 11.3693                  | Left middle occipital gyrus (MOG.L)                       |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[1].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 30, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[1].description",
+    "value": "Independent component 30 from the group ICA, peaking at MNI [0, -81, 15] with a spatial-map z of 10.9039.",
+    "quote": "| 30                    | 0                     | −81                   | 15                    | 10.9039                  | Left cuneus (CUN.L)                                       |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[2].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 35, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[2].description",
+    "value": "Independent component 35 from the group ICA, peaking at MNI [-48, 21, -6] with a spatial-map z of 11.0173.",
+    "quote": "| 35                    | −48                   | 21                    | −6                    | 11.0173                  | Left inferior frontal gyrus, orbital part (ORBinf.L)      |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[3].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 37, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[3].description",
+    "value": "Independent component 37 from the group ICA, peaking at MNI [54, -21, 3] with a spatial-map z of 9.7456.",
+    "quote": "| 37                    | 54                    | −21                   | 3                     | 9.7456                   | Right superior temporal gyrus (STG.R)                     |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[4].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 40, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[4].description",
+    "value": "Independent component 40 from the group ICA, peaking at MNI [-3, 54, 3] with a spatial-map z of 11.3276.",
+    "quote": "| 40                    | −3                    | 54                    | 3                     | 11.3276                  | Left superior frontal gyrus, medial (SFGmed.L)            |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[5].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 48, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[5].description",
+    "value": "Independent component 48 from the group ICA, peaking at MNI [54, 21, 33] with a spatial-map z of 8.7204.",
+    "quote": "| 48                    | 54                    | 21                    | 33                    | 8.7204                   | Right inferior frontal gyrus, opercular part (IFGoperc.R) |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[6].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 50, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[6].description",
+    "value": "Independent component 50 from the group ICA, peaking at MNI [0, -99, 6] with a spatial-map z of 10.4117.",
+    "quote": "| 50                    | 0                     | −99                   | 6                     | 10.4117                  | Left calcarine fissure and surrounding cortex (CAL.L)     |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[7].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 52, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[7].description",
+    "value": "Independent component 52 from the group ICA, peaking at MNI [33, 57, 3] with a spatial-map z of 11.2562.",
+    "quote": "| 52                    | 33                    | 57                    | 3                     | 11.2562                  | Right middle frontal gyrus (MFG.R)                        |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[8].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 56, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[8].description",
+    "value": "Independent component 56 from the group ICA, peaking at MNI [18, -78, -9] with a spatial-map z of 9.7335.",
+    "quote": "| 56                    | 18                    | −78                   | −9                    | 9.7335                   | Right fusiform gyrus (FFG.R)                              |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[9].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 57, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[9].description",
+    "value": "Independent component 57 from the group ICA, peaking at MNI [57, 3, 3] with a spatial-map z of 9.5117.",
+    "quote": "| 57                    | 57                    | 3                     | 3                     | 9.5117                   | Right rolandic operculum (ROL.R)                          |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[10].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 71, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[10].description",
+    "value": "Independent component 71 from the group ICA, peaking at MNI [39, -6, 6] with a spatial-map z of 9.1991.",
+    "quote": "| 71                    | 39                    | −6                    | 6                     | 9.1991                   | Right insula (INS.R)                                      |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[11].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 78, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[11].description",
+    "value": "Independent component 78 from the group ICA, peaking at MNI [21, -72, 54] with a spatial-map z of 7.2923.",
+    "quote": "| 78                    | 21                    | −72                   | 54                    | 7.2923                   | Right inferior temporal gyrus (ITG.R)                     |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[12].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 82, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[12].description",
+    "value": "Independent component 82 from the group ICA, peaking at MNI [-36, 51, 9] with a spatial-map z of 13.4001.",
+    "quote": "| 82                    | −36                   | 51                    | 9                     | 13.4001                  | Left middle frontal gyrus (MFG.L)                         |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "set",
+    "path": "regions[13].definition_method",
+    "value": "same_study_analysis",
+    "quote": "The selected ICs were defined as regions of interest (ROIs) to construct the networks.",
+    "value_source": "generated",
+    "why": "independent component 83, from this study's own ICA"
+  },
+  {
+    "op": "set",
+    "path": "regions[13].description",
+    "value": "Independent component 83 from the group ICA, peaking at MNI [-3, -63, 15] with a spatial-map z of 10.8304.",
+    "quote": "| 83                    | −3                    | −63                   | 15                    | 10.8304                  | Precuneus / Posterior cingulate gyrus (PCUN/PCG)          |",
+    "value_source": "generated",
+    "why": "the component's identity and peak, which the record had nowhere"
+  },
+  {
+    "op": "status",
+    "path": "groups[0].age_minimum",
+    "value": "not_reported",
+    "why": "6.5 and 31.8 are the age range of all 105 TD children at the NYU site, before this study's inclusion criteria. The record then holds a group whose ages run to 31.8 years beside an inclusion criterion of 'aged 7-18', which contradict each other. The paper reports mean and SD for the included sample and no observed minimum or maximum, so those slots are empty rather than filled from the wrong population."
+  },
+  {
+    "op": "status",
+    "path": "groups[0].age_maximum",
+    "value": "not_reported",
+    "why": "same, the site range"
+  },
+  {
+    "op": "status",
+    "path": "groups[1].age_minimum",
+    "value": "not_reported",
+    "why": "7.1 and 39.1 are the site's 79 ASD children, not the 31 analysed here"
+  },
+  {
+    "op": "status",
+    "path": "groups[1].age_maximum",
+    "value": "not_reported",
+    "why": "same, the site range"
+  },
+  {
+    "op": "set",
+    "path": "groups[0].enrolled_count",
+    "value": 44,
+    "quote": "| N                                 | 44             | 31             | -       |",
+    "why": "Table 1's N, which the record had only as acquired_count"
+  },
+  {
+    "op": "set",
+    "path": "groups[1].enrolled_count",
+    "value": 31,
+    "quote": "| N                                 | 44             | 31             | -       |",
+    "why": "Table 1's N"
+  },
+  {
+    "op": "raw",
+    "path": "model_estimations",
+    "why": "One record held the decomposition and the group comparison together, and they are different estimations on different inputs -- the ICA produces the component time courses, the t-tests are fitted on summaries of them. Split, with the comparison naming the decomposition in inputs_from so the chain is visible. term-connectivity-state is gone: it was a categorical factor with a single level called 'connectivity states', which is not a factor -- the states are k-means clusters whose number ranges from 2 to 20, so there is no fixed level set to declare, and the one cell naming it asserted a comparison between a level and nothing.",
+    "value": [
+      {
+        "local_id": "me-gica",
+        "model_family": {
+          "extraction_status": "extracted",
+          "value": "ICA",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Independent component analysis was performed on the preprocessed fMRI data by   GIFT   v3.0a using Infomax algorithm (Bell and Sejnowski,  1995 ), and the order of ICA model was 100."
+                ]
+              }
+            ]
+          }
+        },
+        "model_type": {
+          "extraction_status": "extracted",
+          "value": "group independent component analysis",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Independent component analysis was performed on the preprocessed fMRI data by   GIFT   v3.0a using Infomax algorithm (Bell and Sejnowski,  1995 ), and the order of ICA model was 100."
+                ]
+              }
+            ]
+          }
+        },
+        "model_settings": {
+          "extraction_status": "extracted",
+          "value": "GIFT v3.0a, Infomax algorithm, ICA model order 100, PCA dimension reduction, reliability assessed by 25 ICASSO repetitions; 54 of the components, in seven sub-networks, were kept.",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "According to spatial distribution of ICs in previous studies (Allen et al.,  2014 ), 54 ICs in seven sub-networks were kept for the following analysis."
+                ]
+              }
+            ]
+          }
+        },
+        "stage": {
+          "extraction_status": "extracted",
+          "value": "group",
+          "value_source": "generated",
+          "evidence": {
+            "status": "not_found"
+          }
+        },
+        "estimator": {
+          "extraction_status": "extracted",
+          "value": "Infomax independent component analysis",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Independent component analysis was performed on the preprocessed fMRI data by   GIFT   v3.0a using Infomax algorithm (Bell and Sejnowski,  1995 ), and the order of ICA model was 100."
+                ]
+              }
+            ]
+          }
+        },
+        "software": {
+          "extraction_status": "extracted",
+          "value": "GIFT v3.0a and ICASSO",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Independent component analysis was performed on the preprocessed fMRI data by   GIFT   v3.0a using Infomax algorithm (Bell and Sejnowski,  1995 ), and the order of ICA model was 100."
+                ]
+              }
+            ]
+          }
+        },
+        "terms": []
+      },
+      {
+        "local_id": "me-state-comparison",
+        "model_family": {
+          "extraction_status": "extracted",
+          "value": "glm",
+          "value_source": "generated",
+          "evidence": {
+            "status": "not_found"
+          }
+        },
+        "model_type": {
+          "extraction_status": "extracted",
+          "value": "two-sample t-tests on time-varying connectivity state summaries",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                ]
+              }
+            ]
+          }
+        },
+        "model_settings": {
+          "extraction_status": "extracted",
+          "value": "Sliding-window connectivity over 148 tapered windows, covariance matrices regularized with a graphical LASSO L1 penalty, k-means clustered at k = 2 to 20 with 150 repetitions per k; mean dwell time and median covariance matrices compared between groups by two-sample t-test.",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR.",
+                  "To determine the connectivity states, covariance matrices of ASD and TD were clustered by k-means clustering algorithm based on Manhattan distance."
+                ]
+              }
+            ]
+          }
+        },
+        "stage": {
+          "extraction_status": "extracted",
+          "value": "group",
+          "value_source": "generated",
+          "evidence": {
+            "status": "not_found"
+          }
+        },
+        "estimator": {
+          "extraction_status": "extracted",
+          "value": "two-sample t-test",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                ]
+              }
+            ]
+          }
+        },
+        "inputs_from": [
+          "me-gica"
+        ],
+        "terms": [
+          {
+            "local_id": "term-group",
+            "name": {
+              "extraction_status": "extracted",
+              "value": "diagnostic group",
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                    ]
+                  }
+                ]
+              }
+            },
+            "type": {
+              "extraction_status": "extracted",
+              "value": "categorical",
+              "value_source": "generated",
+              "evidence": {
+                "status": "not_found"
+              }
+            },
+            "levels": [
+              {
+                "level": {
+                  "extraction_status": "extracted",
+                  "value": "ASD",
+                  "value_source": "reported",
+                  "evidence": {
+                    "status": "present",
+                    "sets": [
+                      {
+                        "quotes": [
+                          "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "groups": [
+                  "grp-asd"
+                ]
+              },
+              {
+                "level": {
+                  "extraction_status": "extracted",
+                  "value": "TD",
+                  "value_source": "reported",
+                  "evidence": {
+                    "status": "present",
+                    "sets": [
+                      {
+                        "quotes": [
+                          "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "groups": [
+                  "grp-td"
+                ]
+              }
+            ],
+            "variation_level": {
+              "extraction_status": "extracted",
+              "value": "between_subject",
+              "value_source": "generated",
+              "evidence": {
+                "status": "not_found"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "op": "raw",
+    "path": "analyses",
+    "why": "The record's one and only Analysis was Table 4, the peak coordinates of the ICA component maps. That is not an analysis: it reports no inferential test, and §3 is explicit that a map reported with no inferential test is not an Analysis. Its effect carried a single `positive` cell on a one-level 'connectivity state' factor, so the record asserted a signed comparison the table never makes -- while all three of the paper's actual results were absent. Replaced with the comparisons the paper does make: the mean-dwell-time group difference, and the recurrent abnormal connectivities split by direction, because ConnectivityDetails.parameter_change is one value per analysis and Table 3's seven edges are three increases and four decreases. None of the three carries a tables reference: Table 2 is descriptive percentages with no test, Table 3 has no coordinates, and Table 4's coordinates locate the nodes rather than the foci of any contrast, so they live on the Regions instead. Table 4 is therefore a coordinate table belonging to no analysis, which is a verdict for the table task to record rather than something to paper over by attaching it to a contrast that did not produce it. The mean-dwell-time analysis is whole_brain rather than roi: it is a property of the whole 54-component network's state sequence and restricts to no subset, and validate_record.py enforces that an roi analysis names the regions it ran over. spatial_unit stays roi, because the units the network is built from are the components. The two connectivity analyses do name a table after all: Table 3 is where their seven edges and the direction of each are reported. It carries no coordinates, which is why stage 1 never parsed it, but a results table without coordinates is still the table the result was read off.",
+    "value": [
+      {
+        "local_id": "analysis-mdt-group",
+        "name": {
+          "extraction_status": "extracted",
+          "value": "Mean dwell time of connectivity states, ASD against TD",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                ]
+              }
+            ]
+          }
+        },
+        "definition": {
+          "extraction_status": "extracted",
+          "value": "Two-sample t-test comparing the mean dwell time of each k-means connectivity state between ASD and TD children, over k = 2 to 20.",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                ]
+              }
+            ]
+          }
+        },
+        "prespecification": {
+          "extraction_status": "extracted",
+          "value": "exploratory",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Hence, we performed time-varying connectivity analysis on resting-state fMRI data to investigate brain states mutation in ASD children."
+                ]
+              }
+            ]
+          }
+        },
+        "interpretations": {
+          "extraction_status": "extracted",
+          "value": [
+            "Mean dwell time differed between groups at k = 3, 5, 8, 13, 14 and 18, with ASD children holding the weak-connectivity states for longer than TD children."
+          ],
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "Significant differences in the MDTs were found when the   k  -values of k-means clustering were 3, 5, 8, 13, 14, and 18. Functional connectivity of ASD children showed weak connectivity for a longer time as compared to TD children according to the   T  -values."
+                ]
+              }
+            ]
+          }
+        },
+        "spatial_scope": {
+          "extraction_status": "extracted",
+          "value": "whole_brain",
+          "value_source": "generated",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "ASD showed an imbalance of connectivity state and aberrant ratio of connectivity with different strengths in the whole brain network"
+                ]
+              }
+            ]
+          }
+        },
+        "spatial_unit": {
+          "extraction_status": "extracted",
+          "value": "roi",
+          "value_source": "generated",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "The selected ICs were defined as regions of interest (ROIs) to construct the networks."
+                ]
+              }
+            ]
+          }
+        },
+        "measure": {
+          "family": {
+            "extraction_status": "extracted",
+            "value": "functional_bold",
+            "value_source": "generated",
+            "evidence": {
+              "status": "not_found"
+            }
+          },
+          "type": {
+            "extraction_status": "extracted",
+            "value": "connectivity_strength",
+            "value_source": "generated",
+            "evidence": {
+              "status": "not_found"
+            }
+          },
+          "source_label": {
+            "extraction_status": "extracted",
+            "value": "mean dwell time (MDT)",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "MDT was the average number of windows that were continuous on the time distribution and classified as the same state, representing the duration of each state."
+                  ]
+                }
+              ]
+            }
+          },
+          "specific_metric": {
+            "extraction_status": "extracted",
+            "value": "average number of consecutive sliding windows assigned to the same connectivity state",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "MDT was the average number of windows that were continuous on the time distribution and classified as the same state, representing the duration of each state."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "groups": [
+          {
+            "group": "grp-asd",
+            "n": {
+              "extraction_status": "extracted",
+              "value": 31,
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "| N                                 | 44             | 31             | -       |"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "group": "grp-td",
+            "n": {
+              "extraction_status": "extracted",
+              "value": 44,
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "| N                                 | 44             | 31             | -       |"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "effect": {
+          "cells": [
+            {
+              "term": "term-group",
+              "level": {
+                "extraction_status": "extracted",
+                "value": "ASD",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Significant differences in the MDTs were found when the   k  -values of k-means clustering were 3, 5, 8, 13, 14, and 18. Functional connectivity of ASD children showed weak connectivity for a longer time as compared to TD children according to the   T  -values."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "direction": {
+                "extraction_status": "extracted",
+                "value": "positive",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Significant differences in the MDTs were found when the   k  -values of k-means clustering were 3, 5, 8, 13, 14, and 18. Functional connectivity of ASD children showed weak connectivity for a longer time as compared to TD children according to the   T  -values."
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "term": "term-group",
+              "level": {
+                "extraction_status": "extracted",
+                "value": "TD",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Significant differences in the MDTs were found when the   k  -values of k-means clustering were 3, 5, 8, 13, 14, and 18. Functional connectivity of ASD children showed weak connectivity for a longer time as compared to TD children according to the   T  -values."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "direction": {
+                "extraction_status": "extracted",
+                "value": "negative",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Significant differences in the MDTs were found when the   k  -values of k-means clustering were 3, 5, 8, 13, 14, and 18. Functional connectivity of ASD children showed weak connectivity for a longer time as compared to TD children according to the   T  -values."
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "statistic": {
+            "family": {
+              "extraction_status": "extracted",
+              "value": "t",
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "details": {
+          "details_type": "ConnectivityDetails",
+          "connectivity_method": {
+            "extraction_status": "extracted",
+            "value": "time-varying sliding-window correlation between ICA components",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                  ]
+                }
+              ]
+            }
+          },
+          "inference_target": {
+            "extraction_status": "extracted",
+            "value": "network",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "acquisitions": [
+          "acq-rest-fmri"
+        ],
+        "tasks": [
+          "task-rest"
+        ],
+        "model_estimation": "me-state-comparison",
+        "inference_settings": {
+          "inference_level": {
+            "extraction_status": "extracted",
+            "value": "network",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Two-sample   t  -test was used to compare the MDTs of ASD and TD children."
+                  ]
+                }
+              ]
+            }
+          },
+          "alpha_level": {
+            "extraction_status": "extracted",
+            "value": 0.05,
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "MDTs of some states (marked with stars) in the figure were significantly different when values of k were 3 (  T   = 2.1733,   p   = 0.0330 < 0.05)"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "preprocessing": "prep-rest-fmri",
+        "model_representation_notes": {
+          "extraction_status": "extracted",
+          "value": "Mean dwell time is a parameter derived from the state sequence rather than a measured signal; the schema records the quantity in Measure.source_label and specific_metric and has no slot saying it is derived, which is one of the known limits in extraction-readme.md §5.",
+          "value_source": "generated",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "MDT was the average number of windows that were continuous on the time distribution and classified as the same state, representing the duration of each state."
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "local_id": "analysis-connectivity-increased",
+        "name": {
+          "extraction_status": "extracted",
+          "value": "Recurrently increased connectivity in ASD",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "| 1   | 30, 48             | 10                         | Increase             |"
+                ]
+              }
+            ]
+          }
+        },
+        "definition": {
+          "extraction_status": "extracted",
+          "value": "Connections between independent components whose strength was greater in ASD than TD in at least five of the state comparisons.",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "| 1   | 30, 48             | 10                         | Increase             |"
+                ]
+              }
+            ]
+          }
+        },
+        "prespecification": {
+          "extraction_status": "extracted",
+          "value": "exploratory",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "We hypothesized that ASD could influence time-varying functional connectivity states through affecting distribution of connectivity strength and influence the connectivities related to social function."
+                ]
+              }
+            ]
+          }
+        },
+        "interpretations": {
+          "extraction_status": "extracted",
+          "value": [
+            "Connectivity was recurrently increased in ASD between left cuneus and right opercular inferior frontal gyrus, right superior temporal gyrus and right rolandic operculum, and left middle occipital gyrus and right insula."
+          ],
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "| 1   | 30, 48             | 10                         | Increase             |"
+                ]
+              }
+            ]
+          }
+        },
+        "spatial_scope": {
+          "extraction_status": "extracted",
+          "value": "roi",
+          "value_source": "generated",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "The selected ICs were defined as regions of interest (ROIs) to construct the networks."
+                ]
+              }
+            ]
+          }
+        },
+        "spatial_unit": {
+          "extraction_status": "extracted",
+          "value": "roi",
+          "value_source": "generated",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "The selected ICs were defined as regions of interest (ROIs) to construct the networks."
+                ]
+              }
+            ]
+          }
+        },
+        "regions": [
+          "reg-cuneus-l",
+          "reg-ifgoperc-r",
+          "reg-stg-r",
+          "reg-rol-r",
+          "reg-mog-l",
+          "reg-ins-r"
+        ],
+        "measure": {
+          "family": {
+            "extraction_status": "extracted",
+            "value": "functional_bold",
+            "value_source": "generated",
+            "evidence": {
+              "status": "not_found"
+            }
+          },
+          "type": {
+            "extraction_status": "extracted",
+            "value": "connectivity_strength",
+            "value_source": "generated",
+            "evidence": {
+              "status": "not_found"
+            }
+          },
+          "source_label": {
+            "extraction_status": "extracted",
+            "value": "functional connectivity between independent components",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                  ]
+                }
+              ]
+            }
+          },
+          "specific_metric": {
+            "extraction_status": "extracted",
+            "value": "Pearson correlation in a 22-TR tapered sliding window, taken from the median covariance matrix of each connectivity state",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "groups": [
+          {
+            "group": "grp-asd",
+            "n": {
+              "extraction_status": "extracted",
+              "value": 31,
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "| N                                 | 44             | 31             | -       |"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "group": "grp-td",
+            "n": {
+              "extraction_status": "extracted",
+              "value": 44,
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "| N                                 | 44             | 31             | -       |"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "effect": {
+          "cells": [
+            {
+              "term": "term-group",
+              "level": {
+                "extraction_status": "extracted",
+                "value": "ASD",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 1   | 30, 48             | 10                         | Increase             |"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "direction": {
+                "extraction_status": "extracted",
+                "value": "positive",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 1   | 30, 48             | 10                         | Increase             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "term": "term-group",
+              "level": {
+                "extraction_status": "extracted",
+                "value": "TD",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 1   | 30, 48             | 10                         | Increase             |"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "direction": {
+                "extraction_status": "extracted",
+                "value": "negative",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 1   | 30, 48             | 10                         | Increase             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "statistic": {
+            "family": {
+              "extraction_status": "extracted",
+              "value": "t",
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "details": {
+          "details_type": "ConnectivityDetails",
+          "connectivity_method": {
+            "extraction_status": "extracted",
+            "value": "time-varying sliding-window correlation between ICA components",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                  ]
+                }
+              ]
+            }
+          },
+          "parameter_change": {
+            "extraction_status": "extracted",
+            "value": "increased",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "| 1   | 30, 48             | 10                         | Increase             |"
+                  ]
+                }
+              ]
+            }
+          },
+          "inference_target": {
+            "extraction_status": "extracted",
+            "value": "connectivity_parameter",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "edges": [
+            {
+              "source_region": "reg-cuneus-l",
+              "target_region": "reg-ifgoperc-r",
+              "directionality": {
+                "extraction_status": "extracted",
+                "value": "undirected",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "parameter_sign": {
+                "extraction_status": "extracted",
+                "value": "unstated",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 1   | 30, 48             | 10                         | Increase             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "source_region": "reg-stg-r",
+              "target_region": "reg-rol-r",
+              "directionality": {
+                "extraction_status": "extracted",
+                "value": "undirected",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "parameter_sign": {
+                "extraction_status": "extracted",
+                "value": "unstated",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 1   | 30, 48             | 10                         | Increase             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "source_region": "reg-mog-l",
+              "target_region": "reg-ins-r",
+              "directionality": {
+                "extraction_status": "extracted",
+                "value": "undirected",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "parameter_sign": {
+                "extraction_status": "extracted",
+                "value": "unstated",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 1   | 30, 48             | 10                         | Increase             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "acquisitions": [
+          "acq-rest-fmri"
+        ],
+        "tasks": [
+          "task-rest"
+        ],
+        "model_estimation": "me-state-comparison",
+        "inference_settings": {
+          "inference_level": {
+            "extraction_status": "extracted",
+            "value": "roi",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "voxelwise_threshold_value": {
+            "extraction_status": "extracted",
+            "value": 0.001,
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "voxelwise_threshold_type": {
+            "extraction_status": "extracted",
+            "value": "p",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "multiple_comparison_method": {
+            "extraction_status": "extracted",
+            "value": "none; a recurrence threshold of five or more k-values was used instead",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "preprocessing": "prep-rest-fmri",
+        "tables": [
+          "tbl3"
+        ]
+      },
+      {
+        "local_id": "analysis-connectivity-decreased",
+        "name": {
+          "extraction_status": "extracted",
+          "value": "Recurrently decreased connectivity in ASD",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "| 4   | 52, 78             | 6                          | Decrease             |"
+                ]
+              }
+            ]
+          }
+        },
+        "definition": {
+          "extraction_status": "extracted",
+          "value": "Connections between independent components whose strength was lower in ASD than TD in at least five of the state comparisons.",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "| 4   | 52, 78             | 6                          | Decrease             |"
+                ]
+              }
+            ]
+          }
+        },
+        "prespecification": {
+          "extraction_status": "extracted",
+          "value": "exploratory",
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "We hypothesized that ASD could influence time-varying functional connectivity states through affecting distribution of connectivity strength and influence the connectivities related to social function."
+                ]
+              }
+            ]
+          }
+        },
+        "interpretations": {
+          "extraction_status": "extracted",
+          "value": [
+            "Connectivity was recurrently decreased in ASD, including between the medial superior frontal gyrus and the precuneus/posterior cingulate gyrus -- the default-mode pair the abstract highlights."
+          ],
+          "value_source": "reported",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "| 4   | 52, 78             | 6                          | Decrease             |"
+                ]
+              }
+            ]
+          }
+        },
+        "spatial_scope": {
+          "extraction_status": "extracted",
+          "value": "roi",
+          "value_source": "generated",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "The selected ICs were defined as regions of interest (ROIs) to construct the networks."
+                ]
+              }
+            ]
+          }
+        },
+        "spatial_unit": {
+          "extraction_status": "extracted",
+          "value": "roi",
+          "value_source": "generated",
+          "evidence": {
+            "status": "present",
+            "sets": [
+              {
+                "quotes": [
+                  "The selected ICs were defined as regions of interest (ROIs) to construct the networks."
+                ]
+              }
+            ]
+          }
+        },
+        "regions": [
+          "reg-mfg-r",
+          "reg-itg-r",
+          "reg-orbinf-l",
+          "reg-cal-l",
+          "reg-sfgmed-l",
+          "reg-pcun-pcg",
+          "reg-ffg-r",
+          "reg-mfg-l"
+        ],
+        "measure": {
+          "family": {
+            "extraction_status": "extracted",
+            "value": "functional_bold",
+            "value_source": "generated",
+            "evidence": {
+              "status": "not_found"
+            }
+          },
+          "type": {
+            "extraction_status": "extracted",
+            "value": "connectivity_strength",
+            "value_source": "generated",
+            "evidence": {
+              "status": "not_found"
+            }
+          },
+          "source_label": {
+            "extraction_status": "extracted",
+            "value": "functional connectivity between independent components",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                  ]
+                }
+              ]
+            }
+          },
+          "specific_metric": {
+            "extraction_status": "extracted",
+            "value": "Pearson correlation in a 22-TR tapered sliding window, taken from the median covariance matrix of each connectivity state",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "groups": [
+          {
+            "group": "grp-asd",
+            "n": {
+              "extraction_status": "extracted",
+              "value": 31,
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "| N                                 | 44             | 31             | -       |"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "group": "grp-td",
+            "n": {
+              "extraction_status": "extracted",
+              "value": 44,
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "| N                                 | 44             | 31             | -       |"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "effect": {
+          "cells": [
+            {
+              "term": "term-group",
+              "level": {
+                "extraction_status": "extracted",
+                "value": "ASD",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "direction": {
+                "extraction_status": "extracted",
+                "value": "negative",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "term": "term-group",
+              "level": {
+                "extraction_status": "extracted",
+                "value": "TD",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "direction": {
+                "extraction_status": "extracted",
+                "value": "positive",
+                "value_source": "reported",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "statistic": {
+            "family": {
+              "extraction_status": "extracted",
+              "value": "t",
+              "value_source": "reported",
+              "evidence": {
+                "status": "present",
+                "sets": [
+                  {
+                    "quotes": [
+                      "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "details": {
+          "details_type": "ConnectivityDetails",
+          "connectivity_method": {
+            "extraction_status": "extracted",
+            "value": "time-varying sliding-window correlation between ICA components",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                  ]
+                }
+              ]
+            }
+          },
+          "parameter_change": {
+            "extraction_status": "extracted",
+            "value": "decreased",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "| 4   | 52, 78             | 6                          | Decrease             |"
+                  ]
+                }
+              ]
+            }
+          },
+          "inference_target": {
+            "extraction_status": "extracted",
+            "value": "connectivity_parameter",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "edges": [
+            {
+              "source_region": "reg-mfg-r",
+              "target_region": "reg-itg-r",
+              "directionality": {
+                "extraction_status": "extracted",
+                "value": "undirected",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "parameter_sign": {
+                "extraction_status": "extracted",
+                "value": "unstated",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "source_region": "reg-orbinf-l",
+              "target_region": "reg-cal-l",
+              "directionality": {
+                "extraction_status": "extracted",
+                "value": "undirected",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "parameter_sign": {
+                "extraction_status": "extracted",
+                "value": "unstated",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "source_region": "reg-sfgmed-l",
+              "target_region": "reg-pcun-pcg",
+              "directionality": {
+                "extraction_status": "extracted",
+                "value": "undirected",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "parameter_sign": {
+                "extraction_status": "extracted",
+                "value": "unstated",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "source_region": "reg-ffg-r",
+              "target_region": "reg-mfg-l",
+              "directionality": {
+                "extraction_status": "extracted",
+                "value": "undirected",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "Time-varying functional connectivity was calculated based on segmented time courses in 148 windows created by a tapered window [a rectangle (width = 22 TRs) with a Gaussian (=3 TRs)] sliding in steps of 1 TR."
+                      ]
+                    }
+                  ]
+                }
+              },
+              "parameter_sign": {
+                "extraction_status": "extracted",
+                "value": "unstated",
+                "value_source": "generated",
+                "evidence": {
+                  "status": "present",
+                  "sets": [
+                    {
+                      "quotes": [
+                        "| 4   | 52, 78             | 6                          | Decrease             |"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "acquisitions": [
+          "acq-rest-fmri"
+        ],
+        "tasks": [
+          "task-rest"
+        ],
+        "model_estimation": "me-state-comparison",
+        "inference_settings": {
+          "inference_level": {
+            "extraction_status": "extracted",
+            "value": "roi",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "voxelwise_threshold_value": {
+            "extraction_status": "extracted",
+            "value": 0.001,
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "voxelwise_threshold_type": {
+            "extraction_status": "extracted",
+            "value": "p",
+            "value_source": "generated",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          },
+          "multiple_comparison_method": {
+            "extraction_status": "extracted",
+            "value": "none; a recurrence threshold of five or more k-values was used instead",
+            "value_source": "reported",
+            "evidence": {
+              "status": "present",
+              "sets": [
+                {
+                  "quotes": [
+                    "In each   k  -value, median covariance matrices were identified by Manhattan distance priority and tested with the two-sample   t  -test, with a threshold (  p   < 0.001) to identify connectivities with differences. Times of different connectivity at each state for all   k  -values were aggregated. Connectivity with frequency of occurrence ≥5 times was included in the results."
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "preprocessing": "prep-rest-fmri",
+        "tables": [
+          "tbl3"
+        ]
+      }
+    ]
+  },
+  {
+    "op": "raw",
+    "path": "tables[0].non_analysis_content",
+    "value": {
+      "extraction_status": "extracted",
+      "value": "demographics",
+      "value_source": "generated",
+      "evidence": {
+        "status": "present",
+        "sets": [
+          {
+            "quotes": [
+              "Demographic information of the participants."
+            ]
+          }
+        ]
+      }
+    },
+    "why": "Table 1 is the cohort description -- ages, handedness, FIQ, ADI-R and ADOS scores. Group differences in those were tested, but the table reports the characteristics rather than an imaging effect, so no Analysis names it."
+  },
+  {
+    "op": "raw",
+    "path": "tables[1].non_analysis_content",
+    "value": {
+      "extraction_status": "extracted",
+      "value": "descriptive_statistics",
+      "value_source": "generated",
+      "evidence": {
+        "status": "present",
+        "sets": [
+          {
+            "quotes": [
+              "Percentages for three types of connectivity in all clusters of different k-values with significantly different MDTs."
+            ]
+          }
+        ]
+      }
+    },
+    "why": "Table 2 is percentages of weak, medium and strong connectivity per cluster. The paper reports no test on them -- the accompanying figures 'indicate less means of weak connectivity in the ASD' and that is the whole claim -- so it is descriptive and not an analysis."
+  },
+  {
+    "op": "raw",
+    "path": "tables[3].non_analysis_content",
+    "value": {
+      "extraction_status": "extracted",
+      "value": "component_peaks",
+      "value_source": "generated",
+      "evidence": {
+        "status": "present",
+        "sets": [
+          {
+            "quotes": [
+              "Peak values distribution of the independent component spatial maps."
+            ]
+          }
+        ]
+      }
+    },
+    "why": "This is the table that made the extraction invent an analysis. Its fourteen rows are the peak locations of the group ICA's components, with a spatial-map z rather than a test statistic, so they are where the connectivity analyses' *nodes* are and not the foci of any contrast. Marking it here is what says the absence of an owning analysis was a decision; the coordinates themselves live on each Region's description."
+  }
+]

@@ -1,0 +1,1411 @@
+[
+ {
+  "op": "raw",
+  "path": "analyses[0].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Activations were greater in the visuotactile condition than in the visuomotor condition."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "The activations in the left inferior temporal gyrus, the bilateral postcentral gyrus, and the bilateral rolandic operculum were significantly greater in the visuotactile condition than those in the visuomotor condition."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "interpretations is an ExtractedStringList, so its value is a list holding one string rather than the string. All ten analyses got it wrong the same way and validate_record.py rejects every one -- the collapsed-wrapper family of shape error, and a candidate for the deterministic repairs build_record.py already does."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Activations were greater in the visuomotor condition than in the visuotactile condition."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In contrast, the left central sulcus was more activated in the visuomotor condition than in the visuotactile condition."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Activations were greater in the synchronous condition than in the asynchronous condition."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "We observed greater activations in the left hippocampus and the right thalamus in the synchronous condition than those in the asynchronous condition."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Activations were greater in the asynchronous condition than in the synchronous condition."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "The right triangular part of the inferior frontal gyrus, the left PMv, and the right middle temporal gyrus (MTG) were more activated in the asynchronous condition than in the synchronous condition."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[4].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "The synchronous–asynchronous difference was greater for visuotactile than visuomotor stimulation."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In the visuotactile condition, the difference between synchronous and asynchronous conditions was significantly larger in the left precuneus, the bilateral cerebellum, and the right fusiform gyrus than that in the visuomotor condition."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[5].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "The synchronous–asynchronous difference was greater for visuomotor than visuotactile stimulation."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In the visuomotor condition, the difference between the synchronous and asynchronous conditions was significantly greater in the left inferior parietal lobule than that in the visuotactile condition."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[6].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "The EBA localizer activated the left middle occipital gyrus and right middle temporal gyrus during body-part compared with chair images."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "not_found"
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[7].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Above-chance visuotactile classification was found in the right IPS, right PMv, and right postcentral sulcus."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "not_found"
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[8].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Above-chance visuomotor classification was found in the left central sulcus."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "not_found"
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[9].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Above-chance cross-classification was found in the right PMv, left EBA, and bilateral IPS, demonstrating neural representations invariant to sensory modality."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Third, the analysis revealed significant above-chance classification accuracies in the right PMv, the left EBA, and the bilateral IPS in cross-classification between visuotactile and visuomotor sessions."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error, same analysis list"
+ },
+ {
+  "op": "raw",
+  "path": "tasks[0].response_mode",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "hand_movement",
+    "none"
+   ],
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In the visuomotor sessions, the participants lifted their right index finger at one beep and lowered it at the next beep at the same rate during 18 s"
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Two errors in one field. It held a bare string where ExtractedResponseModeList wants a list -- the same shape error as interpretations, and one validate_record.py does not catch, because its must-be-a-list check only runs for scalar-ranged wrappers and this one ranges on an enum. And the value was wrong: nothing in the paradigm is a button press. The visuomotor condition's response is the participant raising and lowering their own finger, and the visuotactile condition asks for no response at all, which is what the readme means by recording both modes on a task whose conditions differ. The button presses in this paper belong to the ownership questionnaire, which is an Assessment, and to the localizer's one-back task, which is now its own Task."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[0].terms",
+  "value": [
+   {
+    "local_id": "term-modality",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "modality",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We manipulated the type of modalities (i.e., visuotactile vs visuomotor) and the timings of the visual feedback (i.e., synchronous vs asynchronous)"
+        ]
+       }
+      ]
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "categorical",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "levels": [
+     {
+      "level": {
+       "extraction_status": "extracted",
+       "value": "visuotactile",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We manipulated the type of modalities (i.e., visuotactile vs visuomotor) and the timings of the visual feedback (i.e., synchronous vs asynchronous)"
+          ]
+         }
+        ]
+       }
+      },
+      "conditions": [
+       "cond-ts",
+       "cond-ta"
+      ]
+     },
+     {
+      "level": {
+       "extraction_status": "extracted",
+       "value": "visuomotor",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We manipulated the type of modalities (i.e., visuotactile vs visuomotor) and the timings of the visual feedback (i.e., synchronous vs asynchronous)"
+          ]
+         }
+        ]
+       }
+      },
+      "conditions": [
+       "cond-ms",
+       "cond-ma"
+      ]
+     }
+    ],
+    "variation_level": {
+     "extraction_status": "extracted",
+     "value": "within_subject",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We employed a two-by-two within-subject factorial design"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "term-timing",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "timing of visual feedback",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We manipulated the type of modalities (i.e., visuotactile vs visuomotor) and the timings of the visual feedback (i.e., synchronous vs asynchronous)"
+        ]
+       }
+      ]
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "categorical",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "levels": [
+     {
+      "level": {
+       "extraction_status": "extracted",
+       "value": "synchronous",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We manipulated the type of modalities (i.e., visuotactile vs visuomotor) and the timings of the visual feedback (i.e., synchronous vs asynchronous)"
+          ]
+         }
+        ]
+       }
+      },
+      "conditions": [
+       "cond-ts",
+       "cond-ms"
+      ]
+     },
+     {
+      "level": {
+       "extraction_status": "extracted",
+       "value": "asynchronous",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We manipulated the type of modalities (i.e., visuotactile vs visuomotor) and the timings of the visual feedback (i.e., synchronous vs asynchronous)"
+          ]
+         }
+        ]
+       }
+      },
+      "conditions": [
+       "cond-ta",
+       "cond-ma"
+      ]
+     }
+    ],
+    "variation_level": {
+     "extraction_status": "extracted",
+     "value": "within_subject",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We employed a two-by-two within-subject factorial design"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "Two changes. term-condition is gone: it re-declared the same design as a single four-level factor whose levels are the crossing of the two already here, so it was a third column carrying no variance of its own, no cell ever named it, and being in the term list put it in the derived adjustment set of all six univariate contrasts -- each then claiming to control for a factor that is its own two factors. This is the over-application the readme warns about: record levels and sides and leave the redundant column out. But dropping it would have orphaned the four Conditions, which it was the only thing referencing, so the conditions move to the levels that actually span them -- visuotactile is TS and TA, synchronous is TS and MS. That is what FactorLevel.conditions is for, and it is what lets a reader see the 2x2 is a crossing of these four cells."
+ },
+ {
+  "op": "append",
+  "path": "tasks",
+  "why": "analysis-7 is the EBA localizer -- body-part images against chairs, 16 blocks, a one-back detection task -- and it named task-rhi, the rubber-hand paradigm. They are different paradigms in different scans with different conditions, and the localizer's whole purpose is to be independent of the main experiment. Naming the RHI task made the record say the localizer contrast was a contrast of RHI conditions.",
+  "value": {
+   "local_id": "task-eba-localizer",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "EBA functional localizer",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "An independent functional localizer scan was performed for all participants after the visuotactile and visuomotor sessions to determine a ROI of the EBA selectively activated by body parts"
+       ]
+      }
+     ]
+    }
+   },
+   "description": {
+    "extraction_status": "extracted",
+    "value": "An independent localizer scan alternating blocks of headless human body-part images with blocks of chair images, used to define the extrastriate body area.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "An independent functional localizer scan was performed for all participants after the visuotactile and visuomotor sessions to determine a ROI of the EBA selectively activated by body parts"
+       ]
+      }
+     ]
+    }
+   },
+   "conditions": [
+    {
+     "local_id": "cond-body",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "body parts",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+         ]
+        }
+       ]
+      }
+     },
+     "description": {
+      "extraction_status": "extracted",
+      "value": "Blocks of 20 grayscale images of headless human body parts in different postures.",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "local_id": "cond-chairs",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "chairs",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+         ]
+        }
+       ]
+      }
+     },
+     "description": {
+      "extraction_status": "extracted",
+      "value": "Control blocks of 20 grayscale images of chairs.",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "design_type": {
+    "extraction_status": "extracted",
+    "value": "block",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+       ]
+      }
+     ]
+    }
+   },
+   "acquisitions": [
+    "acq-fmri"
+   ],
+   "stimuli": {
+    "extraction_status": "extracted",
+    "value": "Grayscale images of headless human body parts and of chairs, each presented for 300 ms followed by a 450 ms black screen.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Each image was presented for 300 ms, followed by a black screen for 450 ms"
+       ]
+      }
+     ]
+    }
+   },
+   "instructions": {
+    "extraction_status": "extracted",
+    "value": "Press a button with the right index finger on detecting an immediately repeated image.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The participants were asked to press a button with the right index finger when they detected the immediate repetitions"
+       ]
+      }
+     ]
+    }
+   },
+   "response_mode": {
+    "extraction_status": "extracted",
+    "value": [
+     "button_press"
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The participants were asked to press a button with the right index finger when they detected the immediate repetitions"
+       ]
+      }
+     ]
+    }
+   },
+   "presentation_software": {
+    "extraction_status": "extracted",
+    "value": "PsychoPy",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The stimuli presentation was implemented by PsychoPy ( Peirce et al., 2019 )"
+       ]
+      }
+     ]
+    }
+   },
+   "performance_measures": {
+    "extraction_status": "extracted",
+    "value": [
+     "one-back repetition detection accuracy"
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To maintain and monitor attention, the participants performed a one-back repetition detection task during the scan"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "model_estimations",
+  "why": "The localizer contrast was fitted on its own scan with its own design matrix -- 16 body/chair blocks, not the RHI design's 16 trials -- so it is its own ModelEstimation. Sharing model-mass-univariate put the modality and timing factors into the localizer contrast's derived adjustment set, and put the localizer's stimulus factor into every RHI contrast's.",
+  "value": {
+   "local_id": "model-localizer",
+   "model_family": {
+    "extraction_status": "extracted",
+    "value": "glm",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "model_type": {
+    "extraction_status": "extracted",
+    "value": "mass-univariate general linear model on the localizer scan",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+       ]
+      }
+     ]
+    }
+   },
+   "model_settings": {
+    "extraction_status": "extracted",
+    "value": "Sixteen alternating body-part and chair blocks; participant-level contrast images taken to a group one-sample t-test, as for the main sessions.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Contrast images were generated for each participant using a fixed-effects model and were analyzed using a random-effects model of a one-sample   t   test"
+       ]
+      }
+     ]
+    }
+   },
+   "stage": {
+    "extraction_status": "extracted",
+    "value": "group",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "estimator": {
+    "extraction_status": "extracted",
+    "value": "one-sample t test",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Contrast images were generated for each participant using a fixed-effects model and were analyzed using a random-effects model of a one-sample   t   test"
+       ]
+      }
+     ]
+    }
+   },
+   "software": {
+    "extraction_status": "extracted",
+    "value": "SPM12",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Image preprocessing was performed using the SPM12 software"
+       ]
+      }
+     ]
+    }
+   },
+   "terms": [
+    {
+     "local_id": "term-localizer-stimulus",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "localizer stimulus category",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+         ]
+        }
+       ]
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "categorical",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "levels": [
+      {
+       "level": {
+        "extraction_status": "extracted",
+        "value": "body parts",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+           ]
+          }
+         ]
+        }
+       },
+       "conditions": [
+        "cond-body"
+       ]
+      },
+      {
+       "level": {
+        "extraction_status": "extracted",
+        "value": "chairs",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+           ]
+          }
+         ]
+        }
+       },
+       "conditions": [
+        "cond-chairs"
+       ]
+      }
+     ],
+     "variation_level": {
+      "extraction_status": "extracted",
+      "value": "within_subject",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "op": "append",
+  "path": "regions",
+  "why": "The localizer defined a 5 mm sphere in each hemisphere and only the left one was recorded, though the ROI-based MVPA reports both. Same definition_method as its sibling: a functional localizer is what delimited it.",
+  "value": {
+   "local_id": "reg-right-eba",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "right extrastriate body area",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "R middle temporal gyrus (EBA)"
+       ]
+      }
+     ]
+    }
+   },
+   "definition_method": {
+    "extraction_status": "extracted",
+    "value": "functional_localizer",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "we measured a significant EBA activation during the presentation of body part images compared with that elicited by chair images and determined a sphere with a radius of 5 mm centered on MNI coordinates of the group-level analysis"
+       ]
+      }
+     ]
+    }
+   },
+   "region_type": {
+    "extraction_status": "extracted",
+    "value": "coordinate_sphere",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "we measured a significant EBA activation during the presentation of body part images compared with that elicited by chair images and determined a sphere with a radius of 5 mm centered on MNI coordinates of the group-level analysis"
+       ]
+      }
+     ]
+    }
+   },
+   "description": {
+    "extraction_status": "extracted",
+    "value": "A 5 mm-radius sphere centred on MNI [51, -58, 2], the right-hemisphere group-level peak for body parts against chairs at p < 0.05 FWE with an extent threshold of 10 voxels.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "(MNI coordinates: [−48, −70, 8] for the left hemisphere and [51, −58, 2] for the right hemisphere)"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "op": "raw",
+  "path": "analyses[6].tasks",
+  "value": [
+   "task-eba-localizer"
+  ],
+  "why": "the localizer contrast is a contrast of the localizer's conditions"
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].model_estimation",
+  "value": "model-localizer",
+  "why": "and of the localizer scan's own design matrix"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[6].effect.cells",
+  "value": [
+   {
+    "term": "term-localizer-stimulus",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "body parts",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "positive",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The fMRI data analysis of the EBA localizer scan revealed a significant activation of the left middle occipital gyrus and the right MTG when the participants watched body parts pictures compared with the activity elicited by chair images"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term-localizer-stimulus",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "chairs",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A total of 16 blocks were performed, which consisted of 8 body blocks and 8 control blocks. A body block consisted of 20 images of headless human body parts in different postures, which were alternated with a control block consisting of 20 images of chairs"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "negative",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "when the participants watched body parts pictures compared with the activity elicited by chair images"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The cells named term-condition with levels 'body parts' and 'chairs', which that term does not declare -- invariant 3 joins a cell to a level on the string, so neither resolved. They now name the localizer term that does declare them."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[6].defines_regions",
+  "value": [
+   "reg-left-eba",
+   "reg-right-eba"
+  ],
+  "why": "the localizer defined a sphere in each hemisphere, and this is the analysis both came from"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[7].effect.cells",
+  "value": [
+   {
+    "term": "term-mvpa-timing",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "synchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term-mvpa-timing",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "asynchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The three searchlight analyses each signed one class positive and the other negative, which asserts a directional contrast between synchronous and asynchronous that no decoding analysis makes. What the one-sample t-test asks is whether accuracy exceeds chance; the classifier does not report which class a region prefers, and the sign of an SVM weight is not a direction of an effect. This is the readme's 'tested undirectionally' row: the levels were compared and no sign was reported, so every level takes `unstated`. Not `not_applicable` -- neither class sat on both sides of the comparison, they are the two sides of it. The cells still have to be there: omitting them would drop the decoded factor into the derived adjustment set and say the analysis controlled for the thing it decoded. Reading signs then derives `omnibus` for all three, which is the honest kind for an above-chance accuracy map."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[8].effect.cells",
+  "value": [
+   {
+    "term": "term-mvpa-timing",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "synchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term-mvpa-timing",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "asynchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "same, for the visuomotor classification"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[9].effect.cells",
+  "value": [
+   {
+    "term": "term-mvpa-timing",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "synchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term-mvpa-timing",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "asynchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "same, for the cross classification"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[7].details.classes",
+  "value": [
+   {
+    "label": {
+     "extraction_status": "extracted",
+     "value": "synchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "condition": "cond-ts"
+   },
+   {
+    "label": {
+     "extraction_status": "extracted",
+     "value": "asynchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "condition": "cond-ta"
+   }
+  ],
+  "why": "DecodingDetails.classes was empty on all three decoding analyses, and it is the slot the schema provides for exactly this -- 'the classes discriminated', explicitly non-directional. With the cells now unsigned it is the only place that says what was told apart. The cross-classification's classes carry a label and no condition, because each class there spans one condition per modality and the slot holds one."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[8].details.classes",
+  "value": [
+   {
+    "label": {
+     "extraction_status": "extracted",
+     "value": "synchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "condition": "cond-ms"
+   },
+   {
+    "label": {
+     "extraction_status": "extracted",
+     "value": "asynchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    },
+    "condition": "cond-ma"
+   }
+  ],
+  "why": "same slot, same analysis family; this one's classes are the visuomotor conditions"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[9].details.classes",
+  "value": [
+   {
+    "label": {
+     "extraction_status": "extracted",
+     "value": "synchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "label": {
+     "extraction_status": "extracted",
+     "value": "asynchronous",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "same slot, same analysis family; this one's classes are the pooled conditions"
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].details.performance_metrics[0].reference_value",
+  "value": 50.0,
+  "quote": "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)",
+  "value_source": "reported",
+  "why": "Chance was recorded as 0.5 while the paper reports accuracy as a percentage -- 54.12%, 'chance (50%)', 'chance-level (50%)'. PerformanceMetric.value and .reference_value are kept in the source's own scale rather than converted, so a reference of 0.5 beside accuracies in the fifties reads as a metric that beat its reference a hundredfold."
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].details.performance_metrics[0].reference_value",
+  "value": 50.0,
+  "quote": "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)",
+  "value_source": "reported",
+  "why": "same scale error"
+ },
+ {
+  "op": "set",
+  "path": "analyses[9].details.performance_metrics[0].reference_value",
+  "value": 50.0,
+  "quote": "A one-sample   t   test was used to determine whether the observed decoding accuracy was significantly higher than chance (50%) with intersubject difference treated as a random factor (df = 24)",
+  "value_source": "reported",
+  "why": "same scale error"
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].inference_settings.voxelwise_threshold_value",
+  "value": 0.05,
+  "quote": "Activation was reported with a threshold of   p   <     0.05 corrected for FWE at the voxel-level with an extent threshold of 10 voxels",
+  "why": "The three FWE-corrected analyses recorded the method and the extent but not the threshold itself, so the record says 'FWE corrected' without saying at what alpha. The uncorrected analyses beside them do carry their 0.001."
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].inference_settings.voxelwise_threshold_type",
+  "value": "p",
+  "quote": "Activation was reported with a threshold of   p   <     0.05 corrected for FWE at the voxel-level with an extent threshold of 10 voxels",
+  "value_source": "generated",
+  "why": "the threshold is a p-value"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].inference_settings.voxelwise_threshold_value",
+  "value": 0.05,
+  "quote": "Activation was reported with a threshold of   p   <     0.05 corrected for FWE at the voxel-level with an extent threshold of 10 voxels",
+  "why": "same omission"
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].inference_settings.voxelwise_threshold_type",
+  "value": "p",
+  "quote": "Activation was reported with a threshold of   p   <     0.05 corrected for FWE at the voxel-level with an extent threshold of 10 voxels",
+  "value_source": "generated",
+  "why": "the threshold is a p-value"
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].inference_settings.voxelwise_threshold_value",
+  "value": 0.05,
+  "quote": "Activation was reported with a threshold of   p   <     0.05 corrected for FWE at the voxel-level with an extent threshold of 10 voxels",
+  "why": "same omission"
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].inference_settings.voxelwise_threshold_type",
+  "value": "p",
+  "quote": "Activation was reported with a threshold of   p   <     0.05 corrected for FWE at the voxel-level with an extent threshold of 10 voxels",
+  "value_source": "generated",
+  "why": "the threshold is a p-value"
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].inference_settings.inference_level",
+  "value": "cluster",
+  "quote": "We used an uncorrected threshold of   p   <     0.001 at the voxel-level and a threshold of   p   <     0.05 FWE corrected at the cluster-level for each type of classification analysis",
+  "why": "The searchlight maps are corrected at the cluster level, so inference is made on clusters and the 0.001 is what forms them. inference_level said voxel."
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].inference_settings.clusterwise_threshold_value",
+  "value": 0.05,
+  "quote": "a threshold of   p   <     0.05 FWE corrected at the cluster-level for each type of classification analysis",
+  "why": "the cluster-level threshold, which had no value recorded"
+ },
+ {
+  "op": "set",
+  "path": "analyses[7].inference_settings.correction_scope",
+  "value": "whole brain, grey matter only",
+  "quote": "The searchlight moved over the gray matter of the whole brain",
+  "value_source": "generated",
+  "why": "correction_scope held 'cluster-level', which is a level and not a domain -- the slot is the region correction ran over. The searchlight swept grey matter across the whole brain, and that is the search volume the FWE correction covers."
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].inference_settings.inference_level",
+  "value": "cluster",
+  "quote": "We used an uncorrected threshold of   p   <     0.001 at the voxel-level and a threshold of   p   <     0.05 FWE corrected at the cluster-level for each type of classification analysis",
+  "why": "same two-stage threshold"
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].inference_settings.clusterwise_threshold_value",
+  "value": 0.05,
+  "quote": "a threshold of   p   <     0.05 FWE corrected at the cluster-level for each type of classification analysis",
+  "why": "the cluster-level threshold, which had no value recorded"
+ },
+ {
+  "op": "set",
+  "path": "analyses[8].inference_settings.correction_scope",
+  "value": "whole brain, grey matter only",
+  "quote": "The searchlight moved over the gray matter of the whole brain",
+  "value_source": "generated",
+  "why": "same confusion of level for scope"
+ },
+ {
+  "op": "set",
+  "path": "analyses[9].inference_settings.inference_level",
+  "value": "cluster",
+  "quote": "We used an uncorrected threshold of   p   <     0.001 at the voxel-level and a threshold of   p   <     0.05 FWE corrected at the cluster-level for each type of classification analysis",
+  "why": "same two-stage threshold"
+ },
+ {
+  "op": "set",
+  "path": "analyses[9].inference_settings.clusterwise_threshold_value",
+  "value": 0.05,
+  "quote": "a threshold of   p   <     0.05 FWE corrected at the cluster-level for each type of classification analysis",
+  "why": "the cluster-level threshold, which had no value recorded"
+ },
+ {
+  "op": "set",
+  "path": "analyses[9].inference_settings.correction_scope",
+  "value": "whole brain, grey matter only",
+  "quote": "The searchlight moved over the gray matter of the whole brain",
+  "value_source": "generated",
+  "why": "same confusion of level for scope"
+ }
+]

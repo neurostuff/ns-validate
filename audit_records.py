@@ -112,8 +112,9 @@ def audit(paper: str) -> list[str]:
                              f"{entry.get('group')}, which has only {size}")
 
     # 5. Thresholding described in the paper but absent from the record.
+    schemes = {s.get("local_id"): s for s in record.get("inference_settings") or []}
     for index, analysis in enumerate(record.get("analyses") or []):
-        settings = analysis.get("inference_settings") or {}
+        settings = schemes.get(analysis.get("inference_settings")) or {}
         filled = sum(1 for v in settings.values() if value(v) is not None)
         if filled <= 1 and re.search(r"FWE|FDR|cluster|permutation|TFCE", text, re.I):
             found.append(f"analyses[{index}].inference_settings almost empty "
@@ -139,11 +140,12 @@ def audit(paper: str) -> list[str]:
 
     # 9. A contrast that cannot say which way it went. Cell.direction is where the sign
     #    of an effect lives and the only place it lives, so an effect whose every cell
-    #    is unstated records that something differed and not what.
+    #    is unsigned records that something differed and not what. All three unsigned
+    #    values count: they differ in why there is no sign, not in whether there is one.
     for index, analysis in enumerate(record.get("analyses") or []):
         cells = (analysis.get("effect") or {}).get("cells") or []
         directions = {value(c.get("direction")) for c in cells}
-        if len(cells) > 1 and directions <= {"unstated", "not_applicable", None}:
+        if len(cells) > 1 and directions <= {"unstated", "undirected", "held", None}:
             found.append(f"analyses[{index}] has {len(cells)} cells and no signed "
                          "direction on any of them")
 

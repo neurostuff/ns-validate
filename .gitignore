@@ -20,6 +20,11 @@ backup/
 # See deploy/RUNBOOK.md for how to populate it.
 data
 
+# Built by `viewer.py`: one paper's text and record inlined into a shareable file.
+# The template it is built from is source; the build is not.
+viewer/*.html
+!viewer/template.html
+
 # A reference checkout of Label Studio, for `ls.py lint`'s schema layer and the
 # theming test. Optional -- both skip without it.
 label-studio

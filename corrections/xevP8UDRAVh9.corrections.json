@@ -1,0 +1,2486 @@
+[
+ {
+  "op": "raw",
+  "path": "hypothesis",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "we expected a direct relationship between perfusion and GM within the areas with the most marked hypoperfusion during the acute effects of heroin",
+    "We hypothesized that, within the medial frontal and the temporal cortex, low perfusion should correlates with low GM volume"
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "On the basis of our previous findings ( 17 ), we expected a direct relationship between perfusion and GM within the areas with the most marked hypoperfusion during the acute effects of heroin."
+      ]
+     },
+     {
+      "quotes": [
+       "We hypothesized that, within the medial frontal and the temporal cortex, low perfusion should correlates with low GM volume."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "New slot. The closing paragraph of the Introduction states two predictions in the form the slot wants, and each is independently a prediction, so each takes its own evidence set. The abstract's \"It was assumed that heroin-associated perfusion is manifested in short-term effects\" is a modelling assumption about what the two conditions index, not a prediction about what the analysis would find, and is left out."
+ },
+ {
+  "op": "raw",
+  "path": "devices",
+  "value": [
+   {
+    "local_id": "dev_verio",
+    "manufacturer": {
+     "extraction_status": "extracted",
+     "value": "Siemens Healthcare",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Scanning was performed on a 3T MRI scanner (Magnetom Verio, Siemens Healthcare, Germany)"
+        ]
+       }
+      ]
+     }
+    },
+    "model": {
+     "extraction_status": "extracted",
+     "value": "Magnetom Verio",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Scanning was performed on a 3T MRI scanner (Magnetom Verio, Siemens Healthcare, Germany)"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "Acquisition.instrument was an inlined object and is now Acquisition.device, a reference into this list. One record, because the paper names one machine and both sequences were run on it: two records would assert a second scanner the study never used."
+ },
+ {
+  "op": "delete",
+  "path": "acquisitions[0].instrument",
+  "why": "Replaced by the `device` reference below; the manufacturer and model it held are now on dev_verio."
+ },
+ {
+  "op": "raw",
+  "path": "acquisitions[0].device",
+  "value": "dev_verio",
+  "why": "The one scanner both sequences were run on."
+ },
+ {
+  "op": "delete",
+  "path": "acquisitions[1].instrument",
+  "why": "Replaced by the `device` reference below; the manufacturer and model it held are now on dev_verio."
+ },
+ {
+  "op": "raw",
+  "path": "acquisitions[1].device",
+  "value": "dev_verio",
+  "why": "The one scanner both sequences were run on."
+ },
+ {
+  "op": "raw",
+  "path": "acquisitions[0].modality",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "sMRI",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "using a 3D T1-weighted sequence (MPRAGE) for high resolution anatomical data"
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Value stands. The reviewer marked the evidence wrong and kept the MPRAGE clause, which is the sentence that makes this structural rather than functional."
+ },
+ {
+  "op": "raw",
+  "path": "acquisitions[1].modality",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "fMRI",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "and an ASL sequence ( 24 ) for quantification of CBF (perfusion)"
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Value stands, and it answers the reviewer's question: the Modality vocabulary's `fMRI` is defined as \"Functional MRI, whether BOLD, ASL perfusion, or cerebral blood volume weighted\", so ASL is not a separate modality here. It had no evidence at all; the reviewer's span is the sentence naming the sequence, and value_source is `generated` because the paper says ASL and the vocabulary says fMRI."
+ },
+ {
+  "op": "raw",
+  "path": "measures",
+  "value": [
+   {
+    "local_id": "measure_gm_perfusion_correlation",
+    "family": {
+     "extraction_status": "extracted",
+     "value": "perfusion",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Cerebral blood flow (perfusion maps) was calculated by in-house software from ASL DICOM data."
+        ]
+       }
+      ]
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "cerebral_blood_flow",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Cerebral blood flow (perfusion maps) was calculated by in-house software from ASL DICOM data."
+        ]
+       },
+       {
+        "quotes": [
+         "The resulting perfusion maps were expressed in the unit ml/100 g/min."
+        ]
+       }
+      ]
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "gray matter volume and perfusion",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "We correlated each perfusion condition (heroin and placebo) separately with a VBM sample that was identical for the two treatment conditions."
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "Pearson r correlation between cerebral blood flow and gray matter volume",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+        ]
+       },
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       }
+      ]
+     }
+    },
+    "unit": {
+     "extraction_status": "extracted",
+     "value": "ml/100 g/min",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The resulting perfusion maps were expressed in the unit ml/100 g/min."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "measure_gray_matter_volume",
+    "family": {
+     "extraction_status": "extracted",
+     "value": "structural_morphometry",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Voxel-Based Morphometry Structural data (MPRAGE) were preprocessed with VBM implemented in SPM8."
+        ]
+       }
+      ]
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "gray_matter_volume",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The segmented tissue maps of GM were modulated with the Jacobian determinants from the spatial normalization to correct for volume changes."
+        ]
+       }
+      ]
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "gray matter (GM) volume",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The segmented tissue maps of GM were modulated with the Jacobian determinants from the spatial normalization to correct for volume changes."
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "modulated gray matter volume from DARTEL-normalized voxel-based morphometry",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The segmented tissue maps of GM were modulated with the Jacobian determinants from the spatial normalization to correct for volume changes."
+        ]
+       }
+      ]
+     }
+    },
+    "unit": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    }
+   }
+  ],
+  "why": "Analysis.measure was an inlined object on each analysis and is now a reference into this list. Two records: the four BPM analyses all correlate the same two quantities under the same metric and unit, so they share one, and the VBM paired t test added below measures grey matter volume itself. The reviewer's evidence fix on `type` -- the sentence where the CBF maps are actually calculated, rather than the Introduction's citation of someone else's perfusion finding -- is applied once here instead of four times."
+ },
+ {
+  "op": "raw",
+  "path": "inference_settings",
+  "value": [
+   {
+    "local_id": "inference_bpm",
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "cluster",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Cluster-level inference was performed using a homologous correlation field ( 30 ) and a cluster-forming threshold of   p   < 0.01."
+        ]
+       }
+      ]
+     }
+    },
+    "voxelwise_threshold_value": {
+     "extraction_status": "extracted",
+     "value": 0.01,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Cluster-level inference was performed using a homologous correlation field ( 30 ) and a cluster-forming threshold of   p   < 0.01."
+        ]
+       }
+      ]
+     }
+    },
+    "voxelwise_threshold_type": {
+     "extraction_status": "extracted",
+     "value": "p",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Cluster-level inference was performed using a homologous correlation field ( 30 ) and a cluster-forming threshold of   p   < 0.01."
+        ]
+       }
+      ]
+     }
+    },
+    "cluster_forming_threshold_value": {
+     "extraction_status": "extracted",
+     "value": 0.01,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Cluster-level inference was performed using a homologous correlation field ( 30 ) and a cluster-forming threshold of   p   < 0.01."
+        ]
+       }
+      ]
+     }
+    },
+    "cluster_extent_threshold": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "clusterwise_threshold_value": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Significant clusters were corrected for multiple comparisons with a FWE of   p   < 0.05 ( 29 )."
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "FWE",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Significant clusters were corrected for multiple comparisons with a FWE of   p   < 0.05 ( 29 )."
+        ]
+       }
+      ]
+     }
+    },
+    "correction_scope": {
+     "extraction_status": "extracted",
+     "value": "explicit frontal and temporal lobe mask",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In order to restrict our analyses to fronto-temporal regions, that we had found to be hypoperfused during heroin ( 17 ), we used an explicit mask of the frontal and temporal lobe by WFU PickAtlas ."
+        ]
+       }
+      ]
+     }
+    },
+    "search_volume": {
+     "extraction_status": "extracted",
+     "value": "explicit mask of the frontal and temporal lobe",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "we used an explicit mask of the frontal and temporal lobe by WFU PickAtlas ."
+        ]
+       }
+      ]
+     }
+    },
+    "neighborhood_definition": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "tfce_used": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "tfce_parameters": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "permutation_count": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Significant clusters were corrected for multiple comparisons with a FWE of   p   < 0.05 ( 29 )."
+        ]
+       }
+      ]
+     }
+    },
+    "number_of_tests": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    }
+   },
+   {
+    "local_id": "inference_vbm",
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "cluster",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Statistical significance was assessed at cluster-level, using non-stationary random field theory ( 28 )."
+        ]
+       }
+      ]
+     }
+    },
+    "voxelwise_threshold_value": {
+     "extraction_status": "extracted",
+     "value": 0.01,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The first step of this cluster-level inference strategy consisted of identifying spatially contiguous voxels at a threshold of   p   < 0.01, without correction (cluster-forming threshold) ( 29 )."
+        ]
+       }
+      ]
+     }
+    },
+    "voxelwise_threshold_type": {
+     "extraction_status": "extracted",
+     "value": "p",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The first step of this cluster-level inference strategy consisted of identifying spatially contiguous voxels at a threshold of   p   < 0.01, without correction (cluster-forming threshold) ( 29 )."
+        ]
+       }
+      ]
+     }
+    },
+    "cluster_forming_threshold_value": {
+     "extraction_status": "extracted",
+     "value": 0.01,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The first step of this cluster-level inference strategy consisted of identifying spatially contiguous voxels at a threshold of   p   < 0.01, without correction (cluster-forming threshold) ( 29 )."
+        ]
+       }
+      ]
+     }
+    },
+    "cluster_extent_threshold": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "clusterwise_threshold_value": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Finally, a family-wise error (FWE) corrected cluster-extent threshold of   p   < 0.05 was defined in order to infer statistical significance."
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "FWE",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Finally, a family-wise error (FWE) corrected cluster-extent threshold of   p   < 0.05 was defined in order to infer statistical significance."
+        ]
+       }
+      ]
+     }
+    },
+    "correction_scope": {
+     "extraction_status": "extracted",
+     "value": "whole brain",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Between condition differences were assessed by a voxel-wise whole-brain analysis using a general linear model (GLM)."
+        ]
+       }
+      ]
+     }
+    },
+    "search_volume": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "neighborhood_definition": {
+     "extraction_status": "extracted",
+     "value": "non-stationary random field theory",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Statistical significance was assessed at cluster-level, using non-stationary random field theory ( 28 )."
+        ]
+       }
+      ]
+     }
+    },
+    "tfce_used": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "tfce_parameters": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "permutation_count": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Finally, a family-wise error (FWE) corrected cluster-extent threshold of   p   < 0.05 was defined in order to infer statistical significance."
+        ]
+       }
+      ]
+     }
+    },
+    "number_of_tests": {
+     "extraction_status": "not_reported",
+     "evidence": {
+      "status": "not_applicable"
+     }
+    }
+   }
+  ],
+  "why": "Analysis.inference_settings was inlined on each analysis and is now a reference into this list. Two records, because the paper states two schemes: the BPM correlations are corrected inside an explicit fronto-temporal mask, the VBM paired t test over the whole brain with non-stationary random field theory. The reviewer's fixes are folded in -- the cluster-forming threshold is also the voxelwise threshold, its type is p, and the FWE sentence is the evidence for both the clusterwise threshold and alpha, which had none."
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].name",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "heroin-dependent outpatients",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. The reviewer replaced the abstract's bare word with the Methods sentence that actually names the cohort."
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].consented_count",
+  "value": {
+   "extraction_status": "extracted",
+   "value": 14,
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "After receiving a written and oral description of the study aims, all participants gave their written informed consent before inclusion.",
+       "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "The paper states that every participant consented before inclusion and that fourteen were included, so the consented count is recoverable even though no sentence prints it as a number. Both quotes are needed to reach it, so they are one set rather than two."
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].acquired_count",
+  "value": {
+   "extraction_status": "extracted",
+   "value": 14,
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+      ]
+     },
+     {
+      "quotes": [
+       "and   the mean perfusion and mean VBM values over the patient's group, respectively (  n   = 14)."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Had none; the Methods sentence stating fourteen out-patients is the warrant, and the BPM section's n = 14 confirms all fourteen reached analysis."
+ },
+ {
+  "op": "status",
+  "path": "groups[0].diagnostic_system",
+  "value": "not_reported",
+  "why": "DSM-IV occurs exactly once in the paper, inside the title \"Structured Clinical Interview for DSM-IV Axis II Disorders\", which is also the span the record cited. That names the system the personality-disorder screen codes to, not the one heroin dependence was diagnosed under. The paper never states the latter."
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].diagnostic_instrument",
+  "value": [],
+  "why": "The slot is now a reference into `assessments` rather than a list of strings, and it takes no entry. The SCID-II is the only instrument the paper names, and the sentence naming it says it was conducted \"to assess the diagnosis of comorbid personality disorders\" -- a comorbidity the group is not defined by, and one the exclusion criteria then screened out. Nothing established heroin dependence by assessment: this cohort is defined by enrollment, current heroin-maintained treatment for at least six months. The SCID-II keeps its entry in `assessments`, where having been administered is what is recorded."
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].medications",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "heroin"
+   ],
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Patients received their regular morning dose of heroin, corresponding to half of their daily individual dose."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. The reviewer removed the abstract's bare \"heroin\" and put the sentence that says the cohort was medicated with it."
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].is_healthy",
+  "value": {
+   "extraction_status": "extracted",
+   "value": false,
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Heroin dependence is associated with chronic exposure to heroin and is characterized by compulsive drug use despite negative consequences, including social drift (downward social mobility)"
+      ]
+     },
+     {
+      "quotes": [
+       "The exclusion criteria were a positive alcohol breathalyzer test, or an additional physical disease or psychiatric disorder other than substance dependencies."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Had none; the Introduction's characterization of heroin dependence is the reviewer's warrant, and the exclusion criteria confirm the cohort is a clinical one."
+ },
+ {
+  "op": "raw",
+  "path": "assessments[0].description",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "Clinical interview conducted by experienced psychiatrists to assess the diagnosis of comorbid personality disorders; not the instrument that established heroin dependence, which was an entry condition of the treatment programme.",
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Clinically experienced psychiatrists conducted the Structured Clinical Interview for DSM-IV Axis II Disorders (SCID-II) ( 22 ) to assess the diagnosis of comorbid personality disorders."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "The slot now has to carry the purpose the source gives for administering the instrument, because that purpose is what decides whether a group may name it as `diagnostic_instrument`. Here it is the whole point: the SCID-II screened a comorbidity, so no group names it."
+ },
+ {
+  "op": "raw",
+  "path": "assessments[0].assessment_type",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "diagnostic interview",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Clinically experienced psychiatrists conducted the Structured Clinical Interview for DSM-IV Axis II Disorders (SCID-II) ( 22 ) to assess the diagnosis of comorbid personality disorders."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "`diagnostic interview` is now a named example in the slot's vocabulary and is the more exact of the two wordings."
+ },
+ {
+  "op": "raw",
+  "path": "design.arms[0].name",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "heroin",
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "We correlated each perfusion condition (heroin and placebo) separately with a VBM sample that was identical for the two treatment conditions."
+      ]
+     },
+     {
+      "quotes": [
+       "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. The reviewer removed the abstract's bare \"heroin\" -- a word the paper uses hundreds of times -- for the two sentences that name heroin as one of the two administered conditions."
+ },
+ {
+  "op": "raw",
+  "path": "design.arms[0].arm_kind",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "pharmacological",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In a cross-over, double-blind design, placebo (5 ml saline), and half of the daily heroin dose (mean = 176 ± 89.1 mg) were administered intravenously over a period of 30 s by a study nurse 20 min before the scanning session started."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Had none; the drug-administration sentence is what makes this pharmacological."
+ },
+ {
+  "op": "raw",
+  "path": "design.arms[0].agent",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "heroin",
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In a cross-over, double-blind design, placebo (5 ml saline), and half of the daily heroin dose (mean = 176 ± 89.1 mg) were administered intravenously over a period of 30 s by a study nurse 20 min before the scanning session started."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Had none."
+ },
+ {
+  "op": "raw",
+  "path": "design.arms[1].description",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "Five milliliters of saline placebo were administered intravenously over 30 seconds 20 minutes before scanning.",
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In a cross-over, double-blind design, placebo (5 ml saline), and half of the daily heroin dose (mean = 176 ± 89.1 mg) were administered intravenously over a period of 30 s by a study nurse 20 min before the scanning session started."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Had none; the same sentence gives the placebo its dose, route and timing."
+ },
+ {
+  "op": "raw",
+  "path": "design.timepoints[0].name",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "first scanning session",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Each patient was scanned twice, with a short interval between scans (mean 8.4 ± 3.3 days)."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Had none; the sentence establishing that there were two scanning sessions is what warrants naming a first one."
+ },
+ {
+  "op": "raw",
+  "path": "design.timepoints[0].relation_to_intervention",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "single_occasion",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In a cross-over, double-blind design, placebo (5 ml saline), and half of the daily heroin dose (mean = 176 ± 89.1 mg) were administered intravenously over a period of 30 s by a study nurse 20 min before the scanning session started."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Had none. Each session is a single occasion relative to its own injection -- the drug was given 20 minutes before the scan -- which the drug-administration paragraph states."
+ },
+ {
+  "op": "raw",
+  "path": "design.timepoints[1].name",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "second scanning session",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Each patient was scanned twice, with a short interval between scans (mean 8.4 ± 3.3 days)."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only, for the same reason as timepoint 1."
+ },
+ {
+  "op": "raw",
+  "path": "design.timepoints[1].relation_to_intervention",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "single_occasion",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In a cross-over, double-blind design, placebo (5 ml saline), and half of the daily heroin dose (mean = 176 ± 89.1 mg) were administered intravenously over a period of 30 s by a study nurse 20 min before the scanning session started."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only, for the same reason as timepoint 1."
+ },
+ {
+  "op": "status",
+  "path": "design.allocation",
+  "value": "not_reported",
+  "why": "The free text restated `assignment_structure: crossover` rather than naming an allocation, and the paper never says how the heroin-first and placebo-first sequences were assigned. A value the article does not report is `extraction_status: not_reported`, whatever the enum's own `unstated` member would also allow -- one encoding of silence, so a query for it finds every case rather than half of them."
+ },
+ {
+  "op": "delete",
+  "path": "tasks",
+  "why": "Reviewer verdict `instance_spurious` on the Task inventory, and `should_be_not_reported` on eight of its fields: \"drug perfusion is a part of the intervention, not a task\". The paper describes no paradigm -- participants were injected and scanned -- and the intervention is already recorded as two Arms. The Conditions inlined here go with it; FactorLevel.arms carries what FactorLevel.conditions was carrying, so nothing queryable is lost."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[0].terms[0].levels[0].conditions",
+  "why": "The Conditions these named were inlined in the deleted Task, so the reference would dangle. The `arms` entry on the same level names the same manipulation."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[0].terms[0].levels[1].conditions",
+  "why": "The Conditions these named were inlined in the deleted Task, so the reference would dangle. The `arms` entry on the same level names the same manipulation."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[1].terms[0].levels[0].conditions",
+  "why": "The Conditions these named were inlined in the deleted Task, so the reference would dangle. The `arms` entry on the same level names the same manipulation."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[1].terms[0].levels[1].conditions",
+  "why": "The Conditions these named were inlined in the deleted Task, so the reference would dangle. The `arms` entry on the same level names the same manipulation."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[0].preprocessing",
+  "value": [
+   "preproc_vbm"
+  ],
+  "why": "Preprocessing moved from Analysis to ModelEstimation. The VBM paired t test was fitted to the DARTEL-normalized, modulated, 8 mm-smoothed grey matter maps and nothing else."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[0].spatial_unit",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "voxel",
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Between condition differences were assessed by a voxel-wise whole-brain analysis using a general linear model (GLM)."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "spatial_unit moved from Analysis to ModelEstimation, and the GLM is stated to be voxel-wise."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[1].preprocessing",
+  "value": [
+   "preproc_asl",
+   "preproc_vbm"
+  ],
+  "why": "Both pipelines, which is the reviewer's note -- \"since the analyses were a correlation between asl perfusion and vbm, both preprocessings were used for each analysis\". The slot was single-valued and could not say it; it is multivalued as of this change."
+ },
+ {
+  "op": "raw",
+  "path": "preprocessings[0].software",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "in-house software",
+    "MedINRIA",
+    "SPM8",
+    "MATLAB"
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Cerebral blood flow (perfusion maps) was calculated by in-house software from ASL DICOM data."
+      ]
+     },
+     {
+      "quotes": [
+       "Conversion from the Metafile (MHD) to the NIFTI format was performed with MedINRIA Software ."
+      ]
+     },
+     {
+      "quotes": [
+       "Further preprocessing was conducted by Statistical Parametric Mapping (SPM8 ), running under the MATLAB environment."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. Four packages were listed against one sentence naming one of them; the reviewer added the sentences naming the other two. Each is independently sufficient for the entry it supports, so each is its own set."
+ },
+ {
+  "op": "raw",
+  "path": "preprocessings[1].software",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "VBM",
+    "SPM8",
+    "DARTEL"
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Voxel-Based Morphometry Structural data (MPRAGE) were preprocessed with VBM implemented in SPM8."
+      ]
+     },
+     {
+      "quotes": [
+       "MPRAGE images were non-rigidly normalized to a population-based average using diffeomorphic anatomical registration through exponentiated lie algebra (DARTEL) ( 27 )."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only, and the reviewer's note that this \"could have more sentences to support the evidence of using the other software\": the DARTEL sentence is the warrant for DARTEL, the VBM sentence for VBM and SPM8."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[0].roi_definition",
+  "why": "The slot no longer exists on Analysis; a whole-brain analysis says it restricted inference to nothing by leaving `regions` empty, which it already does."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[0].roi_labels",
+  "why": "Removed with roi_definition; Region records carry labels now."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[0].preprocessing",
+  "why": "Moved to ModelEstimation, where both pipelines are now recorded."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].measure",
+  "value": "measure_gm_perfusion_correlation",
+  "why": "Now a reference. All four BPM analyses correlate the same two quantities with the same metric and unit, so they share one record."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].inference_settings",
+  "value": "inference_bpm",
+  "why": "Now a reference. The paper states one correction scheme for the BPM analyses and applies it to all four."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].tasks",
+  "value": [],
+  "why": "Emptied with the Task. The reviewer's relationship grid left this row blank: \"drug perfusion should not be a task\". A morphometry-and-perfusion correlation has no paradigm and is linked through `acquisitions`."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].assessments",
+  "value": [],
+  "why": "Reviewer's relationship grid: \"the assessment was not used in any analysis, it was about exclusion criteria\"."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].effect.cells",
+  "value": [
+   {
+    "term": "term_perfusion_condition",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "placebo-associated perfusion",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       },
+       {
+        "quotes": [
+         "We correlated each perfusion condition (heroin and placebo) separately with a VBM sample that was identical for the two treatment conditions."
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "held",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term_gray_matter_volume",
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "positive",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Biological Parametric Mapping analysis integrating GM and perfusion data after the placebo treatment revealed a significant positive correlation between perfusion and GM volume in frontal areas on both hemispheres including the precentral gyrus, the inferior, middle and superior frontal gyrus, the frontal pole, and the right paracingulate cortex, including parts of the ACC (Table  1  and Figure  2 , upper panel)."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The reviewer's direction grid. The sign belongs to the grey-matter slope, not to the condition: this is a correlation taken *within* one perfusion condition, so that condition's level sits on both sides at once and is `held`, the other condition is weighted out and takes no cell at all, and the continuous term carries the positive coefficient. The old single cell put the sign on the condition and named a level -- 'placebo', 'heroin' -- that matched no declared FactorLevel, so the join to the arm broke on the string."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].coordinate_space",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "MNI",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "MNI coordinates of cluster maxima (x, y, z)"
+      ]
+     },
+     {
+      "quotes": [
+       "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Value stands as MNI, against the reviewer's fix of Talairach. Both tables' own column heading reads \"MNI coordinates of cluster maxima (x, y, z)\" and stage 1 parsed all 36 foci as MNI; the Talairach conversion the reviewer cited is stated for labelling the clusters, not for reporting them. Recording Talairach would move every focus by roughly a centimetre in any synthesis. The column heading is added as the evidence the slot never had."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].groups[0]",
+  "value": {
+   "group": "group_heroin_dependent",
+   "n": {
+    "extraction_status": "extracted",
+    "value": 14,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "and   the mean perfusion and mean VBM values over the patient's group, respectively (  n   = 14)."
+       ]
+      },
+      {
+       "quotes": [
+        "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "Evidence only. It pointed at the sentence about cannabis and cocaine urine screens, which says nothing about how many entered this analysis; the BPM section states n = 14 outright."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[1].roi_definition",
+  "why": "The slot no longer exists on Analysis; a whole-brain analysis says it restricted inference to nothing by leaving `regions` empty, which it already does."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[1].preprocessing",
+  "why": "Moved to ModelEstimation, where both pipelines are now recorded."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].measure",
+  "value": "measure_gm_perfusion_correlation",
+  "why": "A reference now, so the evidence that used to sit on four identical inlined copies sits once on the record they all name -- which is what the reviewer's \"same evidence as other analyses\" note asked for."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].inference_settings",
+  "value": "inference_bpm",
+  "why": "A reference now, so the evidence that used to sit on four identical inlined copies sits once on the record they all name -- which is what the reviewer's \"same evidence as other analyses\" note asked for."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].tasks",
+  "value": [],
+  "why": "Emptied with the Task. The reviewer's relationship grid left this row blank: \"drug perfusion should not be a task\". A morphometry-and-perfusion correlation has no paradigm and is linked through `acquisitions`."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].assessments",
+  "value": [],
+  "why": "Reviewer's relationship grid: \"the assessment was not used in any analysis, it was about exclusion criteria\"."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].effect.cells",
+  "value": [
+   {
+    "term": "term_perfusion_condition",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "placebo-associated perfusion",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       },
+       {
+        "quotes": [
+         "We correlated each perfusion condition (heroin and placebo) separately with a VBM sample that was identical for the two treatment conditions."
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "held",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term_gray_matter_volume",
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "negative",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "No significant cluster was found in the temporal lobe and there was no significant negative correlation between modalities (Table  1 )."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The reviewer's direction grid. The sign belongs to the grey-matter slope, not to the condition: this is a correlation taken *within* one perfusion condition, so that condition's level sits on both sides at once and is `held`, the other condition is weighted out and takes no cell at all, and the continuous term carries the negative coefficient. The old single cell put the sign on the condition and named a level -- 'placebo', 'heroin' -- that matched no declared FactorLevel, so the join to the arm broke on the string."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].coordinate_space",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "MNI",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "MNI coordinates of cluster maxima (x, y, z)"
+      ]
+     },
+     {
+      "quotes": [
+       "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Value stands as MNI, against the reviewer's fix of Talairach. Both tables' own column heading reads \"MNI coordinates of cluster maxima (x, y, z)\" and stage 1 parsed all 36 foci as MNI; the Talairach conversion the reviewer cited is stated for labelling the clusters, not for reporting them. Recording Talairach would move every focus by roughly a centimetre in any synthesis. The column heading is added as the evidence the slot never had."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].groups[0]",
+  "value": {
+   "group": "group_heroin_dependent",
+   "n": {
+    "extraction_status": "extracted",
+    "value": 14,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "and   the mean perfusion and mean VBM values over the patient's group, respectively (  n   = 14)."
+       ]
+      },
+      {
+       "quotes": [
+        "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "Evidence only. It pointed at the sentence about cannabis and cocaine urine screens, which says nothing about how many entered this analysis; the BPM section states n = 14 outright."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[2].roi_definition",
+  "why": "The slot no longer exists on Analysis; a whole-brain analysis says it restricted inference to nothing by leaving `regions` empty, which it already does."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[2].preprocessing",
+  "why": "Moved to ModelEstimation, where both pipelines are now recorded."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].measure",
+  "value": "measure_gm_perfusion_correlation",
+  "why": "A reference now, so the evidence that used to sit on four identical inlined copies sits once on the record they all name -- which is what the reviewer's \"same evidence as other analyses\" note asked for."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].inference_settings",
+  "value": "inference_bpm",
+  "why": "A reference now, so the evidence that used to sit on four identical inlined copies sits once on the record they all name -- which is what the reviewer's \"same evidence as other analyses\" note asked for."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].tasks",
+  "value": [],
+  "why": "Emptied with the Task. The reviewer's relationship grid left this row blank: \"drug perfusion should not be a task\". A morphometry-and-perfusion correlation has no paradigm and is linked through `acquisitions`."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].assessments",
+  "value": [],
+  "why": "Reviewer's relationship grid: \"the assessment was not used in any analysis, it was about exclusion criteria\"."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].effect.cells",
+  "value": [
+   {
+    "term": "term_perfusion_condition",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "heroin-associated perfusion",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       },
+       {
+        "quotes": [
+         "We correlated each perfusion condition (heroin and placebo) separately with a VBM sample that was identical for the two treatment conditions."
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "held",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term_gray_matter_volume",
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "positive",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Biological Parametric Mapping analysis integrating GM and perfusion data after the heroin treatment also showed a positive correlation between perfusion and GM volume in frontal areas."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The reviewer's direction grid. The sign belongs to the grey-matter slope, not to the condition: this is a correlation taken *within* one perfusion condition, so that condition's level sits on both sides at once and is `held`, the other condition is weighted out and takes no cell at all, and the continuous term carries the positive coefficient. The old single cell put the sign on the condition and named a level -- 'placebo', 'heroin' -- that matched no declared FactorLevel, so the join to the arm broke on the string."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].coordinate_space",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "MNI",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "MNI coordinates of cluster maxima (x, y, z)"
+      ]
+     },
+     {
+      "quotes": [
+       "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Value stands as MNI, against the reviewer's fix of Talairach. Both tables' own column heading reads \"MNI coordinates of cluster maxima (x, y, z)\" and stage 1 parsed all 36 foci as MNI; the Talairach conversion the reviewer cited is stated for labelling the clusters, not for reporting them. Recording Talairach would move every focus by roughly a centimetre in any synthesis. The column heading is added as the evidence the slot never had."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].groups[0]",
+  "value": {
+   "group": "group_heroin_dependent",
+   "n": {
+    "extraction_status": "extracted",
+    "value": 14,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "and   the mean perfusion and mean VBM values over the patient's group, respectively (  n   = 14)."
+       ]
+      },
+      {
+       "quotes": [
+        "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "Evidence only. It pointed at the sentence about cannabis and cocaine urine screens, which says nothing about how many entered this analysis; the BPM section states n = 14 outright."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[3].roi_definition",
+  "why": "The slot no longer exists on Analysis; a whole-brain analysis says it restricted inference to nothing by leaving `regions` empty, which it already does."
+ },
+ {
+  "op": "delete",
+  "path": "analyses[3].preprocessing",
+  "why": "Moved to ModelEstimation, where both pipelines are now recorded."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].measure",
+  "value": "measure_gm_perfusion_correlation",
+  "why": "A reference now, so the evidence that used to sit on four identical inlined copies sits once on the record they all name -- which is what the reviewer's \"same evidence as other analyses\" note asked for."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].inference_settings",
+  "value": "inference_bpm",
+  "why": "A reference now, so the evidence that used to sit on four identical inlined copies sits once on the record they all name -- which is what the reviewer's \"same evidence as other analyses\" note asked for."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].tasks",
+  "value": [],
+  "why": "Emptied with the Task. The reviewer's relationship grid left this row blank: \"drug perfusion should not be a task\". A morphometry-and-perfusion correlation has no paradigm and is linked through `acquisitions`."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].assessments",
+  "value": [],
+  "why": "Reviewer's relationship grid: \"the assessment was not used in any analysis, it was about exclusion criteria\"."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].effect.cells",
+  "value": [
+   {
+    "term": "term_perfusion_condition",
+    "level": {
+     "extraction_status": "extracted",
+     "value": "heroin-associated perfusion",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       },
+       {
+        "quotes": [
+         "We correlated each perfusion condition (heroin and placebo) separately with a VBM sample that was identical for the two treatment conditions."
+        ]
+       }
+      ]
+     }
+    },
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "held",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "term": "term_gray_matter_volume",
+    "direction": {
+     "extraction_status": "extracted",
+     "value": "negative",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A negative correlation was found in the inferior temporal gyrus and the temporal fusiform cortex on both hemispheres (Table  2  and Figure  2 , lower panel)."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The reviewer's direction grid. The sign belongs to the grey-matter slope, not to the condition: this is a correlation taken *within* one perfusion condition, so that condition's level sits on both sides at once and is `held`, the other condition is weighted out and takes no cell at all, and the continuous term carries the negative coefficient. The old single cell put the sign on the condition and named a level -- 'placebo', 'heroin' -- that matched no declared FactorLevel, so the join to the arm broke on the string."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].coordinate_space",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "MNI",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "MNI coordinates of cluster maxima (x, y, z)"
+      ]
+     },
+     {
+      "quotes": [
+       "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Value stands as MNI, against the reviewer's fix of Talairach. Both tables' own column heading reads \"MNI coordinates of cluster maxima (x, y, z)\" and stage 1 parsed all 36 foci as MNI; the Talairach conversion the reviewer cited is stated for labelling the clusters, not for reporting them. Recording Talairach would move every focus by roughly a centimetre in any synthesis. The column heading is added as the evidence the slot never had."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].groups[0]",
+  "value": {
+   "group": "group_heroin_dependent",
+   "n": {
+    "extraction_status": "extracted",
+    "value": 14,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "and   the mean perfusion and mean VBM values over the patient's group, respectively (  n   = 14)."
+       ]
+      },
+      {
+       "quotes": [
+        "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "Evidence only. It pointed at the sentence about cannabis and cocaine urine screens, which says nothing about how many entered this analysis; the BPM section states n = 14 outright."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[0].definition",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "Positive correlation between gray matter and placebo-associated perfusion.",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+      ]
+     },
+     {
+      "quotes": [
+       "Biological Parametric Mapping analysis integrating GM and perfusion data after the placebo treatment revealed a significant positive correlation between perfusion and GM volume in frontal areas on both hemispheres including the precentral gyrus, the inferior, middle and superior frontal gyrus, the frontal pole, and the right paracingulate cortex, including parts of the ACC (Table  1  and Figure  2 , upper panel)."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. The reviewer added the Methods sentence that says what was correlated with what, beside the Results sentence that was already there."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].definition",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "Negative correlation between gray matter and placebo-associated perfusion; no significant clusters reported.",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+      ]
+     },
+     {
+      "quotes": [
+       "No significant cluster was found in the temporal lobe and there was no significant negative correlation between modalities (Table  1 )."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only, same addition as analysis 0."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "There was no significant negative correlation between modalities."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "No significant cluster was found in the temporal lobe and there was no significant negative correlation between modalities (Table  1 )."
+      ]
+     },
+     {
+      "quotes": [
+       "This negative correlation is difficult to explain in terms of our hypothesis that hypoperfusion is the driving force leading to GM reduction."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. The reviewer added the Discussion passage beside the Results sentence."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].definition",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "Negative correlation between gray matter and heroin-associated perfusion.",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In BPM, each perfusion condition (heroin and placebo) was correlated separately with the VBM data."
+      ]
+     },
+     {
+      "quotes": [
+       "Correlation between gray matter with heroin-associated perfusion."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Evidence only. The reviewer added the Methods sentence and the table caption."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "A negative correlation was found in the inferior temporal gyrus and the temporal fusiform cortex on both hemispheres.",
+    "We also found that heroin-associated perfusion correlated negatively with GM in the inferior temporal gyrus on both hemispheres. This negative correlation is difficult to explain in terms of our hypothesis that hypoperfusion is the driving force leading to GM reduction."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "A negative correlation was found in the inferior temporal gyrus and the temporal fusiform cortex on both hemispheres (Table  2  and Figure  2 , lower panel)."
+      ]
+     },
+     {
+      "quotes": [
+       "We also found that heroin-associated perfusion correlated negatively with GM in the inferior temporal gyrus on both hemispheres."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "The reviewer's fix: the Results sentence reporting the negative clusters was missing entirely, and the Discussion sentence restating it belongs beside it."
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "value": {
+   "local_id": "analysis_vbm_heroin_gt_placebo",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "GM heroin > GM placebo",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Paired t test of gray matter volume between treatment conditions, heroin greater than placebo; no significant difference.",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+       ]
+      },
+      {
+       "quotes": [
+        "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "not_reported",
+    "evidence": {
+     "status": "not_applicable"
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo).",
+     "In our VBM analysis we found, as expected, no significant difference between heroin and placebo condition."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+       ]
+      },
+      {
+       "quotes": [
+        "In our VBM analysis we found, as expected, no significant difference between heroin and placebo condition."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "whole_brain",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Between condition differences were assessed by a voxel-wise whole-brain analysis using a general linear model (GLM)."
+       ]
+      }
+     ]
+    }
+   },
+   "measure": "measure_gray_matter_volume",
+   "groups": [
+    {
+     "group": "group_heroin_dependent",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 14,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+         ]
+        },
+        {
+         "quotes": [
+          "and   the mean perfusion and mean VBM values over the patient's group, respectively (  n   = 14)."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term_treatment_condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "heroin",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+          ]
+         },
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "positive",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term_treatment_condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "placebo",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+          ]
+         },
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "negative",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "t",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_numerator": {
+      "extraction_status": "not_reported",
+      "evidence": {
+       "status": "not_applicable"
+      }
+     },
+     "degrees_of_freedom_denominator": {
+      "extraction_status": "not_reported",
+      "evidence": {
+       "status": "not_applicable"
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq_mprage"
+   ],
+   "tasks": [],
+   "model_estimation": "model_glm_paired",
+   "inference_settings": "inference_vbm",
+   "tables": [],
+   "assessments": [],
+   "coordinate_space": {
+    "extraction_status": "not_reported",
+    "evidence": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  "why": "model_glm_paired was declared, its terms were reviewed and confirmed (`terms_correct`), and no analysis referenced it -- the paper's one VBM comparison was tested, reported and lost. It is a tested null with no coordinate table, which stage 1 cannot see because stage 1 reads tables; the Methods name both contrasts and the Results and Discussion each report the null. The schema represents this fine -- an analysis with cells and no foci -- so the absence was the pipeline's, not the schema's. Two records because the paper examined two contrasts, named separately in both places."
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "value": {
+   "local_id": "analysis_vbm_heroin_lt_placebo",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "GM heroin < GM placebo",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Paired t test of gray matter volume between treatment conditions, heroin less than placebo; no significant difference.",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+       ]
+      },
+      {
+       "quotes": [
+        "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "not_reported",
+    "evidence": {
+     "status": "not_applicable"
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo).",
+     "In our VBM analysis we found, as expected, no significant difference between heroin and placebo condition."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+       ]
+      },
+      {
+       "quotes": [
+        "In our VBM analysis we found, as expected, no significant difference between heroin and placebo condition."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "whole_brain",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Between condition differences were assessed by a voxel-wise whole-brain analysis using a general linear model (GLM)."
+       ]
+      }
+     ]
+    }
+   },
+   "measure": "measure_gray_matter_volume",
+   "groups": [
+    {
+     "group": "group_heroin_dependent",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 14,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+         ]
+        },
+        {
+         "quotes": [
+          "and   the mean perfusion and mean VBM values over the patient's group, respectively (  n   = 14)."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term_treatment_condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "placebo",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+          ]
+         },
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "positive",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term_treatment_condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "heroin",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+          ]
+         },
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "negative",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Comparison of the heroin and placebo conditions found no significant difference in either direction (heroin > placebo and heroin < placebo)."
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "t",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A paired   t   test was used to examine the following contrasts: GM  < GM  and GM  > GM ."
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_numerator": {
+      "extraction_status": "not_reported",
+      "evidence": {
+       "status": "not_applicable"
+      }
+     },
+     "degrees_of_freedom_denominator": {
+      "extraction_status": "not_reported",
+      "evidence": {
+       "status": "not_applicable"
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq_mprage"
+   ],
+   "tasks": [],
+   "model_estimation": "model_glm_paired",
+   "inference_settings": "inference_vbm",
+   "tables": [],
+   "assessments": [],
+   "coordinate_space": {
+    "extraction_status": "not_reported",
+    "evidence": {
+     "status": "not_applicable"
+    }
+   }
+  },
+  "why": "The second of the two contrasts named in the same sentence, with the sides reversed."
+ },
+ {
+  "op": "raw",
+  "path": "groups[0].species",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "human",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Fourteen (eight male, six female; mean age 40.7 ± 6.8 years) non-left-handed heroin-dependent out-patients were recruited from the Center of Substance Use Disorders of the Department of Psychiatry in Basel University."
+      ]
+     },
+     {
+      "quotes": [
+       "After receiving a written and oral description of the study aims, all participants gave their written informed consent before inclusion."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Had no evidence. The paper never writes the word, so this stays `generated`, but the cohort sentence and the consent sentence are what establish it."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[0].terms[0].variation_level",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "within_subject",
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Using a double-blind, within-subject design, heroin or placebo (saline) was administered to 14 heroin-dependent patients from a stable heroin-assisted treatment program, in order to observe acute short-term effects."
+      ]
+     },
+     {
+      "quotes": [
+       "In a cross-over, double-blind design, placebo (5 ml saline), and half of the daily heroin dose (mean = 176 ± 89.1 mg) were administered intravenously over a period of 30 s by a study nurse 20 min before the scanning session started."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Had no evidence. The abstract names the design in the slot's own words."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[0].terms[0].functional_form",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "linear",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Between condition differences were assessed by a voxel-wise whole-brain analysis using a general linear model (GLM)."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Had no evidence. Linear because the model is a general linear model, which the paper states."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[1].terms[0].levels[1].level",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "placebo-associated perfusion",
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "It was assumed that heroin-associated perfusion is manifested in short-term effects, while placebo-associated perfusion is more related to long-term effects."
+      ]
+     },
+     {
+      "quotes": [
+       "Correlation between gray matter with placebo-associated perfusion."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Had no evidence, while the heroin level beside it did. The abstract uses the exact phrase, and Table 1's caption applies it to this analysis."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[1].terms[0].functional_form",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "linear",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Had no evidence. A Pearson correlation fits a straight line, which is what the slot records."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[1].terms[1].type",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "continuous",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Preprocessed perfusion and VBM maps were realigned and used for whole-brain voxel-to-voxel correlation analysis."
+      ]
+     },
+     {
+      "quotes": [
+       "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Had no evidence. Grey matter volume enters the fit as a per-voxel value, not as a set of levels, which both the BPM sentence and the Pearson formula sentence state."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[1].terms[1].functional_form",
+  "value": {
+   "extraction_status": "extracted",
+   "value": "linear",
+   "value_source": "generated",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "In addition, we calculated Pearson   r   correlations between perfusion and VBM data for each voxel within the standardized MNI space."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "Had no evidence, same warrant as the term above it."
+ }
+]

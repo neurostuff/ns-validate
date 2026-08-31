@@ -22,6 +22,7 @@ the libraries: `config`, `tasks`, `answers`, `lsapi`, and the registry in `spec`
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 from datetime import datetime, timezone
@@ -291,13 +292,12 @@ def _take_answers(client: lsapi.Client, project_id: int, snapshot: Path) -> list
     """
 
     saved: list[dict[str, Any]] = []
-    # Every task is fetched, with no stub-based shortcut: the stub exposes `drafts`
-    # as a list that comes back empty even when the task detail carries one, and
-    # there is no `total_drafts` at all. Filtering on either left draft-only tasks
-    # untouched, so they were never snapshotted or cleared and the push stayed
-    # blocked with nothing to show why.
-    for stub in client.iter_tasks(project_id):
-        task = client.task(stub["id"])
+    # Every task is read, with no counter-based shortcut: `total_annotations` is not
+    # a draft count and there is no `total_drafts` at all, so filtering on either
+    # left draft-only tasks untouched -- never snapshotted, never cleared, and the
+    # push still blocked with nothing to show why. `detail=True` is what makes
+    # reading all of them affordable.
+    for task in client.iter_tasks(project_id, detail=True):
         key = (task.get("data") or {}).get("review_key", "")
         for annotation in task.get("annotations") or []:
             completed = annotation.get("completed_by")
@@ -423,8 +423,13 @@ def _ensure_project(
         # crash inside one run and then destroyed that protection on the next.
         snapshot = BACKUP / f"{project.title}-{_stamp()}.json"
         saved = _take_answers(client, existing["id"], snapshot)
-        client.update_project(existing["id"], body)
-        restored = _give_answers_back(client, saved)
+        # Whatever the push does. A config the server refuses a second time is one to
+        # fix and re-run, and without the `finally` that leaves every answer in the
+        # project deleted, held only by a file on whichever machine ran the deploy.
+        try:
+            client.update_project(existing["id"], body)
+        finally:
+            restored = _give_answers_back(client, saved)
         print(f"  --force: moved {restored} of {len(saved)} answer(s) aside and back")
         if restored < len(saved):
             print(f"  WARNING: {len(saved) - restored} not restored; they are in {snapshot}")
@@ -547,7 +552,12 @@ def _predictions_current(exported: list[dict[str, Any]], live: list[dict[str, An
     return sorted(map(_prediction_shape, exported)) == sorted(map(_prediction_shape, live))
 
 
-def _replace_predictions(client: lsapi.Client, task_id: int, task: dict[str, Any]) -> int:
+def _replace_predictions(
+    client: lsapi.Client,
+    task_id: int,
+    task: dict[str, Any],
+    mine: list[dict[str, Any]] | None = None,
+) -> int:
     """Swap a task's predictions for the exported ones.
 
     Predictions are the pre-filled state a reviewer edits, so they have to be
@@ -556,9 +566,14 @@ def _replace_predictions(client: lsapi.Client, task_id: int, task: dict[str, Any
     first because there is no upsert, and only our own: this instance's chat backend
     keeps one on every task it has answered, and deleting those would destroy the
     exchange the annotation is supposed to carry.
+
+    `mine` is our rows as the caller already read them off the task row, which is
+    every caller inside the sync: there is no bulk endpoint for either half of the
+    swap, so the deletes and the writes cost one request each no matter what, and
+    the lookup is the only call worth not making twice.
     """
 
-    for prediction in client.predictions(task_id):
+    for prediction in client.predictions(task_id) if mine is None else mine:
         if spec.ours(prediction.get("model_version")):
             client.delete_prediction(prediction["id"])
     written = 0
@@ -570,8 +585,45 @@ def _replace_predictions(client: lsapi.Client, task_id: int, task: dict[str, Any
     return written
 
 
-def command_sync(args: argparse.Namespace) -> int:
-    client = _client(args)
+def _answer_count(task: dict[str, Any]) -> int:
+    """How much work a task is carrying, read off a row fetched with `detail`.
+
+    The rows themselves, never the counters beside them: `total_annotations`
+    under-reports and there is no draft count at all, so a guard built on either
+    reads an answered task as empty -- and pruning one destroys its answers with it.
+    """
+
+    return len(task.get("annotations") or []) + len(task.get("drafts") or [])
+
+
+def _write_task(
+    client: lsapi.Client,
+    task_id: int,
+    task: dict[str, Any],
+    mine: list[dict[str, Any]],
+    *,
+    data: bool,
+    predictions: bool,
+) -> None:
+    """Everything one task needs, as one job.
+
+    One job per task and not one per request, because `in_parallel` runs jobs
+    against each other: two jobs on the same task would race the data PATCH against
+    the prediction swap, and the pre-filled state a reviewer sees would be settled
+    by whichever finished last.
+    """
+
+    if data:
+        client.update_task_data(task_id, task["data"])
+    if predictions:
+        _replace_predictions(client, task_id, task, mine)
+
+
+def command_sync(args: argparse.Namespace, client: lsapi.Client | None = None) -> int:
+    #: Injected by the tests, which assert on what the sync spends its requests on
+    #: -- the one thing about it that cannot be checked against a live server
+    #: without doing to that server exactly what is being checked.
+    client = client or _client(args)
     live_projects = client.projects()
     print(f"Label Studio at {client.base_url}{'' if args.apply else ' (dry run)'}")
     exit_code = 0
@@ -587,37 +639,55 @@ def command_sync(args: argparse.Namespace) -> int:
         project_id = found["id"]
 
         live: dict[str, dict[str, Any]] = {}
-        for task in client.iter_tasks(project_id):
+        # With `detail`, so the answers and predictions every branch below has to
+        # weigh arrive with the page that found the task rather than one request per
+        # task after it.
+        for task in client.iter_tasks(project_id, detail=True):
             key = (task.get("data") or {}).get("review_key")
             if key:
                 live.setdefault(key, task)
 
-        unchanged = refreshed = moved = added = repredicted = pruned = 0
+        unchanged = refreshed = moved = added = repredicted = pruned = withheld = 0
         stale: list[str] = []
         orphaned: list[str] = []
+        #: What the writes are, held until the whole project has been classified:
+        #: new tasks go in one import rather than one request each, and everything
+        #: else runs concurrently.
+        importing: list[dict[str, Any]] = []
+        writes: list[Any] = []
 
         for key, task in exported.items():
             existing = live.get(key)
             if existing is None:
+                # `--skip-import` refreshes what is already being reviewed and
+                # nothing else. A re-extraction that mints its own identifiers moves
+                # nearly every address, so importing on that run replaces the queue
+                # rather than updating it, and every answer given against the old
+                # addresses stops being on a live task.
+                if args.skip_import:
+                    withheld += 1
+                    continue
                 added += 1
-                if args.apply:
-                    client.import_tasks(project_id, [task])
+                importing.append(task)
                 continue
 
+            # Predictions can change without the data changing at all -- adding a
+            # pre-selected radio alters what the reviewer sees, not what is asked --
+            # so they are reconciled independently, and on their own comparison
+            # whichever way the data went. Tying them to the data instead makes a
+            # changed descriptor delete and re-create rows identical to the ones it
+            # removed: four requests in five of a full-corpus sync, buying nothing.
+            # Only our own rows: reading another producer's is where a 388-versus-609
+            # discrepancy came from.
+            wanted = task.get("predictions") or []
+            mine = [p for p in existing.get("predictions") or []
+                    if spec.ours(p.get("model_version"))]
+            repredict = not _predictions_current(wanted, mine)
+
             current = existing.get("data") or {}
-            if current == task["data"]:
-                # Predictions can change without the data changing at all -- adding a
-                # pre-selected radio alters what the reviewer sees, not what is asked
-                # -- so they are reconciled independently. Only our own rows: reading
-                # another producer's is where a 388-versus-609 discrepancy came from.
-                wanted = task.get("predictions") or []
-                mine = [p for p in client.predictions(existing["id"]) if spec.ours(p.get("model_version"))]
-                if _predictions_current(wanted, mine):
-                    unchanged += 1
-                elif args.apply:
-                    repredicted += _replace_predictions(client, existing["id"], task)
-                else:
-                    repredicted += len(wanted)
+            repatch = current != task["data"]
+            if not repatch and not repredict:
+                unchanged += 1
                 continue
 
             # Two ways the data can differ, needing opposite treatment. A changed
@@ -626,42 +696,56 @@ def command_sync(args: argparse.Namespace) -> int:
             # paraphrase, a new descriptor -- and the answer still stands. This is
             # the whole point of hashing the answer-bearing payload rather than the
             # rendered task.
-            if current.get("content_hash") == task["data"]["content_hash"]:
+            if repatch and current.get("content_hash") == task["data"]["content_hash"]:
                 refreshed += 1
-            else:
+            elif repatch:
                 moved += 1
-                detail = client.task(existing["id"])
-                answered = len(detail.get("annotations") or []) + len(detail.get("drafts") or [])
+                answered = _answer_count(existing)
                 if answered:
                     stale.append(f"{key} ({answered} answer(s))")
-            if args.apply:
-                client.update_task_data(existing["id"], task["data"])
-                repredicted += _replace_predictions(client, existing["id"], task)
+
+            if repredict:
+                repredicted += len(wanted)
+            writes.append(functools.partial(
+                _write_task, client, existing["id"], task, mine,
+                data=repatch, predictions=repredict,
+            ))
 
         for key, task in live.items():
             if key in exported:
                 continue
-            # The task detail, never the stub: `total_annotations` under-reports and
-            # the stub's `drafts` comes back empty even when the task carries one, so
-            # a guard built on either would delete answered tasks believing they were
-            # empty. Deleting a task destroys its answers with it.
-            detail = client.task(task["id"])
-            answered = len(detail.get("annotations") or []) + len(detail.get("drafts") or [])
+            answered = _answer_count(task)
             orphaned.append(f"{key} ({answered} answer(s))")
             if not args.prune:
                 continue
             if answered and not args.prune_answered:
                 print(f"  refusing to prune {key}: it has {answered} answer(s)")
                 continue
-            if args.apply:
-                client.delete_task(task["id"])
+            writes.append(functools.partial(client.delete_task, task["id"]))
             pruned += 1
+
+        if args.apply:
+            if importing:
+                client.import_tasks(project_id, importing)
+            try:
+                lsapi.in_parallel(writes)
+            except lsapi.LabelStudioError as error:
+                # Reported and stepped over, per project: every job still ran, and a
+                # sync that abandons the remaining projects because one request out
+                # of three thousand failed leaves them stale with nothing said about
+                # why. Re-running is how the failure is retried -- what succeeded
+                # here now compares equal and costs nothing.
+                print(f"  a write failed; this project is only partly updated:\n    {error}")
+                exit_code = 1
 
         print(
             f"  unchanged {unchanged}, display refreshed {refreshed} (answers kept), "
             f"question changed {moved}, imported {added}, "
             f"predictions rewritten {repredicted}, pruned {pruned}"
         )
+        if withheld:
+            print(f"  {withheld} exported address(es) are not live and were not "
+                  "imported (--skip-import)")
         if stale:
             print(f"  {len(stale)} task(s) already had answers and the question moved -- "
                   "these need re-review:")
@@ -697,8 +781,7 @@ def _prune_orphan_answers(
     pending: list[tuple[int, list[dict[str, Any]], list[str]]] = []
     drafts = 0
 
-    for stub in client.iter_tasks(project_id):
-        task = client.task(stub["id"])
+    for task in client.iter_tasks(project_id, detail=True):
         declared = answers_module.declared_controls(label_config, task.get("data") or {})
         for annotation in task.get("annotations") or []:
             result = annotation.get("result") or []
@@ -727,8 +810,10 @@ def _prune_orphan_answers(
             encoding="utf-8",
         )
         print(f"  saved {len(pending)} annotation(s) to {snapshot} before rewriting")
-        for annotation_id, kept, _ in pending:
-            client.update_annotation(annotation_id, {"result": kept})
+        lsapi.in_parallel([
+            functools.partial(client.update_annotation, annotation_id, {"result": kept})
+            for annotation_id, kept, _ in pending
+        ])
     return 0
 
 
@@ -1158,6 +1243,10 @@ def build_parser() -> argparse.ArgumentParser:
     sync.add_argument("--tasks-dir", type=Path, default=TASKS_DIR)
     sync.add_argument("--config-dir", type=Path, default=CONFIG_DIR)
     sync.add_argument("--apply", action="store_true", help="write; without it this is a dry run")
+    sync.add_argument("--skip-import", action="store_true",
+                      help="refresh the addresses already live and leave the rest out, "
+                      "so a re-extraction that renamed its objects updates the queue "
+                      "instead of replacing it")
     sync.add_argument("--prune", action="store_true",
                       help="delete live tasks the exporter no longer produces")
     sync.add_argument("--prune-answered", action="store_true",

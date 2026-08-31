@@ -1,0 +1,1855 @@
+[
+ {
+  "op": "raw",
+  "path": "analyses",
+  "why": "Three analyses, one per task phase, where Table 1 reports five distinct effects: the phase and the frequency band together identify a result, and collapsing the band lost both directions and the band itself. The encoding analysis was the visible failure -- it held a positive theta correlation and a negative alpha correlation in one record, so its single cell had to be `unstated`, and a reader could not recover that theta rises with age while alpha falls. That sign is the paper's headline. Split into five, one per phase-by-band, each with the sign the paper reports, its own degrees of freedom from Table 1's df column -- 70, 74, 72, 72 and 71, which differ because outliers were dropped per analysis -- and the band in Measure.specific_metric, which extraction-readme.md §5 names as the only home a frequency band has. Each cell is on the continuous age term, so the derivation reads cross_subject_regression off variation_level, which is what a whole-brain age correlation is. n comes from df + 2 for a Pearson correlation: the paper gives no per-analysis n, and 78 acquired minus 2 for performance minus per-analysis outliers is what the varying df records. No analysis names any region: validate_record.py enforces that a whole_brain analysis restricts inference to none, and Analysis.regions is a search space rather than a place to list what was found.",
+  "value": [
+   {
+    "local_id": "analysis-theta-encoding-age",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "Age correlation with theta activity during encoding",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "theta oscillations during encoding became significantly stronger as a function of age in the left primary visual cortex (  p   = .037, corrected) and left dlPFC (  p   = .045, corrected;  Figure 4 )"
+        ]
+       }
+      ]
+     }
+    },
+    "definition": {
+     "extraction_status": "extracted",
+     "value": "Whole-brain correlation between age and theta-band (3-6 Hz) pseudo-t power during the encoding phase.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "theta oscillations during encoding became significantly stronger as a function of age in the left primary visual cortex (  p   = .037, corrected) and left dlPFC (  p   = .045, corrected;  Figure 4 )"
+        ]
+       }
+      ]
+     }
+    },
+    "prespecification": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "interpretations": {
+     "extraction_status": "extracted",
+     "value": [
+      "Theta activity during encoding increased with age in the left primary visual cortex (r = .42) and left dlPFC (r = .40)."
+     ],
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "theta oscillations during encoding became significantly stronger as a function of age in the left primary visual cortex (  p   = .037, corrected) and left dlPFC (  p   = .045, corrected;  Figure 4 )"
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_scope": {
+     "extraction_status": "extracted",
+     "value": "whole_brain",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Neural activity during the different phases of the WM task (i.e., encoding, maintenance, and retrieval) were imaged using a time-frequency resolved beamformer and whole-brain statistics were performed."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_unit": {
+     "extraction_status": "extracted",
+     "value": "voxel",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "measure": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "electrophysiology",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "electrophysiological_power",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "source_label": {
+      "extraction_status": "extracted",
+      "value": "pseudo-t noise-normalized power change from baseline",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Such images are typically referred to as pseudo-t maps, with units (pseudo-t) that reflect noise-normalized power differences (i.e., active vs. passive) per voxel."
+         ]
+        }
+       ]
+      }
+     },
+     "specific_metric": {
+      "extraction_status": "extracted",
+      "value": "theta band power, 3-6 Hz, 0-2000 ms",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "During the encoding phase, theta band (3-6 Hz) activity sharply increased immediately following stimulus presentation (i.e., 0 ms), continued through the encoding phase, and slowly dissipated over the first 800 ms of the maintenance phase (i.e., 3-6 Hz, 0-2800 ms;   p   < .001, corrected)."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "groups": [
+     {
+      "group": "grp-healthy-adults",
+      "n": {
+       "extraction_status": "extracted",
+       "value": 72,
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left primary visual cortex            | θ         | −2  | −85 | 10.0  | 70.0 | .42       |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "effect": {
+     "cells": [
+      {
+       "term": "term-age",
+       "direction": {
+        "extraction_status": "extracted",
+        "value": "positive",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "theta oscillations during encoding became significantly stronger as a function of age in the left primary visual cortex (  p   = .037, corrected) and left dlPFC (  p   = .045, corrected;  Figure 4 )"
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "statistic": {
+      "family": {
+       "extraction_status": "extracted",
+       "value": "correlation",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left primary visual cortex            | θ         | −2  | −85 | 10.0  | 70.0 | .42       |"
+          ]
+         }
+        ]
+       }
+      },
+      "degrees_of_freedom_denominator": {
+       "extraction_status": "extracted",
+       "value": 70.0,
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left primary visual cortex            | θ         | −2  | −85 | 10.0  | 70.0 | .42       |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "details": {
+     "details_type": "MassUnivariateDetails"
+    },
+    "acquisitions": [
+     "acq-meg",
+     "acq-mri"
+    ],
+    "tasks": [
+     "task-sternberg-working-memory"
+    ],
+    "model_estimation": "model-age-regression",
+    "inference_settings": {
+     "inference_level": {
+      "extraction_status": "extracted",
+      "value": "cluster",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.001,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_type": {
+      "extraction_status": "extracted",
+      "value": "p",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "clusterwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "multiple_comparison_method": {
+      "extraction_status": "extracted",
+      "value": "cluster-based permutation testing",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "correction_scope": {
+      "extraction_status": "extracted",
+      "value": "whole brain",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "tfce_used": {
+      "extraction_status": "extracted",
+      "value": false,
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "permutation_count": {
+      "extraction_status": "extracted",
+      "value": 10000,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the significance level of the cluster(s) from stage one was tested directly using this permuted distribution, which was the result of 10,000 permutations"
+         ]
+        }
+       ]
+      }
+     },
+     "alpha_level": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "preprocessing": "prep-meg",
+    "tables": [
+     "tbl1"
+    ],
+    "coordinate_space": {
+     "extraction_status": "extracted",
+     "value": "TAL",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "All coordinates are in Talairach space."
+        ]
+       }
+      ]
+     }
+    },
+    "model_representation_notes": {
+     "extraction_status": "extracted",
+     "value": "The frequency band is carried in Measure.specific_metric because MeasureType has no value for it and no slot holds a band -- one of the known limits in extraction-readme.md §5. It is the field that distinguishes this analysis from its siblings in the same task phase.",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "theta oscillations during encoding became significantly stronger as a function of age in the left primary visual cortex (  p   = .037, corrected) and left dlPFC (  p   = .045, corrected;  Figure 4 )"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "analysis-alpha-encoding-age",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "Age correlation with alpha activity during encoding",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "During the encoding phase, decreases in alpha became stronger (i.e., more negative) as a function of age in the left middle frontal gyrus (  p   = .023, corrected) and the left anterior cingulate gyrus (  p   = .033, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "definition": {
+     "extraction_status": "extracted",
+     "value": "Whole-brain correlation between age and alpha-band (9-15 Hz) pseudo-t power during the encoding phase.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "During the encoding phase, decreases in alpha became stronger (i.e., more negative) as a function of age in the left middle frontal gyrus (  p   = .023, corrected) and the left anterior cingulate gyrus (  p   = .033, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "prespecification": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "interpretations": {
+     "extraction_status": "extracted",
+     "value": [
+      "Alpha decreases during encoding became stronger with age in the left middle frontal gyrus (r = -.41) and the left anterior cingulate gyrus (r = -.40)."
+     ],
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "During the encoding phase, decreases in alpha became stronger (i.e., more negative) as a function of age in the left middle frontal gyrus (  p   = .023, corrected) and the left anterior cingulate gyrus (  p   = .033, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_scope": {
+     "extraction_status": "extracted",
+     "value": "whole_brain",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Neural activity during the different phases of the WM task (i.e., encoding, maintenance, and retrieval) were imaged using a time-frequency resolved beamformer and whole-brain statistics were performed."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_unit": {
+     "extraction_status": "extracted",
+     "value": "voxel",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "measure": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "electrophysiology",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "electrophysiological_power",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "source_label": {
+      "extraction_status": "extracted",
+      "value": "pseudo-t noise-normalized power change from baseline",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Such images are typically referred to as pseudo-t maps, with units (pseudo-t) that reflect noise-normalized power differences (i.e., active vs. passive) per voxel."
+         ]
+        }
+       ]
+      }
+     },
+     "specific_metric": {
+      "extraction_status": "extracted",
+      "value": "alpha band power, 9-15 Hz, 200-1800 ms",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Additionally, decreases in alpha band (9-15 Hz) activity began around 200 ms after the onset of the encoding grid and were sustained throughout the encoding phase, terminating near the beginning of the maintenance phase (i.e., 9-15 Hz, 200-1800 ms;   p   < .001, corrected)."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "groups": [
+     {
+      "group": "grp-healthy-adults",
+      "n": {
+       "extraction_status": "extracted",
+       "value": 76,
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left middle frontal gyrus             | α         | −42 | −5  | 54.0  | 74.0 | −.41      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "effect": {
+     "cells": [
+      {
+       "term": "term-age",
+       "direction": {
+        "extraction_status": "extracted",
+        "value": "negative",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "During the encoding phase, decreases in alpha became stronger (i.e., more negative) as a function of age in the left middle frontal gyrus (  p   = .023, corrected) and the left anterior cingulate gyrus (  p   = .033, corrected)."
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "statistic": {
+      "family": {
+       "extraction_status": "extracted",
+       "value": "correlation",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left middle frontal gyrus             | α         | −42 | −5  | 54.0  | 74.0 | −.41      |"
+          ]
+         }
+        ]
+       }
+      },
+      "degrees_of_freedom_denominator": {
+       "extraction_status": "extracted",
+       "value": 74.0,
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left middle frontal gyrus             | α         | −42 | −5  | 54.0  | 74.0 | −.41      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "details": {
+     "details_type": "MassUnivariateDetails"
+    },
+    "acquisitions": [
+     "acq-meg",
+     "acq-mri"
+    ],
+    "tasks": [
+     "task-sternberg-working-memory"
+    ],
+    "model_estimation": "model-age-regression",
+    "inference_settings": {
+     "inference_level": {
+      "extraction_status": "extracted",
+      "value": "cluster",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.001,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_type": {
+      "extraction_status": "extracted",
+      "value": "p",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "clusterwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "multiple_comparison_method": {
+      "extraction_status": "extracted",
+      "value": "cluster-based permutation testing",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "correction_scope": {
+      "extraction_status": "extracted",
+      "value": "whole brain",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "tfce_used": {
+      "extraction_status": "extracted",
+      "value": false,
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "permutation_count": {
+      "extraction_status": "extracted",
+      "value": 10000,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the significance level of the cluster(s) from stage one was tested directly using this permuted distribution, which was the result of 10,000 permutations"
+         ]
+        }
+       ]
+      }
+     },
+     "alpha_level": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "preprocessing": "prep-meg",
+    "tables": [
+     "tbl1"
+    ],
+    "coordinate_space": {
+     "extraction_status": "extracted",
+     "value": "TAL",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "All coordinates are in Talairach space."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "analysis-maintenance-age",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "Age correlation with alpha/beta activity during maintenance",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "This age-related change in activity in the left middle frontal gyrus was sustained through the maintenance phase (  p   = .029, corrected), along with stronger decreases in alpha/band responses (i.e., more negative) in the left dlPFC (  p   = .031, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "definition": {
+     "extraction_status": "extracted",
+     "value": "Whole-brain correlation between age and alpha/beta-band (12-17 Hz) pseudo-t power during the maintenance phase.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "This age-related change in activity in the left middle frontal gyrus was sustained through the maintenance phase (  p   = .029, corrected), along with stronger decreases in alpha/band responses (i.e., more negative) in the left dlPFC (  p   = .031, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "prespecification": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "interpretations": {
+     "extraction_status": "extracted",
+     "value": [
+      "Alpha/beta decreases during maintenance became stronger with age in the left middle frontal gyrus and the left dlPFC (both r = -.42)."
+     ],
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "This age-related change in activity in the left middle frontal gyrus was sustained through the maintenance phase (  p   = .029, corrected), along with stronger decreases in alpha/band responses (i.e., more negative) in the left dlPFC (  p   = .031, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_scope": {
+     "extraction_status": "extracted",
+     "value": "whole_brain",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Neural activity during the different phases of the WM task (i.e., encoding, maintenance, and retrieval) were imaged using a time-frequency resolved beamformer and whole-brain statistics were performed."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_unit": {
+     "extraction_status": "extracted",
+     "value": "voxel",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "measure": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "electrophysiology",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "electrophysiological_power",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "source_label": {
+      "extraction_status": "extracted",
+      "value": "pseudo-t noise-normalized power change from baseline",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Such images are typically referred to as pseudo-t maps, with units (pseudo-t) that reflect noise-normalized power differences (i.e., active vs. passive) per voxel."
+         ]
+        }
+       ]
+      }
+     },
+     "specific_metric": {
+      "extraction_status": "extracted",
+      "value": "alpha/beta band power, 12-17 Hz, 2500-2900 ms",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "This age-related change in activity in the left middle frontal gyrus was sustained through the maintenance phase (  p   = .029, corrected), along with stronger decreases in alpha/band responses (i.e., more negative) in the left dlPFC (  p   = .031, corrected)."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "groups": [
+     {
+      "group": "grp-healthy-adults",
+      "n": {
+       "extraction_status": "extracted",
+       "value": 74,
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left middle frontal gyrus             | α/β       | −42 | −1  | 54.0  | 72.0 | −.42      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "effect": {
+     "cells": [
+      {
+       "term": "term-age",
+       "direction": {
+        "extraction_status": "extracted",
+        "value": "negative",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "This age-related change in activity in the left middle frontal gyrus was sustained through the maintenance phase (  p   = .029, corrected), along with stronger decreases in alpha/band responses (i.e., more negative) in the left dlPFC (  p   = .031, corrected)."
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "statistic": {
+      "family": {
+       "extraction_status": "extracted",
+       "value": "correlation",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left middle frontal gyrus             | α/β       | −42 | −1  | 54.0  | 72.0 | −.42      |"
+          ]
+         }
+        ]
+       }
+      },
+      "degrees_of_freedom_denominator": {
+       "extraction_status": "extracted",
+       "value": 72.0,
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left middle frontal gyrus             | α/β       | −42 | −1  | 54.0  | 72.0 | −.42      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "details": {
+     "details_type": "MassUnivariateDetails"
+    },
+    "acquisitions": [
+     "acq-meg",
+     "acq-mri"
+    ],
+    "tasks": [
+     "task-sternberg-working-memory"
+    ],
+    "model_estimation": "model-age-regression",
+    "inference_settings": {
+     "inference_level": {
+      "extraction_status": "extracted",
+      "value": "cluster",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.001,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_type": {
+      "extraction_status": "extracted",
+      "value": "p",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "clusterwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "multiple_comparison_method": {
+      "extraction_status": "extracted",
+      "value": "cluster-based permutation testing",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "correction_scope": {
+      "extraction_status": "extracted",
+      "value": "whole brain",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "tfce_used": {
+      "extraction_status": "extracted",
+      "value": false,
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "permutation_count": {
+      "extraction_status": "extracted",
+      "value": 10000,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the significance level of the cluster(s) from stage one was tested directly using this permuted distribution, which was the result of 10,000 permutations"
+         ]
+        }
+       ]
+      }
+     },
+     "alpha_level": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "preprocessing": "prep-meg",
+    "tables": [
+     "tbl1"
+    ],
+    "coordinate_space": {
+     "extraction_status": "extracted",
+     "value": "TAL",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "All coordinates are in Talairach space."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "analysis-retrieval-alpha-age",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "Age correlation with alpha activity during retrieval",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "During the retrieval phase, decreases in alpha oscillations also became stronger (i.e., more negative) as a function of age in the left insula (  p   = .009, corrected), left anterior cingulate (  p   = .020, corrected), and left middle temporal gyrus (  p   = .031, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "definition": {
+     "extraction_status": "extracted",
+     "value": "Whole-brain correlation between age and alpha-band (8-12 Hz) pseudo-t power during the retrieval phase.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "During the retrieval phase, decreases in alpha oscillations also became stronger (i.e., more negative) as a function of age in the left insula (  p   = .009, corrected), left anterior cingulate (  p   = .020, corrected), and left middle temporal gyrus (  p   = .031, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "prespecification": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "interpretations": {
+     "extraction_status": "extracted",
+     "value": [
+      "Alpha decreases during retrieval became stronger with age in the left insula (r = -.41), left anterior cingulate (r = -.40) and left middle temporal gyrus (r = -.39)."
+     ],
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "During the retrieval phase, decreases in alpha oscillations also became stronger (i.e., more negative) as a function of age in the left insula (  p   = .009, corrected), left anterior cingulate (  p   = .020, corrected), and left middle temporal gyrus (  p   = .031, corrected)."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_scope": {
+     "extraction_status": "extracted",
+     "value": "whole_brain",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Neural activity during the different phases of the WM task (i.e., encoding, maintenance, and retrieval) were imaged using a time-frequency resolved beamformer and whole-brain statistics were performed."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_unit": {
+     "extraction_status": "extracted",
+     "value": "voxel",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "measure": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "electrophysiology",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "electrophysiological_power",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "source_label": {
+      "extraction_status": "extracted",
+      "value": "pseudo-t noise-normalized power change from baseline",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Such images are typically referred to as pseudo-t maps, with units (pseudo-t) that reflect noise-normalized power differences (i.e., active vs. passive) per voxel."
+         ]
+        }
+       ]
+      }
+     },
+     "specific_metric": {
+      "extraction_status": "extracted",
+      "value": "alpha band power, 8-12 Hz, 5350-5750 ms",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Finally, overlapping decreases in alpha (8-12 Hz; 5350-5750 ms) and beta (14-19 Hz; 5250-5650 ms) band activity were observed during the retrieval phase (both ps < .001, corrected)."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "groups": [
+     {
+      "group": "grp-healthy-adults",
+      "n": {
+       "extraction_status": "extracted",
+       "value": 74,
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left insula                           | α         | −30 | −13 | 10.0  | 72.0 | −.41      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "effect": {
+     "cells": [
+      {
+       "term": "term-age",
+       "direction": {
+        "extraction_status": "extracted",
+        "value": "negative",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "During the retrieval phase, decreases in alpha oscillations also became stronger (i.e., more negative) as a function of age in the left insula (  p   = .009, corrected), left anterior cingulate (  p   = .020, corrected), and left middle temporal gyrus (  p   = .031, corrected)."
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "statistic": {
+      "family": {
+       "extraction_status": "extracted",
+       "value": "correlation",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left insula                           | α         | −30 | −13 | 10.0  | 72.0 | −.41      |"
+          ]
+         }
+        ]
+       }
+      },
+      "degrees_of_freedom_denominator": {
+       "extraction_status": "extracted",
+       "value": 72.0,
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left insula                           | α         | −30 | −13 | 10.0  | 72.0 | −.41      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "details": {
+     "details_type": "MassUnivariateDetails"
+    },
+    "acquisitions": [
+     "acq-meg",
+     "acq-mri"
+    ],
+    "tasks": [
+     "task-sternberg-working-memory"
+    ],
+    "model_estimation": "model-age-regression",
+    "inference_settings": {
+     "inference_level": {
+      "extraction_status": "extracted",
+      "value": "cluster",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.001,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_type": {
+      "extraction_status": "extracted",
+      "value": "p",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "clusterwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "multiple_comparison_method": {
+      "extraction_status": "extracted",
+      "value": "cluster-based permutation testing",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "correction_scope": {
+      "extraction_status": "extracted",
+      "value": "whole brain",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "tfce_used": {
+      "extraction_status": "extracted",
+      "value": false,
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "permutation_count": {
+      "extraction_status": "extracted",
+      "value": 10000,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the significance level of the cluster(s) from stage one was tested directly using this permuted distribution, which was the result of 10,000 permutations"
+         ]
+        }
+       ]
+      }
+     },
+     "alpha_level": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "preprocessing": "prep-meg",
+    "tables": [
+     "tbl1"
+    ],
+    "coordinate_space": {
+     "extraction_status": "extracted",
+     "value": "TAL",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "All coordinates are in Talairach space."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "analysis-retrieval-beta-age",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "Age correlation with beta activity during retrieval",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Finally, the decreases in beta oscillations (14-19 Hz) during the retrieval phase were found to get stronger (i.e., more negative) with increasing age in the left primary motor cortex"
+        ]
+       }
+      ]
+     }
+    },
+    "definition": {
+     "extraction_status": "extracted",
+     "value": "Whole-brain correlation between age and beta-band (14-19 Hz) pseudo-t power during the retrieval phase.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Finally, the decreases in beta oscillations (14-19 Hz) during the retrieval phase were found to get stronger (i.e., more negative) with increasing age in the left primary motor cortex"
+        ]
+       }
+      ]
+     }
+    },
+    "prespecification": {
+     "extraction_status": "extracted",
+     "value": "unstated",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "interpretations": {
+     "extraction_status": "extracted",
+     "value": [
+      "Beta decreases during retrieval became stronger with age in the left primary motor cortex (r = -.45), right primary somatosensory cortex (r = -.46), bilateral superior parietal cortices (r = -.45), left dlPFC (r = -.41) and left anterior superior temporal gyrus (r = -.41)."
+     ],
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Finally, the decreases in beta oscillations (14-19 Hz) during the retrieval phase were found to get stronger (i.e., more negative) with increasing age in the left primary motor cortex"
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_scope": {
+     "extraction_status": "extracted",
+     "value": "whole_brain",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Neural activity during the different phases of the WM task (i.e., encoding, maintenance, and retrieval) were imaged using a time-frequency resolved beamformer and whole-brain statistics were performed."
+        ]
+       }
+      ]
+     }
+    },
+    "spatial_unit": {
+     "extraction_status": "extracted",
+     "value": "voxel",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "measure": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "electrophysiology",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "electrophysiological_power",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "source_label": {
+      "extraction_status": "extracted",
+      "value": "pseudo-t noise-normalized power change from baseline",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Such images are typically referred to as pseudo-t maps, with units (pseudo-t) that reflect noise-normalized power differences (i.e., active vs. passive) per voxel."
+         ]
+        }
+       ]
+      }
+     },
+     "specific_metric": {
+      "extraction_status": "extracted",
+      "value": "beta band power, 14-19 Hz, 5250-5650 ms",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Finally, overlapping decreases in alpha (8-12 Hz; 5350-5750 ms) and beta (14-19 Hz; 5250-5650 ms) band activity were observed during the retrieval phase (both ps < .001, corrected)."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "groups": [
+     {
+      "group": "grp-healthy-adults",
+      "n": {
+       "extraction_status": "extracted",
+       "value": 73,
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left primary motor cortex             | β         | −42 | −13 | 50.0  | 71.0 | −.45      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "effect": {
+     "cells": [
+      {
+       "term": "term-age",
+       "direction": {
+        "extraction_status": "extracted",
+        "value": "negative",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "Finally, the decreases in beta oscillations (14-19 Hz) during the retrieval phase were found to get stronger (i.e., more negative) with increasing age in the left primary motor cortex"
+           ]
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "statistic": {
+      "family": {
+       "extraction_status": "extracted",
+       "value": "correlation",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left primary motor cortex             | β         | −42 | −13 | 50.0  | 71.0 | −.45      |"
+          ]
+         }
+        ]
+       }
+      },
+      "degrees_of_freedom_denominator": {
+       "extraction_status": "extracted",
+       "value": 71.0,
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "| Left primary motor cortex             | β         | −42 | −13 | 50.0  | 71.0 | −.45      |"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    },
+    "details": {
+     "details_type": "MassUnivariateDetails"
+    },
+    "acquisitions": [
+     "acq-meg",
+     "acq-mri"
+    ],
+    "tasks": [
+     "task-sternberg-working-memory"
+    ],
+    "model_estimation": "model-age-regression",
+    "inference_settings": {
+     "inference_level": {
+      "extraction_status": "extracted",
+      "value": "cluster",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.001,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "voxelwise_threshold_type": {
+      "extraction_status": "extracted",
+      "value": "p",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "clusterwise_threshold_value": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "multiple_comparison_method": {
+      "extraction_status": "extracted",
+      "value": "cluster-based permutation testing",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "correction_scope": {
+      "extraction_status": "extracted",
+      "value": "whole brain",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     },
+     "tfce_used": {
+      "extraction_status": "extracted",
+      "value": false,
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "permutation_count": {
+      "extraction_status": "extracted",
+      "value": 10000,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the significance level of the cluster(s) from stage one was tested directly using this permuted distribution, which was the result of 10,000 permutations"
+         ]
+        }
+       ]
+      }
+     },
+     "alpha_level": {
+      "extraction_status": "extracted",
+      "value": 0.05,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "with the exception that the input data was voxel-level neural responses and we used a different statistical threshold following permutation testing (i.e., stage one threshold of   p   < .001; threshold of   p   < .05 following permutation testing for multiple comparisons correction)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "preprocessing": "prep-meg",
+    "tables": [
+     "tbl1"
+    ],
+    "coordinate_space": {
+     "extraction_status": "extracted",
+     "value": "TAL",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "All coordinates are in Talairach space."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ {
+  "op": "delete",
+  "path": "acquisitions[2]",
+  "why": "A Polhemus 3D digitizer was recorded as a third Acquisition and every analysis listed it among the acquisitions its data came from. It is a coregistration device: it locates the head-position indicator coils and fiducials so the MEG can be aligned to the MRI, and it images nothing. Left in, the record claims three modalities and a reader counting acquisition subclasses gets a multimodal study. What it did is already in the preprocessing description, which is where coregistration belongs. The MEG stays as OtherModality with a modality_label, which is the right handling -- there is no MEG subclass, and the escape hatch is what it is for, at the cost that the 306 sensors, the 1 kHz sampling rate and the 0.1-330 Hz bandwidth have nowhere to go: OtherModality carries only a label, while EEG next to it has sampling_frequency_hz and a channel count."
+ },
+ {
+  "op": "status",
+  "path": "groups[0].medical_condition",
+  "value": "not_reported",
+  "why": "The slot held ['none reported; HIV-negative'], which a mapper would ingest as a medical condition called 'none reported'. is_healthy already carries the fact, and the HIV-negative selection is in the group description where it reads as what it is -- how the sample was drawn from the parent cohort, not a diagnosis these participants have."
+ },
+ {
+  "op": "delete",
+  "path": "regions",
+  "why": "The ten Region records were the clusters Table 1 reports, each with definition_method `unstated`, and after the split above nothing can reference them. That is not an oversight to repair by adding a reference: Region is reached by Analysis.regions (a search space), defines_regions, ModelTerm.region, FactorLevel.regions and the connectivity seed and target slots, and a reported peak of a whole-brain correlation is none of those -- the validator says so directly, rejecting a whole_brain analysis that names regions. The coordinate table is where a reported cluster lives, and it already holds all fifteen rows. Declaring them twice gives a reviewer ten entity tasks whose only possible answer is that the entity should not exist."
+ }
+]

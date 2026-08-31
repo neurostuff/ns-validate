@@ -1,0 +1,536 @@
+[
+ {
+  "op": "set",
+  "path": "analyses[0].effect.cells[0].term",
+  "value": "term-group",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].effect.cells[0].level",
+  "value": "RA patients",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].effect.cells[1].term",
+  "value": "term-group",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[0].effect.cells[1].level",
+  "value": "healthy controls",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].effect.cells[0].term",
+  "value": "term-task",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].effect.cells[0].level",
+  "value": "rotation",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].effect.cells[1].term",
+  "value": "term-task",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[1].effect.cells[1].level",
+  "value": "comparison",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[0].term",
+  "value": "term-group",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[0].level",
+  "value": "RA patients",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[1].term",
+  "value": "term-group",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[1].level",
+  "value": "healthy controls",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[2].term",
+  "value": "term-task",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[2].level",
+  "value": "rotation",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[3].term",
+  "value": "term-task",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "set",
+  "path": "analyses[2].effect.cells[3].level",
+  "value": "comparison",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "The 2 × 2 ANOVA's omnibus cells carried extraction_status not_reported in place of a level, so every level of the factor being tested was unnamed and the omnibus asserted nothing about what took part. The levels are the ones the same record declares."
+ },
+ {
+  "op": "append",
+  "path": "analyses[3].effect.cells",
+  "value": {
+   "term": "term-group",
+   "level": {
+    "extraction_status": "extracted",
+    "value": "RA patients",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The differences of activation were analyzed for the main effect and simple effect of the group, task and the interaction effects of group by task."
+       ]
+      }
+     ]
+    }
+   },
+   "direction": {
+    "extraction_status": "extracted",
+    "value": "held",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The differences of activation were analyzed for the main effect and simple effect of the group, task and the interaction effects of group by task."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "analyses[3] and analyses[4] are different comparisons -- the task contrast within RA and within HC -- and came out with identical cells, so nothing in the record told them apart. The group the comparison was taken within is a held level: not_applicable, because that level sits on both sides of the contrast."
+ },
+ {
+  "op": "append",
+  "path": "analyses[4].effect.cells",
+  "value": {
+   "term": "term-group",
+   "level": {
+    "extraction_status": "extracted",
+    "value": "healthy controls",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The differences of activation were analyzed for the main effect and simple effect of the group, task and the interaction effects of group by task."
+       ]
+      }
+     ]
+    }
+   },
+   "direction": {
+    "extraction_status": "extracted",
+    "value": "held",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The differences of activation were analyzed for the main effect and simple effect of the group, task and the interaction effects of group by task."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "The same held level for the control group, and the cell that distinguishes analyses[4] from analyses[3]."
+ },
+ {
+  "op": "set",
+  "path": "analyses[5].effect.cells[1].level",
+  "value": "healthy controls",
+  "quote": "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors.",
+  "why": "Cell-ed as 'healthy control subjects' against a declaration reading 'healthy controls', so it joined nothing. The mapper joins these on the string."
+ },
+ {
+  "op": "append",
+  "path": "model_estimations[1].terms",
+  "value": {
+   "local_id": "term-disease-activity",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "disease activity state",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "categorical",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   },
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "between_subject",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   },
+   "levels": [
+    {
+     "level": {
+      "extraction_status": "extracted",
+      "value": "active",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "level": {
+      "extraction_status": "extracted",
+      "value": "remission",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "why": "analyses[6] compares active against remission RA patients and cell-ed both onto term-group, whose levels are RA patients and healthy controls. Disease activity is a second between-subject factor over the patient group, so it needs its own term rather than two invented levels."
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].effect.cells[0].term",
+  "value": "term-disease-activity",
+  "why": "Repointed from term-group to the disease-activity factor."
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].effect.cells[0].level",
+  "value": "active",
+  "quote": "RA patients in active showed enhanced activation in the left precuneus, left middle frontal gyrus and right cingulate gyrus compared to the patients in remission.",
+  "why": "The level as the new term declares it."
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].effect.cells[1].term",
+  "value": "term-disease-activity",
+  "why": "Repointed from term-group to the disease-activity factor."
+ },
+ {
+  "op": "set",
+  "path": "analyses[6].effect.cells[1].level",
+  "value": "remission",
+  "quote": "RA patients in active showed enhanced activation in the left precuneus, left middle frontal gyrus and right cingulate gyrus compared to the patients in remission.",
+  "why": "The level as the new term declares it."
+ },
+ {
+  "op": "append",
+  "path": "model_estimations[1].terms",
+  "value": {
+   "local_id": "term-group",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "subject group",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors."
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "categorical",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors."
+       ]
+      }
+     ]
+    }
+   },
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "between_subject",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors."
+       ]
+      }
+     ]
+    }
+   },
+   "levels": [
+    {
+     "level": {
+      "extraction_status": "extracted",
+      "value": "RA patients",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "level": {
+      "extraction_status": "extracted",
+      "value": "healthy controls",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "A 2 × 2 factorial design analysis of variance (ANOVA) was designed for fMRI analyses, with the group (RA and HC group) and task (rotation and comparison) as factors."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "why": "term-group sat on me-first-level, which is fitted per participant and so cannot carry a between-subject factor. Moved to the group stage where the 2 x 2 ANOVA declares it."
+ },
+ {
+  "op": "append",
+  "path": "model_estimations[1].terms",
+  "value": {
+   "local_id": "term-das28-crp",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "DAS28-CRP",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "continuous",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   },
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "between_subject",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "DAS28-CRP is a between-subject clinical score and cannot be a column of a per-subject GLM."
+ },
+ {
+  "op": "append",
+  "path": "model_estimations[1].terms",
+  "value": {
+   "local_id": "term-das28-esr",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "DAS28-ESR",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "continuous",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   },
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "between_subject",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "A total of 27 RA patients (11 in remission, 16 in active) and 27 well-matched controls were enrolled."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "why": "DAS28-ESR is a between-subject clinical score and cannot be a column of a per-subject GLM."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[0].terms[4]",
+  "why": "Between-subject column removed from the first-level model; re-declared on the group stage above. Deleted from the end so the earlier indices stay valid."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[0].terms[3]",
+  "why": "Between-subject column removed from the first-level model; re-declared on the group stage above. Deleted from the end so the earlier indices stay valid."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[0].terms[2]",
+  "why": "Between-subject column removed from the first-level model; re-declared on the group stage above. Deleted from the end so the earlier indices stay valid."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[1].terms[1]",
+  "why": "term-task-anova restates me-first-level's task column at the stage above. A stage's terms are its own plus those of the stages it consumed, so the group model reaches task through inputs_from and must not copy it upward (representing-models.md 5.12)."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[1].terms[0]",
+  "why": "term-group-anova is the same duplication for the group factor; the moved term-group replaces it."
+ },
+ {
+  "op": "set",
+  "path": "analyses[3].model_estimation",
+  "value": "me-group-anova",
+  "why": "Named me-first-level, the per-participant stage, but these are group maps reported off the 2 x 2 ANOVA -- the paper's simple effects of task within each group. An Analysis names the top stage and reaches the stages below through inputs_from; naming the bottom one makes the group factor unreachable, which is what the cell added above exposed."
+ },
+ {
+  "op": "set",
+  "path": "analyses[4].model_estimation",
+  "value": "me-group-anova",
+  "why": "Named me-first-level, the per-participant stage, but these are group maps reported off the 2 x 2 ANOVA -- the paper's simple effects of task within each group. An Analysis names the top stage and reaches the stages below through inputs_from; naming the bottom one makes the group factor unreachable, which is what the cell added above exposed."
+ }
+]

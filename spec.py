@@ -294,35 +294,38 @@ VARIATION_LEVELS: Vocabulary = (
     ("within_subject", "Moves within a participant, like a repeated-measures factor"),
     ("between_subject", "Moves only across the sample, like a diagnosis or an age covariate"),
     ("both", "Moves both within and across participants"),
-    ("unstated", "The paper does not say"),
+    ("not_reported", "The paper does not say"),
 )
 
-#: How a cell weights its term. `unstated` and `not_applicable` are here because
-#: the schema's own enum has them and the record uses them: both F-test main
-#: effects in the baseline corpus carry `direction: unstated`, and a grid offering
-#: only the three signed options rendered an omnibus test as "every term adjusted
-#: for, none tested" -- the opposite of what the paper reports.
+#: How a cell weights its term. The unsigned options are here because the schema's
+#: own enum has them and the record uses them: a grid offering only the signed
+#: options rendered an omnibus test as "every term adjusted for, none tested" --
+#: the opposite of what the paper reports.
 #:
-#: The two unsigned options are separated by whether a sign exists at all, which is
-#: the schema's own distinction (`Direction`, `representing-models.md` §4): the
-#: question is whether a fuller report could have signed this cell. For a level an
-#: F-test spanned it could, so an undirected test is `unstated`; for a level the
-#: contrast was taken *within* it could not, because that level is on both sides at
-#: once, and that is the whole of what `not_applicable` says on a cell. Neither is
-#: labelled "unsigned": only `positive` and `negative` count as directional, which
-#: makes unsigned the property these two *share* rather than the one that tells them
-#: apart.
+#: Three of them record no sign, and which one a row is entitled to is the schema's
+#: own distinction (`Direction`, `representing-models.md` §4). `undirected` is a test
+#: that yields no sign to report; `not_reported` is a sign that exists and was withheld,
+#: recorded the way every other silence is -- `extraction_status: not_reported` on the
+#: cell's direction, not a value of its own;
+#: `held` is a level the contrast was taken *within*, which is on both sides at once
+#: and so could not have been signed by any report. None of the three is labelled
+#: "unsigned": only `positive` and `negative` count as directional, which makes
+#: unsigned the property they *share* rather than the one that tells them apart.
 #:
 #: The hints are tooltips, so they cannot be the only statement of that boundary --
 #: `DIRECTION_LEGEND` is the visible one, and each row's `meta` says which value that
 #: row's shape calls for, per `Exporter._row_meta`.
 DIRECTIONS: Vocabulary = (
-    ("positive", "Weighted positively, or a positive fitted coefficient"),
-    ("negative", "Weighted negatively, or the lesser side of the comparison"),
-    ("absent", "Not in this contrast -- adjusted for, or a zero weight"),
-    ("undirected", "An F or chi-square over this factor, which yields no per-level sign"),
-    ("unstated", "Compared directionally, and the paper does not print which way"),
-    ("held", "Held at one level, so on both sides of the comparison at once"),
+    ("positive", "The greater side of the comparison, or a positive fitted coefficient"),
+    ("negative", "The lesser side of the comparison, or a negative fitted coefficient"),
+    ("absent", "Weighted out: a zero weight, which leaves its term adjusted for rather "
+               "than tested"),
+    ("undirected", "An F or chi-square over this factor: one statistic for its levels, "
+                   "and no sign for any of them"),
+    ("not_reported", "The comparison had a side and the paper does not print which -- a "
+                      "t or z given without its sign"),
+    ("held", "The contrast was taken within this level, putting it on both sides at "
+             "once, so no report could have signed it"),
 )
 
 #: Standing above the grid, because the pair it separates is the one a reviewer gets
@@ -330,7 +333,7 @@ DIRECTIONS: Vocabulary = (
 #: needs the other. Static, so it states the rule; the per-row `meta` applies it.
 DIRECTION_LEGEND = (
     "Three ways to have no sign. **Undirected** if the test gives none -- an F or "
-    "chi-square over a factor returns one statistic for the set. **Unstated** if the "
+    "chi-square over a factor returns one statistic for the set. **Not reported** if the "
     "test had a direction and the paper does not print it. **Held** if none could "
     "exist, because the contrast was taken within that level and put it on both sides "
     "at once. **Absent** is none of the three: the level was weighted out, and its "
@@ -389,9 +392,20 @@ CHAT_TURNS = 25
 
 
 def model_version(model: str, version: str) -> str:
-    """The `model_version` the exporter stamps on every prediction it writes."""
+    """A `model_version` stamp in the form the exporter writes."""
 
     return f"{model or 'unknown'}@{version or 'unknown'}"
+
+
+#: The stamp on every exported prediction, whichever model produced the record it
+#: was built from. A project displays only the predictions whose `model_version`
+#: equals the one it has selected, and a project holds one selection, so stamping
+#: each paper with its own extractor left whole papers with no visible spans at
+#: all -- regions stored, addressed correctly, and never drawn. Which model did the
+#: extracting is a property of the record, and `extraction_metadata` answers it
+#: there; here the stamp's only job is to be the same one every task can be shown
+#: under.
+PREDICTION_VERSION = model_version("claude-opus-5", "adjudicated-0.1.0")
 
 
 def ours(stamp: str | None) -> bool:

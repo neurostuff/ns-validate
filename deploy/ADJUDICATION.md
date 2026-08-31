@@ -223,6 +223,15 @@ the record uses it for the stage cells but `unstated` for the group cells, incon
 > not supply. Putting it on `Direction` as well would have made one fact answerable in two
 > places, which is the failure this document names twice elsewhere.
 
+> **Resolved again, this time the way this asked.** `Direction` now carries `undirected`
+> for a test that yields no sign at all and `unstated` for a sign that exists and was
+> withheld, with `held` left holding the both-sides case that `not_applicable` was cut
+> down to above. So this paper's χ² cells are `undirected` and nothing has to be read off
+> `Effect.statistic.family` to know it. The objection above still stands on its own terms
+> — the family is where the *test* is stated, and it remains the only place — but a cell
+> that cannot be signed and a cell whose sign was not printed are different claims about
+> the cell, and one value could not carry both.
+
 ### E. `Allocation` cannot describe a single-arm trial with a comparison cohort
 
 `TgcHKMRfrVog` gives CBT to patients and scans healthy volunteers twice with no

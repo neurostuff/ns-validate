@@ -7,10 +7,11 @@
 - **Rationale, alternatives weighed, measurements, history** → a markdown file, linked from
   the code rather than restated in it. `docs/` for the review layer; `study-schema/*.md` for
   the schema — `representing-models.md` for how a reported result is encoded,
-  `storage-schema-design-notes.md` for why the schema has the shape it has.
+  `storage-schema-design-notes.md` for why the schema has the shape it has. Extraction,
+  normalization and the benchmark are pondie's, and so are their docs.
 - **A docstring or comment** carries the non-obvious constraint a reader needs *at that line*:
   why a guard exists, what breaks without it, which failure mode it prevents. A sentence or
-  two. `check_crossings` in `review/validate_record.py` is about the ceiling.
+  two. `check_crossings` in pondie's `validate_record.py` is about the ceiling.
 - **Never** write what the old code did, how it was changed, or what a test used to assert.
   "It replaces a test that…", "Two assertions and not three", "This was pinned to X and
   rotted" — that is commit-message material, and `git log` already has it.
@@ -20,7 +21,7 @@
 ### The schema is a special case
 
 `neuroimaging-study-storage/*.yaml` `description:` fields are rendered into the extraction
-prompt — `review/extract_record.py` tells the model that "the schema's own `description:`
+prompt — pondie's `extract_record.py` tells the model that "the schema's own `description:`
 fields are the extraction instructions". A description must therefore carry everything needed
 to **decide the value**: the decision rule, the vocabulary boundary, the plausible wrong answer
 and why it is wrong.

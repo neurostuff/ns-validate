@@ -462,6 +462,7 @@ def link_analyses(
     parsed: Mapping[str, Sequence[Mapping[str, Any]]],
     table_map: Mapping[str, str] | None = None,
     threshold: float = 0.5,
+    directions: Mapping[str, set[str]] | None = None,
 ) -> Links:
     """Join encoded analyses to the parsed ones they were read off.
 
@@ -473,22 +474,39 @@ def link_analyses(
     have. And assignment is globally greedy rather than per record, because a per-record
     argmax can hand one parsed analysis to two encodings -- and "two encodings off one
     parse" is precisely the over-split finding, so it must not be papered over.
+
+    `directions` is `{local_id: {cell directions}}`, and it exists for the parses stage 1
+    split by statistic sign. Those siblings are named `<parent> (positive)` and
+    `<parent> (negative)`, which no record analysis name resembles more than the other --
+    a record naming its contrast by frequency band scores identically against both, and
+    the tie then falls to whichever local_id sorts first. On `YwwKWoEFwY3G` that handed
+    the two positive theta rows to `analysis-alpha-encoding-age`, and the reviewer, shown
+    positive correlations, signed the alpha contrast positive. The sign is the one thing
+    that does distinguish them, so it breaks the tie -- but only for a sibling carrying
+    `split_direction`, so nothing else in the assignment moves.
     """
 
     pubget_of: dict[str, list[str]] = {}
     for pubget_id, local_id in (table_map or {}).items():
         pubget_of.setdefault(local_id, []).append(pubget_id)
 
-    candidates: list[tuple[float, float, str, str, int]] = []
+    candidates: list[tuple[float, int, float, str, str, int]] = []
     for local_id, (name, tables) in record.items():
         allowed = [t for local in tables or [] for t in pubget_of.get(local, [])]
+        signs = (directions or {}).get(local_id) or set()
         for table_id in allowed or list(parsed):
             for position, sibling in enumerate(parsed.get(table_id) or []):
                 score = name_score(name, sibling.get("name"))
-                if score >= threshold:
-                    candidates.append(
-                        (score, name_overlap(name, sibling.get("name")), local_id, table_id, position)
-                    )
+                if score < threshold:
+                    continue
+                split = sibling.get("split_direction")
+                # 0 sorts first: agreement, or nothing to say. 1 is a sign-split sibling
+                # whose direction this encoding's cells contradict.
+                mismatch = int(bool(split) and bool(signs) and split not in signs)
+                candidates.append((
+                    score, mismatch, name_overlap(name, sibling.get("name")),
+                    local_id, table_id, position,
+                ))
 
     links = Links()
     taken_records: set[str] = set()
@@ -496,8 +514,8 @@ def link_analyses(
     # Score first, then symmetric overlap to separate an identity from a subset, then the
     # ids so the result never depends on dict ordering. Dropping the overlap term rotates
     # the assignment on any paper whose analysis names nest -- see `name_overlap`.
-    for score, _overlap, local_id, table_id, position in sorted(
-        candidates, key=lambda c: (-c[0], -c[1], c[2], c[3], c[4])
+    for score, _mismatch, _overlap, local_id, table_id, position in sorted(
+        candidates, key=lambda c: (-c[0], c[1], -c[2], c[3], c[4], c[5])
     ):
         if local_id in taken_records or (table_id, position) in taken_siblings:
             continue

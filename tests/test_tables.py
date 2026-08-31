@@ -374,7 +374,12 @@ def test_a_link_stays_inside_the_table_the_record_declared(paper) -> None:
         # separates a subset from an identity is `name_overlap`, the Jaccard, which is why
         # `tasks.WEAK_OVERLAP` gates the reviewer's caution on it as well as on the score.
         parsed_name = parsed[table_id][position]["name"]
-        identical = record[local_id][0].strip() == parsed_name.strip()
+        # Identity on the *tokens the scorers compare*, not on the raw strings. `qkRhySdfcWYH`
+        # records "The effect of BMI on ..." against a parse named "Effect of BMI on ...":
+        # both scores are 1.0 because `_tokens` drops the article, and they are the same
+        # analysis. Comparing raw strings here would make the two halves of this equivalence
+        # use different notions of "the same name", and fail on a leading "The".
+        identical = tables._tokens(record[local_id][0]) == tables._tokens(parsed_name)
         agreed = score == 1 and tables.name_overlap(record[local_id][0], parsed_name) == 1
         assert agreed == identical, (
             f"{local_id} scored {score} against {parsed_name!r}: a perfect score and a "
@@ -676,3 +681,39 @@ def test_the_built_text_still_hashes_to_what_every_record_claims(paper) -> None:
         f"{paper}: the built text no longer hashes to what its record was extracted "
         "against, so every span offset in it is wrong"
     )
+
+
+def test_a_sign_split_parse_is_linked_by_the_sign_its_cells_carry() -> None:
+    """`Encoding (positive)` and `Encoding (negative)` are indistinguishable by name.
+
+    A record analysis naming its contrast by frequency band scores identically against both,
+    and the tie used to fall to whichever local_id sorted first -- which handed the positive
+    theta rows to the alpha contrast on `YwwKWoEFwY3G`, and a reviewer shown two positive
+    correlations signed the alpha contrast positive.
+    """
+    import tables
+
+    record = {
+        "a-alpha-encoding": ("Age correlation with alpha activity during encoding", ["tbl1"]),
+        "a-theta-encoding": ("Age correlation with theta activity during encoding", ["tbl1"]),
+    }
+    parsed = {"t1": [
+        {"name": "Encoding (positive)", "split_direction": "positive", "points": []},
+        {"name": "Encoding (negative)", "split_direction": "negative", "points": []},
+    ]}
+    links = tables.link_analyses(
+        record, parsed, {"t1": "tbl1"},
+        directions={"a-alpha-encoding": {"negative"}, "a-theta-encoding": {"positive"}},
+    )
+    assert links.matched["a-alpha-encoding"][1] == 1, "alpha must take the negative split"
+    assert links.matched["a-theta-encoding"][1] == 0, "theta must take the positive split"
+
+
+def test_without_directions_the_sign_split_link_is_unchanged() -> None:
+    """The tiebreak must not fire when there is nothing to break the tie with."""
+    import tables
+
+    record = {"a": ("Encoding", ["tbl1"])}
+    parsed = {"t1": [{"name": "Encoding (positive)", "split_direction": "positive",
+                      "points": []}]}
+    assert tables.link_analyses(record, parsed, {"t1": "tbl1"}).matched["a"][1] == 0

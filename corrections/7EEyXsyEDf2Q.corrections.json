@@ -1,0 +1,23 @@
+[
+ {
+  "op": "set",
+  "path": "model_estimations[0].terms[1].levels[0].order",
+  "value": 1,
+  "quote": "In the 0-back condition, the target corresponded to the first pseudo-word presented",
+  "why": "The load factor is ordered and the extractor left all three levels unordered. 0-back holds nothing across items, so it is the bottom of the series. Without order the three levels arrive as an unordered set and the 2-back > 0-back contrast in analyses[8] reads as an arbitrary pair rather than the extremes of a load series."
+ },
+ {
+  "op": "set",
+  "path": "model_estimations[0].terms[1].levels[1].order",
+  "value": 2,
+  "quote": "in the 1-back condition, the target occurred each time a pseudo-word matched the immediately preceding pseudo-word",
+  "why": "One item held. Sits between 0-back and 2-back, which is exactly the level the extremes contrast weights out."
+ },
+ {
+  "op": "set",
+  "path": "model_estimations[0].terms[1].levels[2].order",
+  "value": 3,
+  "quote": "Participants were instructed to respond with a button press when they heard a target in a sequence of pseudo-words.",
+  "why": "Two items held, the top of the series. The quote is the task description rather than the 2-back clause because the sentence naming it is split across a footnote marker in the normalized text and does not resolve; the ordering itself is carried by the condition names, which the source states."
+ }
+]

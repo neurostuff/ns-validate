@@ -1,0 +1,2884 @@
+[
+ {
+  "op": "set",
+  "path": "groups[0].acquired_count",
+  "value": 27,
+  "quote": "Two OCD patients who fulfilled inclusion criteria refused to participate in the MRI scanning. They were not counted within the OCD sample total of 27.",
+  "why": "Read as 25 by subtracting the two refusers from 27, but the sentence says the opposite -- they were never inside the 27. All four analyses report n = 27 and df = 48, which is 27 + 23 - 2, so 25 contradicted the record's own statistics."
+ },
+ {
+  "op": "set",
+  "path": "groups[0].approached_count",
+  "value": 29,
+  "quote": "Two OCD patients who fulfilled inclusion criteria refused to participate in the MRI scanning. They were not counted within the OCD sample total of 27.",
+  "value_source": "generated",
+  "why": "The 27 scanned plus the two who met criteria and declined the scan. This is where the two belong: approached and not enrolled, which is what the sentence describes."
+ },
+ {
+  "op": "set",
+  "path": "design.assignment_structure",
+  "value": "within_subject",
+  "quote": "After receiving clinical feature measurements and DTI scans at baseline, 15 of the 27 OCD patients agreed to accept SSRI treatment only (6 of 15 OCD patients were drug-naive).",
+  "value_source": "generated",
+  "why": "single_group means one cohort measured once with no arms and no repeated occasions, and this study has an arm and two occasions. The vocabulary names this case exactly: within_subject is 'every participant measured on several occasions around one intervention, with no randomized order of arms to cross over. A single-arm pre-post design is this rather than a crossover.'"
+ },
+ {
+  "op": "raw",
+  "path": "groups[2].arm",
+  "value": "arm-ssri",
+  "why": "The one Group that received the one Arm did not reference it, so arm-ssri was declared and reached by nothing. With assignment_structure now within_subject the arm is a property of the group that received it rather than of a condition. Written with op raw rather than set: a cross-reference is a bare local_id string and the slot was absent, so set would have minted an ExtractedValue wrapper around it."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[0].terms[1]",
+  "why": "term-parameter made FA/AD/RD/MD a within-subject factor. They are four dependent variables, not a column of any design matrix: the paper fits 'a 2-sample group t-test' on each map separately, and which map an analysis is about is already in Analysis.measure.specific_metric. As a term it landed in the derived adjustment set of all four analyses, so each claimed to have controlled for which diffusion parameter it was measuring -- and the four then shared a term list describing a repeated-measures design nobody fitted."
+ },
+ {
+  "op": "delete",
+  "path": "model_estimations[1].terms[2]",
+  "why": "The same error one model down. The paper is explicit that the ANOVA was run 'in the analysis of each DTI-derived parameter' -- one model per parameter, so the parameter cannot be a factor inside it."
+ },
+ {
+  "op": "set",
+  "path": "model_estimations[0].model_family",
+  "value": "glm",
+  "value_source": "generated",
+  "quote": "We performed a whole-brain voxel-based analysis using the normalized and smoothed FA, AD, RD and MD maps for a 2-sample group t-test",
+  "why": "A two-sample t-test is a GLM with one two-level factor. anova was left over from reading the paper's later repeated-measures ANOVA, which is the other model."
+ },
+ {
+  "op": "append",
+  "path": "groups",
+  "why": "The paper's second main finding is that the baseline abnormalities were not a medication effect, and it rests on a comparison of two subgroups the record does not have. They are separate Groups: Table 1 characterizes them separately and their medication_status is what distinguishes them -- drug-naive against previously medicated but washed out for eight weeks. Folding both into grp-ocd's free-text medication_status leaves nothing for the comparison to be between.",
+  "value": {
+   "local_id": "grp-ocd-naive",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "drug-naive OCD subgroup",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "| Variable                       | OCD whole group (n = 27) | Drug-naïve OCD subgroup (n = 13) | previously medicated OCD subgroup (n = 14) | Control group (n = 23) |"
+       ]
+      }
+     ]
+    }
+   },
+   "description": {
+    "extraction_status": "extracted",
+    "value": "The 13 of the 27 OCD patients who had never received pharmacotherapy.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+       ]
+      }
+     ]
+    }
+   },
+   "species": {
+    "extraction_status": "extracted",
+    "value": "human",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "enrolled_count": {
+    "extraction_status": "extracted",
+    "value": 13,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+       ]
+      }
+     ]
+    }
+   },
+   "acquired_count": {
+    "extraction_status": "extracted",
+    "value": 13,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+       ]
+      }
+     ]
+    }
+   },
+   "is_healthy": {
+    "extraction_status": "extracted",
+    "value": false,
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "medical_condition": {
+    "extraction_status": "extracted",
+    "value": [
+     "obsessive-compulsive disorder"
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "a DSM-IV diagnosis of OCD"
+       ]
+      }
+     ]
+    }
+   },
+   "medication_status": {
+    "extraction_status": "extracted",
+    "value": "drug_naive",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+       ]
+      }
+     ]
+    }
+   },
+   "age_mean": {
+    "extraction_status": "extracted",
+    "value": 26.1,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "| Age, mean± SD, y               | 25.5±7.0                 | 26.1±9.3                         | 24.9±4.1                                   | 28.8±7.6               |"
+       ]
+      }
+     ]
+    }
+   },
+   "age_standard_deviation": {
+    "extraction_status": "extracted",
+    "value": 9.3,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "| Age, mean± SD, y               | 25.5±7.0                 | 26.1±9.3                         | 24.9±4.1                                   | 28.8±7.6               |"
+       ]
+      }
+     ]
+    }
+   },
+   "age_unit": {
+    "extraction_status": "extracted",
+    "value": "years",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "groups",
+  "why": "the other side of the same comparison",
+  "value": {
+   "local_id": "grp-ocd-premedicated",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "previously medicated OCD subgroup",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "| Variable                       | OCD whole group (n = 27) | Drug-naïve OCD subgroup (n = 13) | previously medicated OCD subgroup (n = 14) | Control group (n = 23) |"
+       ]
+      }
+     ]
+    }
+   },
+   "description": {
+    "extraction_status": "extracted",
+    "value": "The 14 OCD patients with a medication history, free of pharmacotherapy for at least eight weeks before the baseline scan.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+       ]
+      }
+     ]
+    }
+   },
+   "species": {
+    "extraction_status": "extracted",
+    "value": "human",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "enrolled_count": {
+    "extraction_status": "extracted",
+    "value": 14,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "There were no significant differences between the 13 drug-naive and 14 previously medicated OCD patients"
+       ]
+      }
+     ]
+    }
+   },
+   "acquired_count": {
+    "extraction_status": "extracted",
+    "value": 14,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "There were no significant differences between the 13 drug-naive and 14 previously medicated OCD patients"
+       ]
+      }
+     ]
+    }
+   },
+   "is_healthy": {
+    "extraction_status": "extracted",
+    "value": false,
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "medical_condition": {
+    "extraction_status": "extracted",
+    "value": [
+     "obsessive-compulsive disorder"
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "a DSM-IV diagnosis of OCD"
+       ]
+      }
+     ]
+    }
+   },
+   "medication_status": {
+    "extraction_status": "extracted",
+    "value": "previously medicated, washed out for at least 8 weeks",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+       ]
+      }
+     ]
+    }
+   },
+   "age_mean": {
+    "extraction_status": "extracted",
+    "value": 24.9,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "| Age, mean± SD, y               | 25.5±7.0                 | 26.1±9.3                         | 24.9±4.1                                   | 28.8±7.6               |"
+       ]
+      }
+     ]
+    }
+   },
+   "age_standard_deviation": {
+    "extraction_status": "extracted",
+    "value": 4.1,
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "| Age, mean± SD, y               | 25.5±7.0                 | 26.1±9.3                         | 24.9±4.1                                   | 28.8±7.6               |"
+       ]
+      }
+     ]
+    }
+   },
+   "age_unit": {
+    "extraction_status": "extracted",
+    "value": "years",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   }
+  }
+ },
+ {
+  "op": "raw",
+  "path": "regions",
+  "value": [
+   {
+    "local_id": "reg-abnormal-rd",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "brain regions with abnormal RD values",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A General Linear Model repeated-measure analysis of covariance (ANOVA) was used in the analysis of each DTI-derived parameter before and after treatment. Pre and post-treatment and brain regions with abnormal DTI-derived parameters were set as within-subject factors"
+        ]
+       }
+      ]
+     }
+    },
+    "definition_method": {
+     "extraction_status": "extracted",
+     "value": "same_study_analysis",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+        ]
+       }
+      ]
+     }
+    },
+    "region_type": {
+     "extraction_status": "extracted",
+     "value": "functional_cluster",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "description": {
+     "extraction_status": "extracted",
+     "value": "The clusters where radial diffusivity differed between the 27 OCD patients and the 23 controls at baseline -- left medial superior frontal gyrus, left striatum, left temporal lobe, left fusiform/occipital, left insula, right frontal lobe and right midbrain -- used to extract regional means.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "reg-abnormal-md",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "brain regions with abnormal MD values",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A General Linear Model repeated-measure analysis of covariance (ANOVA) was used in the analysis of each DTI-derived parameter before and after treatment. Pre and post-treatment and brain regions with abnormal DTI-derived parameters were set as within-subject factors"
+        ]
+       }
+      ]
+     }
+    },
+    "definition_method": {
+     "extraction_status": "extracted",
+     "value": "same_study_analysis",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+        ]
+       }
+      ]
+     }
+    },
+    "region_type": {
+     "extraction_status": "extracted",
+     "value": "functional_cluster",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "description": {
+     "extraction_status": "extracted",
+     "value": "The clusters where mean diffusivity differed between patients and controls at baseline, used to extract regional means.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "local_id": "reg-left-striatum",
+    "name": {
+     "extraction_status": "extracted",
+     "value": "left striatum",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "|                     | Left striatum                       | −26                         | −6                            | −2                            | 55           | 4.36    |"
+        ]
+       }
+      ]
+     }
+    },
+    "definition_method": {
+     "extraction_status": "extracted",
+     "value": "same_study_analysis",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+        ]
+       }
+      ]
+     }
+    },
+    "region_type": {
+     "extraction_status": "extracted",
+     "value": "functional_cluster",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "description": {
+     "extraction_status": "extracted",
+     "value": "The left striatum cluster where FA differed between patients and controls at baseline.",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "why": "The treatment ANOVA and the medication-history comparison both ran over means extracted from the clusters the baseline analyses found, which is a Region delimited by this study's own earlier result. Without it, term-region's levels name places nothing declares and the ROI analyses have no search space. The record carried no regions slot at all, so all three arrive together rather than by append: an absent container is not an empty one."
+ },
+ {
+  "op": "raw",
+  "path": "model_estimations[1].terms[1].levels",
+  "value": [
+   {
+    "level": {
+     "extraction_status": "extracted",
+     "value": "abnormal RD regions",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A General Linear Model repeated-measure analysis of covariance (ANOVA) was used in the analysis of each DTI-derived parameter before and after treatment. Pre and post-treatment and brain regions with abnormal DTI-derived parameters were set as within-subject factors"
+        ]
+       }
+      ]
+     }
+    },
+    "regions": [
+     "reg-abnormal-rd"
+    ]
+   },
+   {
+    "level": {
+     "extraction_status": "extracted",
+     "value": "abnormal MD regions",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "A General Linear Model repeated-measure analysis of covariance (ANOVA) was used in the analysis of each DTI-derived parameter before and after treatment. Pre and post-treatment and brain regions with abnormal DTI-derived parameters were set as within-subject factors"
+        ]
+       }
+      ]
+     }
+    },
+    "regions": [
+     "reg-abnormal-md"
+    ]
+   }
+  ],
+  "why": "term-region's levels named two sets of places and pointed at neither. FactorLevel.regions is the slot for a factor comparing places, and with the Regions now declared the levels can reach them."
+ },
+ {
+  "op": "append",
+  "path": "model_estimations[1].terms",
+  "why": "Both interaction F-tests the paper reports are tests of a timepoint-by-region product column, and the model declared no such column -- interaction_with was empty on both factors. Without it, representing-models.md's first derivation step can never fire and an interaction and a main effect of the same factors come out as the same record. This is the same repair the insomnia paper needed.",
+  "value": {
+   "local_id": "term-time-x-region",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "pre/post treatment × brain region",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+       ]
+      }
+     ]
+    }
+   },
+   "type": {
+    "extraction_status": "extracted",
+    "value": "categorical",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "interaction_with": [
+    "term-time",
+    "term-region"
+   ],
+   "variation_level": {
+    "extraction_status": "extracted",
+    "value": "within_subject",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "me-treatment was declared, given a timepoint factor and a region factor, and then referenced by no Analysis at all -- so the paper's second headline finding, that 12 weeks of SSRI partly reversed the RD abnormality, was nowhere in the record. A signed pair of cells on an occasion factor is exactly what the readme says a longitudinal pre-post comparison is, and reading the signs derives `contrast`: baseline positive because RD was higher then, follow-up negative because it fell. prespecification takes the paper's own word, exploratory: the vocabulary is closed (exploratory, preregistered, unstated) and has no value for a stated hypothesis that was never registered, which is what this study has. inference_settings is filled rather than left empty: audit_records.py flags an analysis whose paper describes thresholding and whose settings are blank, and this paper sets p < 0.05 two-tailed for every ROI-level test.",
+  "value": {
+   "local_id": "analysis-rd-treatment",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "RD before versus after 12-week SSRI treatment",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Repeated-measures ANOVA of radial diffusivity in the regions with abnormal RD, before against after 12 weeks of SSRI pharmacotherapy in 15 OCD patients.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "This study was therefore designed to be exploratory, using a whole-brain analysis to provide a broad perspective of the pathology found in this patient sample."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Radial diffusivity fell over 12 weeks of SSRI treatment; post hoc tests localized the decrease to the left striatum (p = 0.026) and the right midbrain (p = 0.044)."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "reg-abnormal-rd"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "diffusion",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "diffusion_metric",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "RD",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "radial diffusivity",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+        ]
+       }
+      ]
+     }
+    },
+    "unit": {
+     "extraction_status": "extracted",
+     "value": "10−3 mm2/s",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The units of radial diffusivity (RD), axial diffusivity (AD) and mean diffusivity (MD) is 10−3 mm2/s."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "grp-ssri-followup",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 15,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "After receiving clinical feature measurements and DTI scans at baseline, 15 of the 27 OCD patients agreed to accept SSRI treatment only (6 of 15 OCD patients were drug-naive)."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-time",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "before 12-week SSRI treatment",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "positive",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "decreased RD was observed in the left striatum"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term-time",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "after 12-week SSRI treatment",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "negative",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "decreased RD was observed in the left striatum"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "f",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_numerator": {
+      "extraction_status": "extracted",
+      "value": 1,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_denominator": {
+      "extraction_status": "extracted",
+      "value": 14,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The effect of pre and post-treatment in brain regions with abnormal RD values was found to be statistically significant (F = 7.079, df = 1,14, p = 0.019)"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq-dti"
+   ],
+   "model_estimation": "me-treatment",
+   "preprocessing": "prep-dti",
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "roi",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "LSD post hoc",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "The paper reports the interaction as a separate F, and it is a different claim from the main effect: the change over treatment was not the same in every abnormal-RD region. One unsigned cell on the product column is the whole effect, per §3's worked interaction -- unsigned because an F does not report a sign, and `unstated` rather than `not_applicable` because a product column names no level and so cannot have sat on both sides of anything. prespecification takes the paper's own word, exploratory: the vocabulary is closed (exploratory, preregistered, unstated) and has no value for a stated hypothesis that was never registered, which is what this study has. inference_settings is filled rather than left empty: audit_records.py flags an analysis whose paper describes thresholding and whose settings are blank, and this paper sets p < 0.05 two-tailed for every ROI-level test.",
+  "value": {
+   "local_id": "analysis-rd-region-interaction",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "RD pre/post × region interaction",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Pre- and post-treatment by brain-region interaction for radial diffusivity in the regions with abnormal RD.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "This study was therefore designed to be exploratory, using a whole-brain analysis to provide a broad perspective of the pathology found in this patient sample."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "The pre-to-post change in radial diffusivity differed across the regions with abnormal RD."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "reg-abnormal-rd"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "diffusion",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "diffusion_metric",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "RD",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "radial diffusivity",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+        ]
+       }
+      ]
+     }
+    },
+    "unit": {
+     "extraction_status": "extracted",
+     "value": "10−3 mm2/s",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The units of radial diffusivity (RD), axial diffusivity (AD) and mean diffusivity (MD) is 10−3 mm2/s."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "grp-ssri-followup",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 15,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "After receiving clinical feature measurements and DTI scans at baseline, 15 of the 27 OCD patients agreed to accept SSRI treatment only (6 of 15 OCD patients were drug-naive)."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-time-x-region",
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "undirected",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "f",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_numerator": {
+      "extraction_status": "extracted",
+      "value": 4,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_denominator": {
+      "extraction_status": "extracted",
+      "value": 54,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "There was a significant pre and post-treatment × brain regions with abnormal RD values interaction (F = 5.375, df = 4,54, p = 0.001)"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq-dti"
+   ],
+   "model_estimation": "me-treatment",
+   "preprocessing": "prep-dti",
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "roi",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "LSD post hoc",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "The MD main effect is reported and is not significant, which is a result the record should carry rather than drop -- the comparison was made. Its direction is reported, though: the post hoc localizes a decrease to the right midbrain, so the cells are signed the same way as RD's. prespecification takes the paper's own word, exploratory: the vocabulary is closed (exploratory, preregistered, unstated) and has no value for a stated hypothesis that was never registered, which is what this study has. inference_settings is filled rather than left empty: audit_records.py flags an analysis whose paper describes thresholding and whose settings are blank, and this paper sets p < 0.05 two-tailed for every ROI-level test.",
+  "value": {
+   "local_id": "analysis-md-treatment",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "MD before versus after 12-week SSRI treatment",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Repeated-measures ANOVA of mean diffusivity in the regions with abnormal MD, before against after 12 weeks of SSRI pharmacotherapy in 15 OCD patients.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "This study was therefore designed to be exploratory, using a whole-brain analysis to provide a broad perspective of the pathology found in this patient sample."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "The overall pre-to-post change in mean diffusivity was not significant (p = 0.076), though a post hoc decrease was found in the right midbrain (p = 0.019)."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "reg-abnormal-md"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "diffusion",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "diffusion_metric",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "MD",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "mean diffusivity",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+        ]
+       }
+      ]
+     }
+    },
+    "unit": {
+     "extraction_status": "extracted",
+     "value": "10−3 mm2/s",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The units of radial diffusivity (RD), axial diffusivity (AD) and mean diffusivity (MD) is 10−3 mm2/s."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "grp-ssri-followup",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 15,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "After receiving clinical feature measurements and DTI scans at baseline, 15 of the 27 OCD patients agreed to accept SSRI treatment only (6 of 15 OCD patients were drug-naive)."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-time",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "before 12-week SSRI treatment",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "positive",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Decreased MD was also found in the right midbrain"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term-time",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "after 12-week SSRI treatment",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "negative",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Decreased MD was also found in the right midbrain"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "f",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_numerator": {
+      "extraction_status": "extracted",
+      "value": 1,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_denominator": {
+      "extraction_status": "extracted",
+      "value": 14,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Although the effect of pre and post-treatment in the brain regions with abnormal MD values was not statistically significant (F = 3.669, df = 1,14, p = 0.076)"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq-dti"
+   ],
+   "model_estimation": "me-treatment",
+   "preprocessing": "prep-dti",
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "roi",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "LSD post hoc",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "the MD interaction, the same shape as RD's prespecification takes the paper's own word, exploratory: the vocabulary is closed (exploratory, preregistered, unstated) and has no value for a stated hypothesis that was never registered, which is what this study has. inference_settings is filled rather than left empty: audit_records.py flags an analysis whose paper describes thresholding and whose settings are blank, and this paper sets p < 0.05 two-tailed for every ROI-level test.",
+  "value": {
+   "local_id": "analysis-md-region-interaction",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "MD pre/post × region interaction",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Pre- and post-treatment by brain-region interaction for mean diffusivity in the regions with abnormal MD.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "This study was therefore designed to be exploratory, using a whole-brain analysis to provide a broad perspective of the pathology found in this patient sample."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "The pre-to-post change in mean diffusivity differed across the regions with abnormal MD."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "reg-abnormal-md"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "diffusion",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "diffusion_metric",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "MD",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "mean diffusivity",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+        ]
+       }
+      ]
+     }
+    },
+    "unit": {
+     "extraction_status": "extracted",
+     "value": "10−3 mm2/s",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The units of radial diffusivity (RD), axial diffusivity (AD) and mean diffusivity (MD) is 10−3 mm2/s."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "grp-ssri-followup",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 15,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "After receiving clinical feature measurements and DTI scans at baseline, 15 of the 27 OCD patients agreed to accept SSRI treatment only (6 of 15 OCD patients were drug-naive)."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-time-x-region",
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "undirected",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "f",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_numerator": {
+      "extraction_status": "extracted",
+      "value": 3,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_denominator": {
+      "extraction_status": "extracted",
+      "value": 43,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "the pre and post-treatment × brain regions with abnormal MD values interaction was found to be significant (F = 6.869, df = 3,43, p = 0.001)"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq-dti"
+   ],
+   "model_estimation": "me-treatment",
+   "preprocessing": "prep-dti",
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "roi",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "LSD post hoc",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "ANOVAs with least significant difference (LSD) post hoc tests were used to compare regional DTI-derived parameter changes before and after treatment in OCD patients"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "model_estimations",
+  "why": "The medication-history comparison is a set of independent t-tests on regional means over two subgroups -- a different design matrix from the baseline voxelwise model and from the repeated-measures ANOVA, so its own record.",
+  "value": {
+   "local_id": "me-medication-history",
+   "model_family": {
+    "extraction_status": "extracted",
+    "value": "glm",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "model_type": {
+    "extraction_status": "extracted",
+    "value": "independent-samples t-tests on regional means",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "model_settings": {
+    "extraction_status": "extracted",
+    "value": "Mean FA, RD, AD and MD extracted from the clusters that differed between patients and controls at baseline, compared between the drug-naive and previously medicated subgroups.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "stage": {
+    "extraction_status": "extracted",
+    "value": "group",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "estimator": {
+    "extraction_status": "extracted",
+    "value": "independent t-test",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Independent t-tests were employed in the analyses of group differences in demographic variables between OCD patients and normal controls, and in demographic and clinical features between drug-naive and previously medicated OCD patients"
+       ]
+      }
+     ]
+    }
+   },
+   "terms": [
+    {
+     "local_id": "term-medication-history",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "medication history",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+         ]
+        }
+       ]
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "categorical",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "levels": [
+      {
+       "level": {
+        "extraction_status": "extracted",
+        "value": "drug-naive",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+           ]
+          }
+         ]
+        }
+       },
+       "groups": [
+        "grp-ocd-naive"
+       ]
+      },
+      {
+       "level": {
+        "extraction_status": "extracted",
+        "value": "previously medicated",
+        "value_source": "reported",
+        "evidence": {
+         "status": "present",
+         "sets": [
+          {
+           "quotes": [
+            "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+           ]
+          }
+         ]
+        }
+       },
+       "groups": [
+        "grp-ocd-premedicated"
+       ]
+      }
+     ],
+     "variation_level": {
+      "extraction_status": "extracted",
+      "value": "between_subject",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "Table 3 is a reported inferential test and had no Analysis. It is the paper's negative control -- 'these abnormalities were not a result of previous medication use' -- and the whole reason the cohort is described as unmedicated rather than drug-naive. Both cells take `unstated`: the comparison was made and no direction came out of it, which is not the same as no comparison having been made. Reading signs derives `omnibus`. prespecification takes the paper's own word, exploratory: the vocabulary is closed (exploratory, preregistered, unstated) and has no value for a stated hypothesis that was never registered, which is what this study has. inference_settings is filled rather than left empty: audit_records.py flags an analysis whose paper describes thresholding and whose settings are blank, and this paper sets p < 0.05 two-tailed for every ROI-level test.",
+  "value": {
+   "local_id": "analysis-medication-history",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "Mean FA, RD, AD and MD between drug-naive and previously medicated OCD patients",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "We found no significant group difference in terms of mean FA, RD, AD and MD values ( Table 3 )"
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Mean FA, RD, AD and MD values in the clusters that differed between patients and controls at baseline, compared between the 13 drug-naive and 14 previously medicated OCD patients.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "This study was therefore designed to be exploratory, using a whole-brain analysis to provide a broad perspective of the pathology found in this patient sample."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "No significant difference in mean FA, RD, AD or MD between the drug-naive and previously medicated subgroups, so the baseline abnormalities are not explained by medication history."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "We found no significant group difference in terms of mean FA, RD, AD and MD values ( Table 3 )"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "reg-abnormal-rd",
+    "reg-abnormal-md",
+    "reg-left-striatum"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "diffusion",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "diffusion_metric",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "mean FA, RD, AD and MD values",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "To compare DTI-derived parameters of patients with and without a history of medication, mean FA, RD, AD and MD values were extracted in regions where significant differences had been found previously between the patient and healthy groups"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "grp-ocd-naive",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 13,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "group": "grp-ocd-premedicated",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 14,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "There were no significant differences between the 13 drug-naive and 14 previously medicated OCD patients"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-medication-history",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "drug-naive",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We found no significant group difference in terms of mean FA, RD, AD and MD values ( Table 3 )"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term-medication-history",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "previously medicated",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "being free of pharmacotherapy for at least 8 weeks before baseline (13 of the 27 OCD patients were drug-naive)"
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "We found no significant group difference in terms of mean FA, RD, AD and MD values ( Table 3 )"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "t",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "| FA                  | Left medial superior frontal gyrus  | 0.200±0.015                  | 0.195±0.018                            | 0.099  | 0.922 |"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq-dti"
+   ],
+   "model_estimation": "me-medication-history",
+   "preprocessing": "prep-dti",
+   "tables": [
+    "tbl3"
+   ],
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "roi",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The tests were two-tailed and the threshold of statistical significance was set at p<0.05."
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The tests were two-tailed and the threshold of statistical significance was set at p<0.05."
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "none; the ROI-level tests are reported uncorrected",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The tests were two-tailed and the threshold of statistical significance was set at p<0.05."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "model_estimations",
+  "why": "The symptom correlations are a third design: a partial correlation of a regional mean against a clinical score, adjusted for age. ModelTerm.assessment is the slot saying which instrument the predictor came from, and nothing in the record used it.",
+  "value": {
+   "local_id": "me-symptom-correlation",
+   "model_family": {
+    "extraction_status": "extracted",
+    "value": "glm",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "model_type": {
+    "extraction_status": "extracted",
+    "value": "Pearson partial correlation, adjusted for age",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The values of these parameters were then correlated to the clinical scores using Pearson's partial correlation analyses, adjusted with age as a controlling factor."
+       ]
+      }
+     ]
+    }
+   },
+   "model_settings": {
+    "extraction_status": "extracted",
+    "value": "Regional mean FA, AD, RD and MD correlated with clinical scores, with age as a controlling factor.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The values of these parameters were then correlated to the clinical scores using Pearson's partial correlation analyses, adjusted with age as a controlling factor."
+       ]
+      }
+     ]
+    }
+   },
+   "stage": {
+    "extraction_status": "extracted",
+    "value": "group",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "estimator": {
+    "extraction_status": "extracted",
+    "value": "Pearson partial correlation",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The values of these parameters were then correlated to the clinical scores using Pearson's partial correlation analyses, adjusted with age as a controlling factor."
+       ]
+      }
+     ]
+    }
+   },
+   "terms": [
+    {
+     "local_id": "term-ybocs",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "Y-BOCS total score",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+         ]
+        }
+       ]
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "continuous",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "assessment": "asmt-ybocs",
+     "variation_level": {
+      "extraction_status": "extracted",
+      "value": "between_subject",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "source_definition": {
+      "extraction_status": "extracted",
+      "value": "Total Yale-Brown Obsessive Compulsive Scale score at baseline.",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The obsessive-compulsive symptoms of each participant were assessed using the Yale-Brown Obsessive Compulsive Scale (Y-BOCS)."
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "local_id": "term-age-covariate",
+     "name": {
+      "extraction_status": "extracted",
+      "value": "age",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The values of these parameters were then correlated to the clinical scores using Pearson's partial correlation analyses, adjusted with age as a controlling factor."
+         ]
+        }
+       ]
+      }
+     },
+     "type": {
+      "extraction_status": "extracted",
+      "value": "continuous",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "variation_level": {
+      "extraction_status": "extracted",
+      "value": "between_subject",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     },
+     "unit": {
+      "extraction_status": "extracted",
+      "value": "years",
+      "value_source": "generated",
+      "evidence": {
+       "status": "not_found"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "The only individual-difference result in the paper had no Analysis. It is a between-subject regression of a regional FA mean on a symptom score, so the derivation reads `cross_subject_regression` off the continuous term's variation_level. The cell is signed: the correlation is reported as positive. prespecification takes the paper's own word, exploratory: the vocabulary is closed (exploratory, preregistered, unstated) and has no value for a stated hypothesis that was never registered, which is what this study has. inference_settings is filled rather than left empty: audit_records.py flags an analysis whose paper describes thresholding and whose settings are blank, and this paper sets p < 0.05 two-tailed for every ROI-level test.",
+  "value": {
+   "local_id": "analysis-ybocs-fa-striatum",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "Y-BOCS score against FA in the left striatum",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Partial correlation, adjusted for age, between baseline Y-BOCS scores and mean fractional anisotropy in the left striatum cluster.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "This study was therefore designed to be exploratory, using a whole-brain analysis to provide a broad perspective of the pathology found in this patient sample."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Total Y-BOCS score (r = 0.40, p = 0.04) and the compulsive subscale (r = 0.50, p = 0.01) were positively correlated with left striatal FA, supporting a role for the striatum in compulsive symptoms."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "reg-left-striatum"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "diffusion",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "diffusion_metric",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "FA in the left striatum",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "fractional anisotropy",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "grp-ocd",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 27,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Two OCD patients who fulfilled inclusion criteria refused to participate in the MRI scanning. They were not counted within the OCD sample total of 27."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-ybocs",
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "positive",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "correlation",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+         ]
+        }
+       ]
+      }
+     },
+     "degrees_of_freedom_denominator": {
+      "extraction_status": "extracted",
+      "value": 24,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "The total Y-BOCS scores (r = 0.40, df = 24, p = 0.04) and compulsive subscale scores (r = 0.50, df = 24, p = 0.01) were positively correlated with FA in the left striatum."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "MassUnivariateDetails"
+   },
+   "acquisitions": [
+    "acq-dti"
+   ],
+   "model_estimation": "me-symptom-correlation",
+   "preprocessing": "prep-dti",
+   "assessments": [
+    "asmt-ybocs"
+   ],
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "roi",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The tests were two-tailed and the threshold of statistical significance was set at p<0.05."
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The tests were two-tailed and the threshold of statistical significance was set at p<0.05."
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "none; the ROI-level tests are reported uncorrected",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The tests were two-tailed and the threshold of statistical significance was set at p<0.05."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].acquisition_voxel_size_mm",
+  "value": [
+   1.875,
+   1.875,
+   5.0
+  ],
+  "quote": "For each volume, 24 continuous slices, each 5-mm-thick, were collected on a 24 cm×24 cm field of view, with the following imaging parameters: repetition time (TR) = 9000 ms, echo time (TE) = 105.5 ms, and matrix = 128*128.",
+  "value_source": "generated",
+  "why": "Not reported as a voxel size but fully determined by the sentence that is: 240 mm over a 128 matrix is 1.875 mm in plane, and the slices are 5 mm. Worth having, because a 5 mm slice on a 1.5 T DTI scan is the limitation the paper's own discussion turns on."
+ }
+]

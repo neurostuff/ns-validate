@@ -74,7 +74,7 @@ existing field-level task.
 | Structural task | Stays field-level |
 |---|---|
 | `ModelEstimation.terms` and everything under `ModelTerm` | `ModelEstimation.model_family`, `model_type`, `hrf_model`, `estimator`, `stage`, `software`, `model_settings` |
-| `ModelTerm.levels` / all of `FactorLevel` | `Analysis.spatial_scope`, `spatial_unit`, `roi_definition`, `roi_label`, `coordinate_space` |
+| `ModelTerm.levels` / all of `FactorLevel` | `Analysis.spatial_scope`, `coordinate_space`, `ModelEstimation.spatial_unit` |
 | `Effect.cells` (term, level, direction, label) | `Analysis.prespecification`, `interpretations`, `model_representation_notes` |
 | `Effect.statistic` (family + dfs read together) | all of `InferenceSettings`, all of `Preprocessing` |
 | `Effect.mediation` (path + mediator) | `Measure.family`, `type`, `source_label`, `specific_metric`, `unit` |
@@ -86,7 +86,8 @@ along in the structural task anyway, because addressing them at all requires the
 the structural task already has.
 
 `Analysis.model_estimation`, `acquisitions`, `tasks`, `tables`, `assessments` and
-`preprocessing` are *associations* and go to the relationship family, not here. But
+`ModelEstimation.preprocessing` are *associations* and go to the relationship family, not
+here. But
 `model_estimation` is the hop that determines this task's candidate term set, so it is an
 upstream dependency: its matrix has to be reviewed before the contrast tasks, alongside the
 inventory.

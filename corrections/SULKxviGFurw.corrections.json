@@ -1,0 +1,2273 @@
+[
+ {
+  "op": "raw",
+  "path": "analyses[0].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Univariate BOLD activation in left inferior parietal lobule and left middle cingulate cortex showed a significant difference in the JOLhighMlow > JOLlowMhigh contrast."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "Furthermore, comparing metacognitive systematic bias BOLD activation between JOL M  and JOL M  showed other regions activated included left inferior parietal lobule (IPL) and left middle cingulate cortex (MCC) in JOL M  > JOL M  contrast"
+      ]
+     }
+    ]
+   }
+  },
+  "why": "interpretations is an ExtractedStringList and held the string rather than a one-element list, on all four analyses. validate_record.py rejects the record on it, and the same error appears in three of the six papers extracted in this run."
+ },
+ {
+  "op": "raw",
+  "path": "analyses[1].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "Univariate BOLD activation in the left parahippocampal region showed a significant difference in the JOLhighMlow < JOLlowMhigh contrast."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "left parahippocampal in JOL M  < JOL M  contrast"
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[2].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "JOLhighMlow activated left dorsolateral prefrontal cortex, left dorsomedial prefrontal cortex, left supramarginal gyrus, right precuneus, right superior frontal gyrus, left middle temporal gyrus, and right superior temporal gyrus."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "present",
+    "sets": [
+     {
+      "quotes": [
+       "JOL M , and JOL M  all activated left dlPFC and left dmPFC. Other regions activated included left supramarginal, right precuneus, right superior frontal gyrus (SFG), left middle temporal gyrus (MTG), and right superior temporal gyrus (STG) under JOL M  condition."
+      ]
+     }
+    ]
+   }
+  },
+  "why": "same shape error"
+ },
+ {
+  "op": "raw",
+  "path": "analyses[3].interpretations",
+  "value": {
+   "extraction_status": "extracted",
+   "value": [
+    "JOLlowMhigh activated left dorsolateral prefrontal cortex, left dorsomedial prefrontal cortex, anterior cingulate cortex, and left insula."
+   ],
+   "value_source": "reported",
+   "evidence": {
+    "status": "not_found"
+   }
+  },
+  "why": "same shape error"
+ },
+ {
+  "op": "set",
+  "path": "acquisitions[0].number_of_volumes",
+  "value": 207,
+  "quote": "Each functional scanning session contained 207 time points, with a total of 4 runs.",
+  "why": "828 is 207 x 4, the whole session count across runs, and the slot is per acquisition -- which is why it was the one field on this acquisition with no quote behind it. The sentence states 207 per run."
+ },
+ {
+  "op": "set",
+  "path": "regions[0].definition_method",
+  "value": "prior_literature",
+  "quote": "Voxels meeting   p   < 0.05 (FDR correction) threshold requirement and lying in the proximity of previously published coordinates of dorsomedial prefrontal cortex (dmPFC) [-6,2,58], ventromedial prefrontal cortex (vmPFC) [− 32,6,54], dorsolateral prefrontal cortex (dlPFC) [-48,24,28], and anterior cingulate cortex (ACC) [0,32,2]  were taken to be the ROIs used in this study.",
+  "value_source": "generated",
+  "why": "Every region but three was marked functional_localizer, and this study ran no localizer. Two different provenances were collapsed into that one value, and the difference is the whole reason definition_method exists -- it is what a reviewer judges ROI independence on. dlPFC is one of the four ROIs the paper took from previously published coordinates, so it belongs with dmPFC, vmPFC and ACC as prior_literature; the rest are clusters this study's own univariate and MVPA analyses found and then reused as 8 mm DCM volumes of interest, which is same_study_analysis. Marking a cluster derived from the contrast as an independent localizer hides exactly the circularity a reader needs to see."
+ },
+ {
+  "op": "set",
+  "path": "regions[0].region_type",
+  "value": "coordinate_sphere",
+  "quote": "Voxels meeting   p   < 0.05 (FDR correction) threshold requirement and lying in the proximity of previously published coordinates of dorsomedial prefrontal cortex (dmPFC) [-6,2,58], ventromedial prefrontal cortex (vmPFC) [− 32,6,54], dorsolateral prefrontal cortex (dlPFC) [-48,24,28], and anterior cingulate cortex (ACC) [0,32,2]  were taken to be the ROIs used in this study.",
+  "value_source": "generated",
+  "why": "as for its three sibling literature ROIs"
+ },
+ {
+  "op": "set",
+  "path": "regions[0].description",
+  "value": "ROI centered at [-48, 24, 28].",
+  "quote": "Voxels meeting   p   < 0.05 (FDR correction) threshold requirement and lying in the proximity of previously published coordinates of dorsomedial prefrontal cortex (dmPFC) [-6,2,58], ventromedial prefrontal cortex (vmPFC) [− 32,6,54], dorsolateral prefrontal cortex (dlPFC) [-48,24,28], and anterior cingulate cortex (ACC) [0,32,2]  were taken to be the ROIs used in this study.",
+  "value_source": "generated",
+  "why": "the coordinate the ROI was placed at, which the sibling ROIs all record"
+ },
+ {
+  "op": "set",
+  "path": "regions[4].definition_method",
+  "value": "same_study_analysis",
+  "quote": "the volumes of interest (VOI) were defined based on brain regions that have significant activation in the univariate analysis and multivariate pattern analysis",
+  "value_source": "generated",
+  "why": "left inferior parietal lobule is a cluster this study's own analyses found, not a localizer result"
+ },
+ {
+  "op": "set",
+  "path": "regions[4].description",
+  "value": "Cluster from this study's univariate and multivariate results, used as the centre of an 8 mm spherical volume of interest in the DCM analysis.",
+  "quote": "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM",
+  "value_source": "generated",
+  "why": "how the region was delimited, which was blank"
+ },
+ {
+  "op": "set",
+  "path": "regions[5].definition_method",
+  "value": "same_study_analysis",
+  "quote": "the volumes of interest (VOI) were defined based on brain regions that have significant activation in the univariate analysis and multivariate pattern analysis",
+  "value_source": "generated",
+  "why": "left supramarginal gyrus is a cluster this study's own analyses found, not a localizer result"
+ },
+ {
+  "op": "set",
+  "path": "regions[5].description",
+  "value": "Cluster from this study's univariate and multivariate results, used as the centre of an 8 mm spherical volume of interest in the DCM analysis.",
+  "quote": "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM",
+  "value_source": "generated",
+  "why": "how the region was delimited, which was blank"
+ },
+ {
+  "op": "set",
+  "path": "regions[6].definition_method",
+  "value": "same_study_analysis",
+  "quote": "the volumes of interest (VOI) were defined based on brain regions that have significant activation in the univariate analysis and multivariate pattern analysis",
+  "value_source": "generated",
+  "why": "right precuneus is a cluster this study's own analyses found, not a localizer result"
+ },
+ {
+  "op": "set",
+  "path": "regions[6].description",
+  "value": "Cluster from this study's univariate and multivariate results, used as the centre of an 8 mm spherical volume of interest in the DCM analysis.",
+  "quote": "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM",
+  "value_source": "generated",
+  "why": "how the region was delimited, which was blank"
+ },
+ {
+  "op": "set",
+  "path": "regions[7].definition_method",
+  "value": "same_study_analysis",
+  "quote": "the volumes of interest (VOI) were defined based on brain regions that have significant activation in the univariate analysis and multivariate pattern analysis",
+  "value_source": "generated",
+  "why": "left insula is a cluster this study's own analyses found, not a localizer result"
+ },
+ {
+  "op": "set",
+  "path": "regions[7].description",
+  "value": "Cluster from this study's univariate and multivariate results, used as the centre of an 8 mm spherical volume of interest in the DCM analysis.",
+  "quote": "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM",
+  "value_source": "generated",
+  "why": "how the region was delimited, which was blank"
+ },
+ {
+  "op": "set",
+  "path": "regions[8].definition_method",
+  "value": "same_study_analysis",
+  "quote": "the volumes of interest (VOI) were defined based on brain regions that have significant activation in the univariate analysis and multivariate pattern analysis",
+  "value_source": "generated",
+  "why": "left parahippocampal is a cluster this study's own analyses found, not a localizer result"
+ },
+ {
+  "op": "set",
+  "path": "regions[8].description",
+  "value": "Cluster from this study's univariate and multivariate results, used as the centre of an 8 mm spherical volume of interest in the DCM analysis.",
+  "quote": "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM",
+  "value_source": "generated",
+  "why": "how the region was delimited, which was blank"
+ },
+ {
+  "op": "append",
+  "path": "model_estimations",
+  "why": "The paper's second stated objective -- decoding which regions carry metacognitive-bias information -- has no model and no analysis in the record. It is a different estimator on different inputs from the univariate GLM (an LDA over runwise betas, unsmoothed for the ROI variant), so it is its own record and names the first-level GLM in inputs_from, because the betas it classifies are that model's output.",
+  "value": {
+   "local_id": "model-mvpa-lda",
+   "model_family": {
+    "extraction_status": "extracted",
+    "value": "linear discriminant analysis",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Multivariate pattern analysis (MVPA) was performed in MATLAB using the CoSMoMVPA Toolbox"
+       ]
+      }
+     ]
+    }
+   },
+   "model_type": {
+    "extraction_status": "extracted",
+    "value": "multivoxel pattern classification of runwise beta images",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Multivariate pattern analysis (MVPA) was performed in MATLAB using the CoSMoMVPA Toolbox"
+       ]
+      }
+     ]
+    }
+   },
+   "model_settings": {
+    "extraction_status": "extracted",
+    "value": "Runwise beta images from the first-level GLM classified with leave-one-run-out cross-validation; the ROI variant used normalized, unsmoothed images inside the four literature ROI spheres, the searchlight variant 3 mm spheres over the whole brain.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+       ]
+      }
+     ]
+    }
+   },
+   "stage": {
+    "extraction_status": "extracted",
+    "value": "participant",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "estimator": {
+    "extraction_status": "extracted",
+    "value": "linear discriminant analysis",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Multivariate pattern analysis (MVPA) was performed in MATLAB using the CoSMoMVPA Toolbox"
+       ]
+      }
+     ]
+    }
+   },
+   "software": {
+    "extraction_status": "extracted",
+    "value": "CoSMoMVPA toolbox in MATLAB",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Multivariate pattern analysis (MVPA) was performed in MATLAB using the CoSMoMVPA Toolbox"
+       ]
+      }
+     ]
+    }
+   },
+   "inputs_from": [
+    "model-first-level-glm"
+   ],
+   "terms": []
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "The ROI decoding result. Both classes take `unstated`: a classifier tells the two apart without reporting which way a region leans, so the comparison was made and no sign came with it. Omitting the cells instead would drop the decoded factor into the derived adjustment set and claim the analysis controlled for the thing it decoded. Reading the signs derives `omnibus`, which is what an above-chance accuracy is. n is 17 rather than the 20 recorded elsewhere because every accuracy t-test in the paper reports t(16); the discrepancy with the stated 20 participants is the paper's, and is worth a reviewer's eye.",
+  "value": {
+   "local_id": "analysis-mvpa-roi",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "ROI MVPA classification of metacognitive systematic bias",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Leave-one-run-out LDA classification of overestimated against underestimated bias patterns within the four literature ROI spheres.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "We ran a similar decoding analysis using an exploratory whole-brain searchlight"
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Classification accuracy was above chance in all four ROIs -- left dlPFC, left dmPFC, left vmPFC and ACC -- for both bias types."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+       ]
+      }
+     ]
+    }
+   },
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "functional_bold",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "decoding_performance",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "classification accuracy",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "group-participants",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 17,
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "left dlPFC,   t  (16) = 21.68,   p   < 0.001"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL high M low (overestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL low M high (underestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "t",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "these individual searchlight maps were spatially normalized and smoothed using a Gaussian kernel (8 mm FWHM) and entered into one-sample   t  -tests against chance accuracy"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "DecodingDetails",
+    "decoded_variable": {
+     "extraction_status": "extracted",
+     "value": "type of metacognitive systematic bias",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+        ]
+       }
+      ]
+     }
+    },
+    "classes": [
+     {
+      "label": {
+       "extraction_status": "extracted",
+       "value": "overestimated bias (JOL high, recognition failed)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "condition": "condition-overestimated"
+     },
+     {
+      "label": {
+       "extraction_status": "extracted",
+       "value": "underestimated bias (JOL low, recognition correct)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "condition": "condition-underestimated"
+     }
+    ],
+    "performance_metrics": [
+     {
+      "name": {
+       "extraction_status": "extracted",
+       "value": "classification accuracy",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      },
+      "reference_value": {
+       "extraction_status": "extracted",
+       "value": 50.0,
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "these individual searchlight maps were spatially normalized and smoothed using a Gaussian kernel (8 mm FWHM) and entered into one-sample   t  -tests against chance accuracy"
+          ]
+         }
+        ]
+       }
+      },
+      "relation": {
+       "extraction_status": "extracted",
+       "value": "above_reference",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "validation_scheme": {
+     "extraction_status": "extracted",
+     "value": "leave-one-run-out cross-validation over four runs",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "acquisitions": [
+    "acq-fmri-functional"
+   ],
+   "tasks": [
+    "task-encoding-jols"
+   ],
+   "model_estimation": "model-mvpa-lda",
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "roi",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "Bonferroni",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "one-sample   t-tests   Bonferroni corrected for multiple comparisons α = 0.05/4 = 0.0125"
+        ]
+       }
+      ]
+     }
+    },
+    "correction_scope": {
+     "extraction_status": "extracted",
+     "value": "the four regions of interest",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "one-sample   t-tests   Bonferroni corrected for multiple comparisons α = 0.05/4 = 0.0125"
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.0125,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "one-sample   t-tests   Bonferroni corrected for multiple comparisons α = 0.05/4 = 0.0125"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "preprocessing": "preproc-fmri",
+   "regions": [
+    "region-left-dlpfc",
+    "region-left-dmpfc",
+    "region-left-vmpfc",
+    "region-acc"
+   ]
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "The searchlight variant, which is the record's only searchlight scope and reports its own set of regions -- supramarginal and precuneus for the overestimated bias, insula, IFG and precuneus for the underestimated one. No coordinate table backs it, so it carries no tables reference; the regions it names are what the text gives.",
+  "value": {
+   "local_id": "analysis-mvpa-searchlight",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "Whole-brain searchlight MVPA of metacognitive systematic bias",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Whole-brain searchlight analyses used 3 mm-radius spheres centered around a given voxel for all voxels on spatially realigned and slice-time corrected images from each subject to create whole-brain accuracy maps."
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "Whole-brain searchlight LDA classification of overestimated against underestimated bias, using 3 mm spheres, with accuracy tested against chance.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Whole-brain searchlight analyses used 3 mm-radius spheres centered around a given voxel for all voxels on spatially realigned and slice-time corrected images from each subject to create whole-brain accuracy maps."
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "We ran a similar decoding analysis using an exploratory whole-brain searchlight"
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Decoding was above chance in left dlPFC, left dmPFC, left vmPFC and ACC for both bias types, and additionally in left supramarginal gyrus and right precuneus for the overestimated bias and in left insula, left IFG and right precuneus for the underestimated bias."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Whole-brain searchlight analyses used 3 mm-radius spheres centered around a given voxel for all voxels on spatially realigned and slice-time corrected images from each subject to create whole-brain accuracy maps."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "searchlight",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Whole-brain searchlight analyses used 3 mm-radius spheres centered around a given voxel for all voxels on spatially realigned and slice-time corrected images from each subject to create whole-brain accuracy maps."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "voxel",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Whole-brain searchlight analyses used 3 mm-radius spheres centered around a given voxel for all voxels on spatially realigned and slice-time corrected images from each subject to create whole-brain accuracy maps."
+       ]
+      }
+     ]
+    }
+   },
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "functional_bold",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "decoding_performance",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "classification accuracy",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "group-participants",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 17,
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "left dlPFC,   t  (16) = 21.68,   p   < 0.001"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL high M low (overestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL low M high (underestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "t",
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "these individual searchlight maps were spatially normalized and smoothed using a Gaussian kernel (8 mm FWHM) and entered into one-sample   t  -tests against chance accuracy"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "DecodingDetails",
+    "decoded_variable": {
+     "extraction_status": "extracted",
+     "value": "type of metacognitive systematic bias",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+        ]
+       }
+      ]
+     }
+    },
+    "classes": [
+     {
+      "label": {
+       "extraction_status": "extracted",
+       "value": "overestimated bias (JOL high, recognition failed)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "condition": "condition-overestimated"
+     },
+     {
+      "label": {
+       "extraction_status": "extracted",
+       "value": "underestimated bias (JOL low, recognition correct)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+          ]
+         }
+        ]
+       }
+      },
+      "condition": "condition-underestimated"
+     }
+    ],
+    "performance_metrics": [
+     {
+      "name": {
+       "extraction_status": "extracted",
+       "value": "classification accuracy",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      },
+      "reference_value": {
+       "extraction_status": "extracted",
+       "value": 50.0,
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "these individual searchlight maps were spatially normalized and smoothed using a Gaussian kernel (8 mm FWHM) and entered into one-sample   t  -tests against chance accuracy"
+          ]
+         }
+        ]
+       }
+      },
+      "relation": {
+       "extraction_status": "extracted",
+       "value": "above_reference",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "Mean accuracy in classifying JOL M  and JOL M  was significantly above chance level in all ROIs"
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "validation_scheme": {
+     "extraction_status": "extracted",
+     "value": "leave-one-run-out cross-validation over four runs",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "For metacognitive systematic bias classifications, we conducted independent leave-one-run-out cross-validations on JOL M  activity patterns and JOL M  activity patterns."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "acquisitions": [
+    "acq-fmri-functional"
+   ],
+   "tasks": [
+    "task-encoding-jols"
+   ],
+   "model_estimation": "model-mvpa-lda",
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "cluster",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The significance of the classification accuracies of all voxels was tested using a non-parametric random permutation test (  n   = 5000) and results were corrected for multiple comparisons using the false discovery rate (FDR) approach (the significance threshold was set at   p   < 0.05)."
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "FDR",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The significance of the classification accuracies of all voxels was tested using a non-parametric random permutation test (  n   = 5000) and results were corrected for multiple comparisons using the false discovery rate (FDR) approach (the significance threshold was set at   p   < 0.05)."
+        ]
+       }
+      ]
+     }
+    },
+    "correction_scope": {
+     "extraction_status": "extracted",
+     "value": "whole brain",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Whole-brain searchlight analyses used 3 mm-radius spheres centered around a given voxel for all voxels on spatially realigned and slice-time corrected images from each subject to create whole-brain accuracy maps."
+        ]
+       }
+      ]
+     }
+    },
+    "alpha_level": {
+     "extraction_status": "extracted",
+     "value": 0.05,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The significance of the classification accuracies of all voxels was tested using a non-parametric random permutation test (  n   = 5000) and results were corrected for multiple comparisons using the false discovery rate (FDR) approach (the significance threshold was set at   p   < 0.05)."
+        ]
+       }
+      ]
+     }
+    },
+    "permutation_count": {
+     "extraction_status": "extracted",
+     "value": 5000,
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The significance of the classification accuracies of all voxels was tested using a non-parametric random permutation test (  n   = 5000) and results were corrected for multiple comparisons using the false discovery rate (FDR) approach (the significance threshold was set at   p   < 0.05)."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "preprocessing": "preproc-fmri"
+  }
+ },
+ {
+  "op": "append",
+  "path": "model_estimations",
+  "why": "The paper's third objective is the effective-connectivity network, and neither the DCM nor its two results were recorded. DCM is a separate estimation over 8 mm volumes of interest, so its own record, and it is fitted on the first-level GLM's contrasts, so inputs_from names it.",
+  "value": {
+   "local_id": "model-dcm",
+   "model_family": {
+    "extraction_status": "extracted",
+    "value": "dynamic causal modelling",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Dynamic Causal Modeling (DCM) is an effective connectivity analysis method for making inferences about causal relationships between brain regions. In this study, DCM was performed in SPM12 to compare brain connectivity strength between JOL M  and JOL M ."
+       ]
+      }
+     ]
+    }
+   },
+   "model_type": {
+    "extraction_status": "extracted",
+    "value": "Dynamic Causal Modelling with Parametric Empirical Bayes group averaging",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+       ]
+      }
+     ]
+    }
+   },
+   "model_settings": {
+    "extraction_status": "extracted",
+    "value": "Full model estimated per participant over 8 mm spherical volumes of interest taken from regions significant in both the univariate and the MVPA analyses; matrix A the intrinsic coupling, matrix B the condition modulation, matrix C the driving input. Group inference by PEB and Bayesian Model Reduction, with posterior probability above 0.95 taken as significant.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+       ]
+      }
+     ]
+    }
+   },
+   "stage": {
+    "extraction_status": "extracted",
+    "value": "group",
+    "value_source": "generated",
+    "evidence": {
+     "status": "not_found"
+    }
+   },
+   "estimator": {
+    "extraction_status": "extracted",
+    "value": "Parametric Empirical Bayes and Bayesian Model Reduction",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+       ]
+      }
+     ]
+    }
+   },
+   "software": {
+    "extraction_status": "extracted",
+    "value": "SPM12",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Dynamic Causal Modeling (DCM) is an effective connectivity analysis method for making inferences about causal relationships between brain regions. In this study, DCM was performed in SPM12 to compare brain connectivity strength between JOL M  and JOL M ."
+       ]
+      }
+     ]
+    }
+   },
+   "inputs_from": [
+    "model-first-level-glm"
+   ],
+   "terms": []
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "The overestimated-bias network. Each reported connection becomes one ConnectivityEdge, with directionality saying which the paper describes as a single directed connection and which as bidirectional -- the distinction the DCM exists to make and that a seed-and-target pair alone cannot carry. parameter_sign is unstated throughout: the paper reports which connections passed the posterior-probability threshold and not the sign of their strengths. inference_settings names the level and says what stood in for a correction, rather than being left blank for audit_records.py to flag: the threshold itself is a posterior probability and has no numeric slot here, which is why it also appears in model_representation_notes.",
+  "value": {
+   "local_id": "analysis-dcm-overestimated",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "Effective connectivity for JOLhighMlow > JOLlowMhigh",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "DCM modulatory connections stronger for overestimated than underestimated bias, at posterior probability above 0.95.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "It is crucial to utilize effective connectivity analysis to observe neural networks that overestimate or underestimate bias."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Overestimated bias was formed by a directed connection from left dlPFC to right precuneus and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, and left insula and left supramarginal gyrus."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM"
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "region-left-dlpfc",
+    "region-left-dmpfc",
+    "region-acc",
+    "region-left-smg",
+    "region-right-precuneus",
+    "region-left-insula"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "functional_bold",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "connectivity_strength",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "effective connectivity strength",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Dynamic Causal Modeling (DCM) is an effective connectivity analysis method for making inferences about causal relationships between brain regions. In this study, DCM was performed in SPM12 to compare brain connectivity strength between JOL M  and JOL M ."
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "DCM matrix B modulatory parameter",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "group-participants",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 20,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "20 subjects participated in the experiments conducted in the current study"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL high M low (overestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "negative",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL low M high (underestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "positive",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "unstated",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "ConnectivityDetails",
+    "connectivity_method": {
+     "extraction_status": "extracted",
+     "value": "dcm",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Dynamic Causal Modeling (DCM) is an effective connectivity analysis method for making inferences about causal relationships between brain regions. In this study, DCM was performed in SPM12 to compare brain connectivity strength between JOL M  and JOL M ."
+        ]
+       }
+      ]
+     }
+    },
+    "edges": [
+     {
+      "source_region": "region-left-dlpfc",
+      "target_region": "region-right-precuneus",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "directed",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "source_region": "region-left-dmpfc",
+      "target_region": "region-acc",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "undirected",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "source_region": "region-right-precuneus",
+      "target_region": "region-acc",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "undirected",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "source_region": "region-left-dmpfc",
+      "target_region": "region-left-smg",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "undirected",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "source_region": "region-left-insula",
+      "target_region": "region-left-smg",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "undirected",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under JOL M  > JOL M  condition found a significant single connection from left dlPFC to right precuneus, and bidirectional connections between left dmPFC and ACC, right precuneus and ACC, left dmPFC and left supramarginal gyrus, left insula and left supramarginal gyrus."
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "modulatory_input": {
+     "extraction_status": "extracted",
+     "value": "the type of metacognitive systematic bias, entered as the matrix B modulation",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Matrix B is the change in brain region caused by the experiment, i.e., the JOL M  or JOL M  in this study."
+        ]
+       }
+      ]
+     }
+    },
+    "inference_target": {
+     "extraction_status": "extracted",
+     "value": "connectivity_parameter",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "acquisitions": [
+    "acq-fmri-functional"
+   ],
+   "tasks": [
+    "task-encoding-jols"
+   ],
+   "model_estimation": "model-dcm",
+   "preprocessing": "preproc-fmri",
+   "model_representation_notes": {
+    "extraction_status": "extracted",
+    "value": "Inference is Bayesian: connections are reported where the posterior probability of the modulatory (matrix B) parameter exceeds 0.95. InferenceSettings has no slot for a posterior probability threshold, so the criterion is recorded here rather than there -- one of the known limits in extraction-readme.md §5.",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+       ]
+      }
+     ]
+    }
+   },
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "connection",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The posterior probability (P) > 0.95 was used to indicate the significance of the model. Pairwise tests were also performed between JOL M  and JOL M  conditions, with posterior probabilities (P) > 0.95 indicating the significance of each brain region."
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "none; Bayesian Model Reduction over the full model, with connections retained at posterior probability above 0.95",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The posterior probability (P) > 0.95 was used to indicate the significance of the model. Pairwise tests were also performed between JOL M  and JOL M  conditions, with posterior probabilities (P) > 0.95 indicating the significance of each brain region."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "op": "append",
+  "path": "analyses",
+  "why": "The underestimated-bias network, which is the paper's contrast to the one above -- 'less regional connectivity forms underestimated bias' -- and so is a second Analysis rather than the same one read the other way. inference_settings names the level and says what stood in for a correction, rather than being left blank for audit_records.py to flag: the threshold itself is a posterior probability and has no numeric slot here, which is why it also appears in model_representation_notes.",
+  "value": {
+   "local_id": "analysis-dcm-underestimated",
+   "name": {
+    "extraction_status": "extracted",
+    "value": "Effective connectivity for JOLlowMhigh > JOLhighMlow",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+       ]
+      }
+     ]
+    }
+   },
+   "definition": {
+    "extraction_status": "extracted",
+    "value": "DCM modulatory connections stronger for underestimated than overestimated bias, at posterior probability above 0.95.",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+       ]
+      }
+     ]
+    }
+   },
+   "prespecification": {
+    "extraction_status": "extracted",
+    "value": "exploratory",
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "It is crucial to utilize effective connectivity analysis to observe neural networks that overestimate or underestimate bias."
+       ]
+      }
+     ]
+    }
+   },
+   "interpretations": {
+    "extraction_status": "extracted",
+    "value": [
+     "Underestimated bias was formed by directed connections from left dlPFC to left dmPFC and from left insula to ACC, and a bidirectional connection between left dmPFC and left supramarginal gyrus."
+    ],
+    "value_source": "reported",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_scope": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM"
+       ]
+      }
+     ]
+    }
+   },
+   "spatial_unit": {
+    "extraction_status": "extracted",
+    "value": "roi",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Within each VOI, we chose the radius of 8 mm as centers of spherical VOIs based on contrasts within a GLM"
+       ]
+      }
+     ]
+    }
+   },
+   "regions": [
+    "region-left-dlpfc",
+    "region-left-dmpfc",
+    "region-acc",
+    "region-left-smg",
+    "region-right-precuneus",
+    "region-left-insula"
+   ],
+   "measure": {
+    "family": {
+     "extraction_status": "extracted",
+     "value": "functional_bold",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "type": {
+     "extraction_status": "extracted",
+     "value": "connectivity_strength",
+     "value_source": "generated",
+     "evidence": {
+      "status": "not_found"
+     }
+    },
+    "source_label": {
+     "extraction_status": "extracted",
+     "value": "effective connectivity strength",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Dynamic Causal Modeling (DCM) is an effective connectivity analysis method for making inferences about causal relationships between brain regions. In this study, DCM was performed in SPM12 to compare brain connectivity strength between JOL M  and JOL M ."
+        ]
+       }
+      ]
+     }
+    },
+    "specific_metric": {
+     "extraction_status": "extracted",
+     "value": "DCM matrix B modulatory parameter",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "groups": [
+    {
+     "group": "group-participants",
+     "n": {
+      "extraction_status": "extracted",
+      "value": 20,
+      "value_source": "reported",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "20 subjects participated in the experiments conducted in the current study"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "effect": {
+    "cells": [
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL high M low (overestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "negative",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "term": "term-bias-condition",
+      "level": {
+       "extraction_status": "extracted",
+       "value": "JOL low M high (underestimated bias)",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      },
+      "direction": {
+       "extraction_status": "extracted",
+       "value": "positive",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "statistic": {
+     "family": {
+      "extraction_status": "extracted",
+      "value": "unstated",
+      "value_source": "generated",
+      "evidence": {
+       "status": "present",
+       "sets": [
+        {
+         "quotes": [
+          "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+         ]
+        }
+       ]
+      }
+     }
+    }
+   },
+   "details": {
+    "details_type": "ConnectivityDetails",
+    "connectivity_method": {
+     "extraction_status": "extracted",
+     "value": "dcm",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Dynamic Causal Modeling (DCM) is an effective connectivity analysis method for making inferences about causal relationships between brain regions. In this study, DCM was performed in SPM12 to compare brain connectivity strength between JOL M  and JOL M ."
+        ]
+       }
+      ]
+     }
+    },
+    "edges": [
+     {
+      "source_region": "region-left-dlpfc",
+      "target_region": "region-left-dmpfc",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "directed",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "source_region": "region-left-insula",
+      "target_region": "region-acc",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "directed",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "source_region": "region-left-dmpfc",
+      "target_region": "region-left-smg",
+      "directionality": {
+       "extraction_status": "extracted",
+       "value": "undirected",
+       "value_source": "reported",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      },
+      "parameter_sign": {
+       "extraction_status": "extracted",
+       "value": "unstated",
+       "value_source": "generated",
+       "evidence": {
+        "status": "present",
+        "sets": [
+         {
+          "quotes": [
+           "The results under the JOL M  > JOL M  condition showed a significant single connection from left dlPFC to left dmPFC, left insula to ACC, and bidirectional connections between left dmPFC and left supramarginal gyrus (Fig.  5 B)."
+          ]
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "modulatory_input": {
+     "extraction_status": "extracted",
+     "value": "the type of metacognitive systematic bias, entered as the matrix B modulation",
+     "value_source": "reported",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Matrix B is the change in brain region caused by the experiment, i.e., the JOL M  or JOL M  in this study."
+        ]
+       }
+      ]
+     }
+    },
+    "inference_target": {
+     "extraction_status": "extracted",
+     "value": "connectivity_parameter",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "acquisitions": [
+    "acq-fmri-functional"
+   ],
+   "tasks": [
+    "task-encoding-jols"
+   ],
+   "model_estimation": "model-dcm",
+   "preprocessing": "preproc-fmri",
+   "model_representation_notes": {
+    "extraction_status": "extracted",
+    "value": "Inference is Bayesian: connections are reported where the posterior probability of the modulatory (matrix B) parameter exceeds 0.95. InferenceSettings has no slot for a posterior probability threshold, so the criterion is recorded here rather than there -- one of the known limits in extraction-readme.md §5.",
+    "value_source": "generated",
+    "evidence": {
+     "status": "present",
+     "sets": [
+      {
+       "quotes": [
+        "Then, groups of multiple subjects were averaged using PEB (Parametric Empirical Bayes) and BMR (Bayesian Model Reduction) . The posterior probability (P) > 0.95 was used to indicate the significance of the model."
+       ]
+      }
+     ]
+    }
+   },
+   "inference_settings": {
+    "inference_level": {
+     "extraction_status": "extracted",
+     "value": "connection",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The posterior probability (P) > 0.95 was used to indicate the significance of the model. Pairwise tests were also performed between JOL M  and JOL M  conditions, with posterior probabilities (P) > 0.95 indicating the significance of each brain region."
+        ]
+       }
+      ]
+     }
+    },
+    "multiple_comparison_method": {
+     "extraction_status": "extracted",
+     "value": "none; Bayesian Model Reduction over the full model, with connections retained at posterior probability above 0.95",
+     "value_source": "generated",
+     "evidence": {
+      "status": "present",
+      "sets": [
+       {
+        "quotes": [
+         "The posterior probability (P) > 0.95 was used to indicate the significance of the model. Pairwise tests were also performed between JOL M  and JOL M  conditions, with posterior probabilities (P) > 0.95 indicating the significance of each brain region."
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+]

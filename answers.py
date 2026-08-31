@@ -104,6 +104,19 @@ def _row_identity(data: Mapping[str, Any], control: spec.Control) -> tuple[str, 
     return key, row.get("local_id") or row.get("label") or str(position)
 
 
+#: Answers Label Studio is still storing under a name the vocabulary has since dropped.
+#: Label Studio keeps the string the reviewer picked, not a reference to the option, so
+#: renaming one in `spec` leaves every earlier annotation asserting a value no longer
+#: offered -- and nothing surfaces it, because a choice is decoded as free text. Mapped on
+#: the way out so an answer given before the rename still decodes to what it meant.
+_RENAMED_CHOICES = {
+    # Missingness has one encoding, and it is `not_reported`. Answers given while the grid
+    # called it `unstated` mean the same thing: the comparison had a side and the paper
+    # withheld it.
+    "unstated": "not_reported",
+}
+
+
 def _value_of(entry: Mapping[str, Any]) -> Any:
     """One result entry's answer, whatever control produced it."""
 
@@ -111,7 +124,10 @@ def _value_of(entry: Mapping[str, Any]) -> Any:
     for key in ("choices", "text", "number", "taxonomy", "labels"):
         if key in value:
             found = value[key]
-            return found[0] if key == "choices" and len(found) == 1 else found
+            if key == "choices":
+                found = [_RENAMED_CHOICES.get(item, item) for item in found]
+                return found[0] if len(found) == 1 else found
+            return found
     return None
 
 

@@ -30,7 +30,7 @@ import xmlbuild as x
 from spec import Kind
 
 
-def subject(kind: Kind, label: str, meta: str = "", body: str = "") -> list[dict[str, str]]:
+def subject(label: str, meta: str = "", body: str = "") -> list[dict[str, str]]:
     """The one-element array that renders this kind's block.
 
     A gate holds exactly one element by contract, which is why `{{i}}` inside it
@@ -77,7 +77,7 @@ def block(form: ElementTree.Element, kind: Kind) -> None:
 
 
 def _value_extras(gate: ElementTree.Element, kind: Kind) -> None:
-    """The extractor's answer, and how much evidence stands behind it.
+    """The extractor's answer, and the instance it was taken from.
 
     A Header rather than Markdown: the body is an extracted value, and a value
     containing an asterisk or an underscore is not markup.
@@ -85,6 +85,31 @@ def _value_extras(gate: ElementTree.Element, kind: Kind) -> None:
 
     box = x.sub(gate, "View", className="ns-llm")
     x.header(box, _gate_field(kind, "body"))
+    _value_entity(gate)
+
+
+def _value_entity(gate: ElementTree.Element) -> None:
+    """The rest of the instance: one row per sibling value, then one per link.
+
+    A per-field task hands the reviewer a value and no instance. `model_type` reads
+    the same whether the model it belongs to is the first level or the group stage,
+    and the two take different answers -- so the fields the extractor set around it,
+    and the objects it points at by `local_id`, are what settle a value this task
+    otherwise shows out of context. A link row carries the target's descriptor, not
+    its id: `grp_1` warrants nothing on its own.
+
+    Collapsed, and it holds no control. The verdict is meant to be one click, and a
+    panel that lands open puts 6 rows -- 47 on the largest instance in the corpus --
+    between the value and the question it is asked about. `Collapse` is a visual tag
+    carrying no name, so the open state stays out of the annotation.
+    """
+
+    collapse = x.sub(gate, "Collapse", accordion="true")
+    panel = x.sub(collapse, "Panel", value="$entity_head")
+    rows = x.repeater(panel, "$entity", 1)
+    row = x.sub(rows, "View", className="ns-attr")
+    x.header(row, f"{x.item('entity', 1)}.label")
+    x.meta(row, f"{x.item('entity', 1)}.meta")
 
 
 def _value_editor(editor: ElementTree.Element, kind: Kind) -> None:
@@ -96,6 +121,11 @@ def _value_sample(size: int) -> dict[str, Any]:
         "gate_value": subject(
             "Group pd  ·  age_mean", "Mean age of the cohort", "64.5"
         ),
+        "entity_head": f"The rest of Group pd  ·  {size} field(s), 1 link",
+        "entity": [
+            {"label": f"field_{i}", "meta": f"value {i}"} for i in range(size)
+        ]
+        + [{"label": "assessments", "meta": "-> asm_0 -- MMSE . instrument=MMSE"}],
         "labels": [
             {"value": name, "background": spec.PALETTE[index]}
             for index, (name, _hint) in enumerate(spec.SUPPORT_KINDS)
@@ -367,9 +397,9 @@ def _contrast_extras(gate: ElementTree.Element, kind: Kind) -> None:
     # direction is also how `direction_wrong` gets corrected, so the control and
     # the verdict it justifies are now one glance apart.
     x.header(gate, kind.rows)
-    # The rule the five options are cut by, stated once above the grid. Two of them
-    # mean "no sign here" and a `hint` is a tooltip, so without this the boundary is
-    # only ever visible to a reviewer who hovers the option they already chose.
+    # The rule the options are cut by, stated once above the grid. Three of them mean
+    # "no sign here" and a `hint` is a tooltip, so without this the boundary is only
+    # ever visible to a reviewer who hovers the option they already chose.
     x.panel(gate, "ns-legend", spec.DIRECTION_LEGEND)
     rows = x.repeater(gate, "$rows", 1)
     card = x.sub(rows, "View", className="ns-cell")
@@ -390,7 +420,7 @@ def _contrast_editor(editor: ElementTree.Element, kind: Kind) -> None:
     a term the model declares -- the foreign key is enforced by the widget. Every
     row carries `absent`, which makes a term adjusted for rather than tested an
     assertion instead of an oversight; `undirected`, which is what an omnibus F
-    reports; `unstated`, for a direction the paper had and did not print; and `held`,
+    reports; `not_reported`, for a direction the paper had and did not print; and `held`,
     for the one level a contrast was taken within.
     """
 

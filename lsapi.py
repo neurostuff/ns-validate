@@ -30,10 +30,12 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 DEFAULT_URL = "http://localhost:8080"
@@ -46,7 +48,42 @@ CHUNK = 250
 #: page is a large JSON parse for no gain -- the detail fetch is what costs.
 PAGE = 200
 
+#: Writes in flight at once. `PATCH /api/tasks/<id>` has no bulk form, so a sync
+#: that touches every task is thousands of requests whatever else is batched, and
+#: concurrency is the only lever left on it. Eight is where the server stops being
+#: the limit here: a single request costs ~0.35s almost all of it waiting.
+WORKERS = 8
+
 _WRITE_METHODS = frozenset({"POST", "PATCH", "PUT", "DELETE"})
+
+
+def in_parallel(jobs: Sequence[Callable[[], Any]], workers: int = WORKERS) -> None:
+    """Run independent write calls concurrently, raising the first failure.
+
+    A `Client` is safe to share across them: each call builds its own request, and
+    the one piece of mutable state -- the minted access token -- is behind a lock.
+    Jobs touching the same task must be one job, so that a task never has two
+    writers in flight and the order within it stays the caller's.
+    """
+
+    if not jobs:
+        return
+    with ThreadPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
+        for future in [pool.submit(job) for job in jobs]:
+            future.result()
+
+
+def _is_jwt(token: str) -> bool:
+    """Which of the two token types this is.
+
+    A legacy API token is 40 hex characters and goes in the header verbatim. A
+    personal access token -- what Account & Settings hands out from 1.23 on, and the
+    only kind an organization with legacy tokens disabled can issue at all -- is a
+    JWT: three base64url segments, and a *refresh* token rather than a credential
+    any route accepts.
+    """
+
+    return token.count(".") == 2
 
 
 class LabelStudioError(RuntimeError):
@@ -74,6 +111,15 @@ class Client:
         self.token = token or os.environ.get("LABEL_STUDIO_API_KEY", "")
         self.dry_run = dry_run
         self.timeout = timeout
+        #: The short-lived access token a personal access token is exchanged for,
+        #: and the thing a 401 retry replaces. Stays empty for a legacy token, which
+        #: never expires and whose 401 is therefore final.
+        self._access = ""
+        #: Held only while minting. `in_parallel` shares one client across threads,
+        #: which without it start together holding no access token and mint one
+        #: each -- and every mint invalidates the last, so they take turns being
+        #: 401'd by their own successor.
+        self._minting = threading.Lock()
         if not self.token:
             raise LabelStudioError(
                 "no API token: set LABEL_STUDIO_API_KEY or pass --token.\n"
@@ -81,6 +127,66 @@ class Client:
             )
 
     # -- transport ---------------------------------------------------------
+
+    def _authorization(self) -> str:
+        """The Authorization header this token authenticates with.
+
+        A legacy token is sent as `Token <key>` and never expires. A personal access
+        token is exchanged at `/api/token/refresh` for an access token sent as
+        `Bearer <access>`; sent as `Token` it answers 401 "Invalid token" on every
+        route, which reads like a wrong key rather than a wrong scheme.
+        """
+
+        if not _is_jwt(self.token):
+            return f"Token {self.token}"
+        with self._minting:
+            if not self._access:
+                self._access = self._mint()
+            return f"Bearer {self._access}"
+
+    def _expired(self, authorization: str) -> bool:
+        """A 401 answered `authorization`: is re-minting worth a retry?
+
+        Only for a personal access token, whose access token lasts minutes while a
+        sync runs for a quarter of an hour; a legacy token's 401 is the refusal it
+        looks like. The header that drew the 401 is compared against the one held,
+        so that of the eight requests in flight when it expires, the first to notice
+        replaces the token and the other seven retry against the replacement instead
+        of each discarding it in turn -- which is how a run 3200 tasks in died on a
+        401 it had every credential needed to survive.
+        """
+
+        if not _is_jwt(self.token):
+            return False
+        with self._minting:
+            if authorization == f"Bearer {self._access}":
+                self._access = ""
+        return True
+
+    def _mint(self) -> str:
+        request = urllib.request.Request(
+            f"{self.base_url}/api/token/refresh",
+            data=json.dumps({"refresh": self.token}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                access = json.loads(response.read()).get("access")
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", "replace")[:300]
+            raise LabelStudioError(
+                f"the personal access token was refused (HTTP {error.code}): {detail}\n"
+                "Take a fresh one from Account & Settings > Access Token."
+            ) from error
+        except urllib.error.URLError as error:
+            raise LabelStudioError(
+                f"cannot reach Label Studio at {self.base_url}: {error.reason}\n"
+                "Is the container up, and is LABEL_STUDIO_URL correct?"
+            ) from error
+        if not access:
+            raise LabelStudioError("/api/token/refresh returned no access token")
+        return access
 
     def fetch(self, path: str) -> tuple[int, bytes]:
         """A raw GET returning (status, body), never raising on an HTTP status.
@@ -90,19 +196,24 @@ class Client:
         directory, and that is exactly the condition worth reporting.
         """
 
-        request = urllib.request.Request(
-            f"{self.base_url}{path}", headers={"Authorization": f"Token {self.token}"}
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                return response.status, response.read()
-        except urllib.error.HTTPError as error:
-            return error.code, error.read()
-        except urllib.error.URLError as error:
-            raise LabelStudioError(
-                f"cannot reach Label Studio at {self.base_url}: {error.reason}\n"
-                "Is the container up, and is LABEL_STUDIO_URL correct?"
-            ) from error
+        for attempt in (1, 2):
+            authorization = self._authorization()
+            request = urllib.request.Request(
+                f"{self.base_url}{path}", headers={"Authorization": authorization}
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    return response.status, response.read()
+            except urllib.error.HTTPError as error:
+                if error.code == 401 and attempt == 1 and self._expired(authorization):
+                    continue
+                return error.code, error.read()
+            except urllib.error.URLError as error:
+                raise LabelStudioError(
+                    f"cannot reach Label Studio at {self.base_url}: {error.reason}\n"
+                    "Is the container up, and is LABEL_STUDIO_URL correct?"
+                ) from error
+        raise AssertionError("unreachable")
 
     def request(self, method: str, path: str, payload: Any = None) -> Any:
         if self.dry_run and method in _WRITE_METHODS:
@@ -110,26 +221,39 @@ class Client:
             return None
 
         body = None
-        headers = {"Authorization": f"Token {self.token}"}
+        headers = {}
         if payload is not None:
             body = json.dumps(payload).encode("utf-8")
             headers["Content-Type"] = "application/json"
 
-        request = urllib.request.Request(
-            f"{self.base_url}{path}", data=body, headers=headers, method=method
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                raw = response.read()
-        except urllib.error.HTTPError as error:
-            detail = error.read().decode("utf-8", "replace")[:600]
-            raise LabelStudioError(f"{method} {path} -> HTTP {error.code}\n{detail}") from error
-        except urllib.error.URLError as error:
-            raise LabelStudioError(
-                f"cannot reach Label Studio at {self.base_url}: {error.reason}\n"
-                "Is the container up, and is LABEL_STUDIO_URL correct?"
-            ) from error
-        return json.loads(raw) if raw else None
+        for attempt in (1, 2):
+            authorization = self._authorization()
+            request = urllib.request.Request(
+                f"{self.base_url}{path}",
+                data=body,
+                headers={**headers, "Authorization": authorization},
+                method=method,
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    raw = response.read()
+            except urllib.error.HTTPError as error:
+                # An access token lasts minutes and one sync outlives several, so a
+                # 401 against a minted one is an expiry to re-mint through -- see
+                # `_expired` for why the header that drew it has to be named.
+                if error.code == 401 and attempt == 1 and self._expired(authorization):
+                    continue
+                detail = error.read().decode("utf-8", "replace")[:600]
+                raise LabelStudioError(
+                    f"{method} {path} -> HTTP {error.code}\n{detail}"
+                ) from error
+            except urllib.error.URLError as error:
+                raise LabelStudioError(
+                    f"cannot reach Label Studio at {self.base_url}: {error.reason}\n"
+                    "Is the container up, and is LABEL_STUDIO_URL correct?"
+                ) from error
+            return json.loads(raw) if raw else None
+        raise AssertionError("unreachable")
 
     def get(self, path: str) -> Any:
         return self.request("GET", path)
@@ -180,20 +304,28 @@ class Client:
 
     # -- tasks -------------------------------------------------------------
 
-    def iter_tasks(self, project_id: int) -> Iterator[dict[str, Any]]:
+    def iter_tasks(self, project_id: int, detail: bool = False) -> Iterator[dict[str, Any]]:
         """Task stubs, paged.
 
-        A stub carries `data` and the annotation counters but **not** a usable
+        A plain stub carries `data` and the annotation counters but **not** a usable
         `drafts` list: it comes back empty even when the task detail holds one, and
-        there is no `total_drafts` at all. Anything that must know about drafts has
-        to call `task()` per task -- see the note there.
+        there is no `total_drafts` at all.
+
+        `detail=True` adds `fields=all`, which fills `annotations`, `drafts` and
+        `predictions` inline, each with its `result` -- and on an annotation, the
+        `completed_by` and `was_cancelled` a restore has to preserve. That is the same
+        content `task()` returns, at a page of `PAGE` per request instead of one
+        request per task: measured against this deployment, 0.025s versus 0.32s per
+        task. Anything walking a whole project should pass it; `task()` stays for the
+        single task whose answers are about to be acted on.
         """
 
+        fields = "&fields=all" if detail else ""
         page = 1
         seen = 0
         while True:
             body = self.get(
-                f"/api/tasks?project={project_id}&page={page}&page_size={PAGE}"
+                f"/api/tasks?project={project_id}&page={page}&page_size={PAGE}{fields}"
             )
             batch = body.get("tasks") or body.get("results") or []
             if not batch:
@@ -331,7 +463,11 @@ class Client:
             f"{self.base_url}/api/projects/validate/",
             data=body,
             headers={
-                "Authorization": f"Token {self.token}",
+                # The scheme the token asks for, not a literal `Token`: this route
+                # builds its own request to keep the status code, and hardcoding the
+                # header made a personal access token 401 here and nowhere else --
+                # which reads as a config the server rejected.
+                "Authorization": self._authorization(),
                 "Content-Type": "application/json",
             },
             method="POST",
